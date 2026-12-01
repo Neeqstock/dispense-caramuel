@@ -53,7 +53,7 @@ A settembre e ottobre abbiamo disegnato i confini delle reti IPv4 e scoperto che
 <details open>
 <summary>🚪 <b>Router e tabelle di routing</b></summary>
 
-- **Router e gateway**: l'apparecchio sul confine fra due reti diverse (come il modem-router di casa fra il tuo Wi-Fi e il provider); per il tuo PC è la porta d'uscita, chiamata gateway.
+- **Router e gateway**: il router collega reti diverse; il gateway è l'indirizzo della sua interfaccia sulla rete del PC, usato come porta d'uscita.
 - **Tabella di instradamento**: un piccolo elenco di righe «confine → direzione», come i cartelli stradali a un incrocio che indicano solo la prossima svolta e non l'intero Paese.
 - **Scelta della riga più specifica**: se due cartelli vanno bene per la stessa destinazione, il router sceglie quello più preciso (il prefisso più lungo).
 
@@ -71,9 +71,9 @@ A settembre e ottobre abbiamo disegnato i confini delle reti IPv4 e scoperto che
 <details open>
 <summary>🔄 <b>Routing dinamico</b></summary>
 
-- **Distance Vector (passaparola)**: i router si confidano le distanze solo con i vicini diretti, come chiedere indicazioni al passante dell'incrocio accanto.
-- **Link State (mappa completa)**: tutti i router si scambiano l'elenco dei collegamenti attivi, costruiscono la stessa mappa stradale e calcolano da soli il percorso meno costoso.
-- **Convergenza**: il breve tempo che serve a tutti i router per rimettersi d'accordo dopo che un cavo si rompe.
+- **Distance Vector (distanze dai vicini)**: ogni router usa i collegamenti diretti e le distanze comunicate dai vicini per scegliere un percorso.
+- **Link State (mappa dei collegamenti)**: i router si scambiano informazioni sui collegamenti della rete in esame, ricostruiscono la stessa mappa e calcolano ciascuno la propria tabella.
+- **Convergenza**: il processo che porta le tabelle ad aggiornarsi e stabilizzarsi dopo un cambiamento; non diventano tutte uguali.
 
 </details>
 

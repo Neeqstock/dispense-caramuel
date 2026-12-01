@@ -45,6 +45,7 @@ Risposte: a) SO · b) App · c) SO · d) SO (il driver della tastiera è di base
 🧠 <u>Il sistema operativo gestisce le risorse; le app le chiedono a lui.</u>
 
 ### 🟢 1.2 · Quattro turni per tre processi 🔍
+#fatto👍 
 
 **Consegna.** Tre processi arrivano tutti a t = 0, nell'ordine A, B, C. Lavoro necessario: **A = 5 ms**, **B = 3 ms**, **C = 2 ms** (dati inventati). Il processore dà a ciascuno un turno di al massimo **2 ms** (quanto), poi passa al successivo in coda. Scrivi i turni e l'istante in cui finisce ognuno.
 
@@ -74,6 +75,7 @@ Turni: A 0–2 · B 2–4 · C 4–6 · A 6–8 · B 8–9 · A 9–10.
 🧠 <u>Il round robin non sceglie per importanza: fa il giro.</u> A Hamilton servivano le priorità, come nel 1202.
 
 ### 🎯 1.3 · Il telefono sovraccarico ✅ ✏️
+#fatto👍 
 
 **Consegna.** Il telefono è pieno: navigatore (priorità alta), musica (media), notifiche di un gioco (bassa). La memoria si esaurisce. Quali processi tiene il sistema operativo, e quale scarta per primo? Spiega in una frase perché, come sulla Luna.
 
@@ -85,6 +87,7 @@ Scarta le notifiche del gioco: hanno priorità bassa e non servono a nulla di es
 </details>
 
 ### 🎯 1.4 · Kernel o sistema operativo? ✅ 📖
+#fatto👍 
 
 **Consegna.** In una frase, spiega la differenza fra **kernel** e **sistema operativo**.
 
@@ -96,6 +99,7 @@ Il kernel è il nucleo che parla direttamente con l'hardware; il sistema operati
 </details>
 
 ### 🎯 1.5 · RAM e disco dopo lo spegnimento ✅ ✏️
+#fatto👍 
 
 **Consegna.** Il PC si spegne all'improvviso. Scrivi che cosa si **perde** e che cosa **resta**: un documento non salvato; una foto salvata sul disco.
 
@@ -130,6 +134,15 @@ Il 19 luglio 2024 un aggiornamento di un software di sicurezza (CrowdStrike Falc
 
 **Consegna.** Metti in ordine: schermata di accesso · kernel · firmware · bootloader · servizi.
 
+- Firmware (test hardware POST, lancia il BIOS)
+- Bootloader
+- Kernel
+- Servizi
+- Schermata di accesso
+
+
+
+
 **Passaggi.**
 1. Chi parte per primo, all'accensione? Un programma fisso nella scheda: il **firmware**.
 2. Il firmware cerca un programma di avvio: il **bootloader**.
@@ -146,6 +159,8 @@ Ordine: firmware → bootloader → kernel → servizi → schermata di accesso.
 ### 🟢 2.2 · Dove si ferma il PC? 🔍
 
 **Consegna.** Il firmware parte, poi il bootloader parte, ma il kernel non si carica e compare un messaggio di errore. A quale passo ci si è fermati? Perché la schermata di accesso non compare?
+
+
 
 **Passaggi.**
 1. Individua l'ultimo passo riuscito: il bootloader.
@@ -172,6 +187,9 @@ Risposta: ci si ferma al caricamento del kernel; la schermata non compare perch�
 ### 🎯 2.4 · Il riavvio che non finisce mai 🔍 ✏️
 
 **Consegna.** Un PC mostra un errore, si riavvia, mostra di nuovo lo stesso errore, e così via. Quale tipo di guasto è più probabile: un programma che l'utente apre, o un componente che si carica a ogni avvio? Scrivi la tua risposta e il motivo in due frasi.
+
+- Guasto hardware: firmware blocca tutto e fa bippare il computer (POST)
+- App di avvio  -   Servizio
 
 <details>
 <summary>🃏 <b>2.4 — Soluzione</b></summary>

@@ -5,7 +5,7 @@
 
 **4DI · Novembre-Dicembre · S2 · Teoria**
 
-⏱️ **Tempo di studio: circa 45 minuti.** ✅ essenziale: 25 min. 🔍 per il voto alto: 20 min. 🤓 si può saltare. Nessun compito obbligatorio a casa.
+⏱️ **Tempo di studio: circa 35 minuti.** ✅ essenziale: 25 min. 🔍 e 🤓 facoltativi: 10 min. Nessun compito obbligatorio a casa.
 
 > **Legenda:** ✅ da sapere · 🔍 per capire fino in fondo · 🤓 facoltativo · 📜 storia · 🧪 esempio · ⚠️ errore comune · 🧠 da ricordare · ✏️ da fare · 🃏 flashcard · 🔧 In laboratorio
 
@@ -15,17 +15,9 @@
 
 <img src="Allegati/4di-nov-dic-s2-router-e-tabelle-di-routing-mappa-1.svg" alt="Mappa mentale: Router e tabelle di routing" width="100%">
 
-## 🌍 Cornice: le strade e i cartelli
+Se il telefono è collegato al Wi-Fi ma un sito non si apre, una possibile causa è la strada d'uscita dalla rete. Per raggiungere un server su un'altra rete, il PC consegna la richiesta al **router**, che consulta la propria tabella per scegliere la direzione. Questa dispensa spiega che cos'è un router, come si legge la tabella e come si sceglie una riga.
 
-Per secoli le città si sono collegate con strade. A ogni incrocio c'è un cartello: «per il mare, dritto; per la montagna, a sinistra». Nessun viaggiatore conosce la mappa intera del paese: gli basta il cartello dell'incrocio in cui si trova. Su Internet succede lo stesso: i pacchetti sono i viaggiatori, i router sono i cartelli.
-
-Ore 8:05, segreteria di una scuola. La segretaria apre il registro elettronico sul suo PC. Il server che lo custodisce è in un'altra stanza, su un'altra rete. La richiesta esce dal PC, arriva al bordo della sua rete e si ferma davanti a un cartello: «dove vuoi andare? per quale strada?». Il cartello non conosce tutta la scuola. Conosce le sue poche righe, e da quelle decide.
-
-**E tu che cosa te ne fai?** Quando il Wi-Fi è connesso ma «Internet non va», quando configuri una VPN o un secondo router in casa e i siti smettono di aprirsi, il colpevole è spesso una riga di questa tabella (il *gateway* predefinito o una rotta sbagliata). Saperla leggere ti permette di capire dove si ferma un pacchetto: per esempio, Windows usa `route print` e `tracert`, Linux `ip route` e `traceroute`, macOS `netstat -rn` e `traceroute`.
-
-Questa dispensa studia quel cartello: che cos'è un router, com'è fatta la sua tabella, come sceglie una riga.
-
-## 🚪 Router e gateway: il vigile fra due reti
+## Router, switch e gateway
 
 ### ✅ Router: collega reti diverse
 
@@ -33,9 +25,9 @@ Questa dispensa studia quel cartello: che cos'è un router, com'è fatta la sua 
 
 **Router** (instradatore): apparecchio che collega due o più reti e decide, per ogni pacchetto, in quale direzione mandarlo. Esempio: il router di casa tua, quello con la lucina del Wi-Fi, collega la **rete di casa** (PC, telefono, TV) alla rete del **provider**, cioè la rete di chi ti dà Internet.
 
-<u>Il router sta sul confine fra due reti, non dentro una sola.</u>
+Il router collega reti diverse. Ha un'interfaccia per ogni rete a cui è collegato; ogni interfaccia ha un indirizzo appartenente a quella rete.
 
-🧠 **Dove agisce:** al bordo fra due reti. Il router di casa sta fra la LAN di casa e il provider.
+🧠 **Dove agisce:** inoltra i pacchetti da una rete a un'altra. Dire che sta «sul confine» significa che collega reti diverse: le sue interfacce appartengono alle reti collegate.
 
 <img src="Allegati/rete-casa-router-cc0.png" width="560" alt="Schema di una rete domestica: il router collega la LAN di casa a Internet">
 
@@ -52,28 +44,33 @@ Fra la LAN di casa e la rete del provider.
 
 ✏️ **Disegna i confini (2 min).** Disegna quattro cerchi: aula, server, segreteria, Internet. Metti un quadratino dove sta il router e scrivi su ogni tratto quale rete collega. Quanti tratti hai disegnato?
 
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Un possibile disegno mette R al centro e quattro tratti verso aula, server, segreteria e Internet. Etichetta i tratti «rete aula», «rete server», «rete segreteria» e «collegamento verso il provider». Controlla che ciascuna delle tre reti locali sia collegata a R, non direttamente alle altre. Il cerchio Internet è una semplificazione: R è collegato alla rete del provider, non direttamente a ogni rete di Internet.
+</details>
+
 ### ✅ Switch e router: chi lavora dove
 
 Lo **switch** collega i dispositivi di una sola rete locale. Non sa nulla delle altre reti: consegna i frame dentro il suo tratto (lo hai visto in S2 sett-ott).
 
 Se un pacchetto deve uscire dalla propria rete, lo switch non basta: non conosce i confini. Serve qualcuno che li conosca.
 
-| Apparato | Lavora dentro | Collega |
+| Apparato | Dove agisce | Collega |
 |---|---|---|
-| Switch | una sola rete locale | PC, stampanti e server della stessa rete |
-| Router | il bordo fra reti diverse | la rete di casa e quella del provider |
+| Switch | dentro una rete locale | PC, stampanti e server della stessa rete |
+| Router | fra reti diverse | la rete di casa e quella del provider |
 
-<u>Lo switch sta dentro la rete; il router sta sul suo bordo.</u>
+<u>Lo switch collega dispositivi nella stessa rete; il router collega reti diverse.</u>
 
 ⚠️ Non confondere: uno switch che «manda in rete» un pacchetto non sa quale strada prenderà. Lo decide il router.
 
 <details>
 <summary>🃏 <b>Che cosa non fa uno switch?</b></summary>
-Non collega reti diverse: lavora dentro una sola rete locale.
+Non collega reti diverse: collega dispositivi della stessa rete locale.
 </details>
 <details>
 <summary>🃏 <b>Dove sta un router rispetto a una rete?</b></summary>
-Sul suo bordo: collega due reti, non ne fa parte come un PC.
+Ha un'interfaccia in ogni rete collegata; inoltra i pacchetti fra queste reti.
 </details>
 
 ### ✅ Gateway: la porta verso l'altra rete
@@ -100,13 +97,6 @@ L'indirizzo del router sulla rete del PC: la porta per uscire verso le altre ret
 Sì: il gateway <code>172.20.1.1</code> sta nella rete <code>172.20.1.0/24</code> dell'aula.
 </details>
 
-172.20.1.1: gateway
-172.20.1.2: smartphone connesso alla wifi
-172.20.1.3: sono io con il mio computer
-172.20.1.4: smart tv
-
-61.65.83.8: l'indirizzo a cui devo inviare
-
 ### 🔍 Interfacce: un router, più indirizzi
 
 **Interfaccia**: il punto in cui un apparato si collega a una rete, con il suo indirizzo. Un router ha un'interfaccia per ogni rete a cui è collegato, e ogni interfaccia ha un indirizzo **dentro quella rete**.
@@ -126,7 +116,7 @@ Il **prefisso** (il numero dopo la barra, come `/24`) dice quanti bit iniziali i
 
 🧠 **Richiamo di S3 sett-ott:** un indirizzo IPv4 ha 32 bit, cioè quattro numeri da 0 a 255. Il prefisso separa la parte che identifica la rete da quella dell'apparecchio. Ogni riga della tabella di R usa questa stessa separazione.
 
-Ogni riga della tabella è una **rete di cui R è il confine**. R è il vigile di quattro strade.
+Ogni riga descrive una rete a cui R è collegato. R è il vigile di quattro strade.
 
 <details>
 <summary>🃏 <b>Quante interfacce ha R nell'esempio?</b></summary>
@@ -139,18 +129,23 @@ Della rete a cui è collegata: il suo indirizzo sta dentro quel prefisso.
 
 ✏️ **Prevedi un indirizzo (2 min).** Un PC nuovo entra nella rete della segreteria. Scrivi un indirizzo plausibile per lui, poi controlla la tabella: il suo indirizzo deve stare in `172.20.3.0/24`.
 
-### 🤓 Storia: gli IMP di ARPANET
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Un esempio è <code>172.20.3.10/24</code>, purché non sia già assegnato. Sono utilizzabili gli indirizzi da <code>172.20.3.1</code> a <code>172.20.3.254</code>, ma <code>172.20.3.1</code> è già del router. Escludi <code>172.20.3.0</code> (rete) e <code>172.20.3.255</code> (broadcast).
+</details>
 
-📜 Nel 1969 la rete ARPANET, antenata di Internet, collega i primi nodi universitari. Ogni nodo ha un apparecchio che fa da portiere: gli **IMP** (*Interface Message Processor*), costruiti dalla società BBN su un minicomputer Honeywell. A dicembre 1969 i nodi attivi sono quattro (UCLA, SRI, UCSB e l'Università dello Utah). Gli IMP instradano i messaggi fra i nodi: sono gli antenati dei router di oggi.
+### 🤓 Gli IMP della rete ARPANET
+
+📜 **ARPANET** è una delle prime reti di computer, avviata nel 1969. I suoi nodi usavano apparecchi chiamati **IMP** (*Interface Message Processor*): ricevevano i messaggi e li inoltravano verso altri nodi, come fanno oggi i router.
 
 <img src="Allegati/imp-arpanet-schema.svg" width="640" alt="Schema semplificato: i computer dei quattro nodi ARPANET si collegano ciascuno a un IMP, che inoltra i messaggi verso gli altri nodi">
 
 *Schema semplificato: ogni computer raggiungeva la rete attraverso il proprio IMP, che inoltrava i messaggi verso un altro nodo.*
-## 🗺️ La tabella di instradamento
+## Tabella di instradamento
 
 ### ✅ Il modello: confine → direzione
 
-**Tabella di instradamento** (*routing table*): elenco di righe. Ogni riga dice: per questo confine di rete, prendi questa direzione.
+**Tabella di instradamento** (*routing table*): elenco di righe. Ogni riga indica una rete di destinazione e la direzione da seguire per raggiungerla.
 
 **Rotta** (*route*): una riga della tabella.
 
@@ -177,22 +172,17 @@ I primi 24 bit identificano la rete: sono 256 indirizzi. <i>Esempio: 172.20.1.0 
 </details>
 
 ### ✅ La tabella in pratica
-#arrivati_qua \
 
 Il **prossimo passo** (*next hop*) è il router vicino a cui consegnare il pacchetto perché continui il viaggio. Nella colonna «Prossimo passo» il trattino vuol dire: la destinazione è direttamente su una rete collegata, non serve un vicino.
-172.20.2.5
-60.3.7.4
-172.20.1.18
 
-| Rete di destinazione | Prefisso | Prossimo passo | Interfaccia d'uscita          |     |
-| -------------------- | -------- | -------------- | ----------------------------- | --- |
-| `172.20.1.0`         | `/24`    | — (collegata)  | aula, `172.20.1.1`            |     |
-| `172.20.2.0`         | `/24`    | — (collegata)  | server, `172.20.2.1`          |     |
-| `172.20.3.0`         | `/24`    | — (collegata)  | segreteria, `172.20.3.1`      |     |
-| `0.0.0.0`            | `/0`     | `203.0.113.1`  | verso provider, `203.0.113.2` |     |
-| `172.20.1.16`        | /28      |                |                               |     |
+| Rete di destinazione | Prefisso | Prossimo passo | Interfaccia d'uscita          |
+| -------------------- | -------- | -------------- | ----------------------------- |
+| `172.20.1.0`         | `/24`    | — (collegata)  | aula, `172.20.1.1`            |
+| `172.20.2.0`         | `/24`    | — (collegata)  | server, `172.20.2.1`          |
+| `172.20.3.0`         | `/24`    | — (collegata)  | segreteria, `172.20.3.1`      |
+| `0.0.0.0`            | `/0`     | `203.0.113.1`  | verso provider, `203.0.113.2` |
 
-🧠 Tutta la tabella di R sta in quattro righe: il router non sa altro.
+🧠 In questo esempio la tabella di R ha quattro righe: il router non conosce le altre reti.
 
 🔧 **In laboratorio:** sugli apparati reali la tabella si legge con un comando. Qui la leggiamo solo su carta.
 
@@ -202,6 +192,11 @@ Il router vicino a cui consegnare il pacchetto, non la destinazione finale.
 </details>
 
 ✏️ **Disegna il percorso (4 min).** Su uno schema con tre reti (aula, server, segreteria) e il provider, traccia il percorso di un pacchetto dal PC dell'aula a un PC della segreteria. Scrivi accanto a ogni passo la riga della tabella che lo decide.
+
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Un esempio è <code>PC aula 172.20.1.23 → R → PC segreteria 172.20.3.200</code>. Il PC dell'aula usa il gateway <code>172.20.1.1</code> perché la destinazione è fuori dalla sua rete <code>172.20.1.0/24</code>. R sceglie la riga <code>172.20.3.0/24</code> e consegna dalla propria interfaccia <code>172.20.3.1</code> direttamente sulla rete segreteria: non serve un altro router. Controlla che il percorso non passi né dalla rete server né dal provider.
+</details>
 
 ### 🔍 Il prossimo passo: il vicino, non la destinazione
 
@@ -222,17 +217,9 @@ No: è il vicino a cui il router consegna il pacchetto per il tratto successivo.
 Il router P, con la sua tabella.
 </details>
 
-### 🤓 Quante righe ha una tabella vera
+### 🤓 Le tabelle delle reti grandi
 
-Le tabelle dei router dei grandi operatori di Internet contengono centinaia di migliaia di prefissi (ordine di grandezza, variabile nel tempo). Nessun router di casa le tiene: gli basta la rotta predefinita verso il provider.
-
-🧪 **Una rotta osservata davvero.** Il collector RIPE RIS di Londra vede il prefisso pubblico `8.8.8.0/24` con prossimo passo `5.57.80.136` e percorso fra sistemi autonomi `15692 15169` (Google è l'origine). Un *collector* è un router che raccoglie annunci BGP per osservarli: la sua vista è reale, ma non è la tabella completa di ogni router su Internet, e può cambiare nel tempo.
-
-| Vista raccolta | Prefisso | Prossimo passo | Percorso AS |
-|---|---|---|---|
-| RIPE RIS, Londra (RRC01) | `8.8.8.0/24` | `5.57.80.136` | `15692 15169` |
-
-🔎 [Apri il prefisso su RIPEstat](https://stat.ripe.net/8.8.8.0/24) e osserva le rotte raccolte dai diversi punti di osservazione.
+Un router domestico conosce poche reti e di solito usa una rotta predefinita per raggiungere il provider. I router degli operatori, invece, gestiscono molte destinazioni: la tabella contiene solo le rotte utili a quel router, non una mappa dettagliata di ogni dispositivo di Internet.
 
 ## 🎯 Scegliere la riga giusta
 
@@ -261,11 +248,16 @@ I primi bit, quelli indicati dal prefisso, devono coincidere con la rete.
 
 ✏️ **Prevedi prima (3 min).** Per `172.20.1.200` e per `172.20.4.10` scrivi quale riga sceglie R, prima di rileggere la tabella. Quale delle due finisce sulla rotta predefinita, e perché?
 
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Per <code>172.20.1.200</code> vince <code>172.20.1.0/24</code>: R consegna direttamente sulla rete aula. Per <code>172.20.4.10</code> vince <code>0.0.0.0/0</code>, con prossimo passo <code>203.0.113.1</code>: nessuna delle tre righe <code>/24</code> contiene quell'indirizzo.
+</details>
+
 ### ✅ Rotta predefinita: la riga di ultima istanza
 
 **Rotta predefinita** (*default route*): la riga `0.0.0.0/0`. Il prefisso `/0` non richiede nessun bit uguale: ogni indirizzo la contiene. Il router la usa quando nessuna riga più stretta corrisponde.
 
-🧠 Analogia: in una città, se non conosci la strada giusta prendi la statale per uscire. La statale non ti porta a casa: ti porta fuori. Oppure, spesso c'é il cartello "Tutte le direzioni".
+🧠 Analogia: se non conosci la strada giusta, prendi la strada d'uscita. Non ti porta direttamente a destinazione: ti porta al router successivo.
 
 ⚠️ La rotta predefinita non è «tutto Internet». È il prossimo passo per ciò che la tabella non sa. Se il vicino non sa nulla, il pacchetto si ferma lì.
 
@@ -279,6 +271,11 @@ Nessuno: per questo ogni indirizzo rientra nella riga <code>0.0.0.0/0</code>.
 </details>
 
 ✏️ **Trova la riga mancante (3 min).** Un router Q ha solo due righe: `172.20.1.0/24` e `172.20.2.0/24`, e nessuna rotta predefinita. Un pacchetto per `8.8.8.8` non trova riga. Scrivi la riga che lo farebbe uscire verso il provider `203.0.113.1`, con prefisso e prossimo passo.
+
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+La rotta richiesta è: rete <code>0.0.0.0</code>, prefisso <code>/0</code>, prossimo passo <code>203.0.113.1</code>. Attenzione: funziona solo se Q può raggiungere quel vicino. Le due righe indicate non spiegano come raggiungerlo: occorre anche un collegamento verso il provider, per esempio un'interfaccia <code>203.0.113.2/30</code> e la relativa rotta collegata <code>203.0.113.0/30</code>. La sola rotta predefinita non crea il collegamento.
+</details>
 
 ### 🔍 Due righe corrispondono: vince la più stretta
 
@@ -305,7 +302,7 @@ Quella con il prefisso più lungo, cioè la più stretta.
 256, perché restano 8 bit liberi (2^8).
 </details>
 
-## 🧠 Idee da abbandonare
+## Tre idee da ricordare
 
 ### ✅ Tre fraintendimenti da correggere
 
@@ -316,6 +313,11 @@ Quella con il prefisso più lungo, cioè la più stretta.
 | La rotta predefinita è tutto Internet | è la riga di ultima istanza, per ciò che la tabella non sa |
 
 ✏️ **Spiega in una frase (2 min).** Perché il router R dell'esempio non deve sapere dove sta `8.8.8.8`? Scrivila come se la spiegassi a un compagno.
+
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Una possibile frase: «R non deve conoscere tutto il percorso fino a <code>8.8.8.8</code>: gli basta consegnare il pacchetto al provider <code>203.0.113.1</code>, indicato dalla rotta predefinita, e il router successivo deciderà come proseguire». Controlla che la frase distingua il prossimo passo dalla destinazione finale.
+</details>
 
 <details>
 <summary>🃏 <b>Il router conosce tutta la rete?</b></summary>
@@ -330,7 +332,7 @@ No: è la riga usata per ciò che non ha altra riga; il resto lo decidono i rout
 
 - **Schema originale** degli IMP di ARPANET, realizzato per questa dispensa.
 - **Immagine** «Home LAN local area network example diagram» (schema di rete domestica con router): autore Own work (utente di Wikimedia Commons), licenza **CC0 1.0** (pubblico dominio), <https://commons.wikimedia.org/wiki/File:Home_LAN_local_area_network_example_diagram.png>.
-- **RIPE RIS / RIPEstat**, dati di instradamento osservati per il prefisso `8.8.8.0/24` (consultati il 24 novembre 2026): [vista web](https://stat.ripe.net/8.8.8.0/24) · [dati BGP grezzi](https://stat.ripe.net/data/looking-glass/data.json?resource=8.8.8.0/24). È una vista raccolta da più collector, non la tabella integrale di un router.
+- **RFC** (*Request for Comments*): documenti tecnici che descrivono protocolli e standard di Internet. Sono pubblicati dall'**IETF** (*Internet Engineering Task Force*), il gruppo che sviluppa questi standard.
 - **RFC 791**, *Internet Protocol* (IPv4): <https://www.rfc-editor.org/rfc/rfc791>.
 - **RFC 1812**, *Requirements for IP Version 4 Routers*: <https://www.rfc-editor.org/rfc/rfc1812>. È il documento che descrive che cosa deve fare un router IPv4: leggilo solo se ti incuriosisce.
 - **RFC 5737**, indirizzi riservati alla documentazione (`203.0.113.0/24`): <https://www.rfc-editor.org/rfc/rfc5737>.

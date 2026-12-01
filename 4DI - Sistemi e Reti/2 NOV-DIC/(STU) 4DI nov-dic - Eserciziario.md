@@ -4,11 +4,11 @@
 
 **4DI · Novembre-Dicembre · Eserciziario con casi reali · Teoria e pratica scritta**
 
-⏱️ **Tempo: un dossier dura 10-15 minuti.** ✅ essenziale: circa 35 minuti in tutto. 🔍 per il voto alto: circa 30 minuti. 🤓 si può saltare. Non è un compito a casa: scegli i dossier che ti servono per prepararti alla verifica, anche uno alla volta.
+⏱️ **Tempo: un dossier dura circa 10-15 minuti; il dossier 3 richiede più tempo se svolgi anche la tabella completa.** ✅ essenziale: circa 45 minuti in tutto. 🔍 per il voto alto: circa 30 minuti. 🤓 si può saltare. Non è un compito a casa: scegli i dossier che ti servono per prepararti alla verifica, anche uno alla volta.
 
 > **Legenda:** ✅ da sapere · 🔍 per capire fino in fondo · 🤓 facoltativo · 📜 caso vero · 🕵️ come funziona il problema · 📖 teoria · ✏️ pratica scritta · 🟢 svolto: guarda come si fa · 🎯 da provare: soluzione nascosta · 🧠 da ricordare · ⚠️ errore comune · 📌 controllo · 🃏 flashcard o soluzione
 
-In azienda nessuno ti consegna l'esercizietto. Ti dicono: «c'è un traffico strano, capisci da dove passa». In queste pagine torni nel ruolo di tecnico di una squadra di sicurezza e risposta agli incidenti, **con autorizzazione scritta**. Ogni dossier apre con un caso reale, ti scalda con poche flashcard secche, ti mostra **un esercizio svolto per intero** e poi ti lascia **due prove mirate** con la soluzione nascosta.
+In azienda nessuno ti consegna l'esercizietto. Ti dicono: «c'è un traffico strano, capisci da dove passa». In queste pagine torni nel ruolo di tecnico di una squadra di sicurezza e risposta agli incidenti, **con autorizzazione scritta**. Ogni dossier apre con un caso reale, ti scalda con poche flashcard secche, ti mostra **un esercizio svolto per intero** e poi ti lascia **almeno due prove mirate** con la soluzione nascosta.
 
 <u>Ogni errore o attacco sul livello Rete nasce dalle stesse poche regole che usano i router ogni secondo.</u> Un prefisso più lungo attira il traffico. Un indirizzo `fe80` parla sul cavo anche se nessuno ha configurato IPv4. Due rotte predefinite che si guardano in faccia palleggiano i pacchetti fino a farli morire. Chi padroneggia queste regole non tira a indovinare: legge la tabella e vede subito dove non torna.
 
@@ -250,7 +250,12 @@ Quando le tabelle sono scritte a mano, i router obbediscono alla lettera senza f
 
 <details>
 <summary>🃏 <b>Quale controllo devi fare sempre sull'indirizzo scelto come prossimo passo?</b></summary>
-Deve appartenere a una rete collegata direttamente al router su cui stai scrivendo la rotta (ed essere l'indirizzo del vicino, non il proprio).
+In questi esercizi deve appartenere a una rete collegata direttamente al router su cui stai scrivendo la rotta ed essere l'indirizzo del vicino, non il proprio.
+</details>
+
+<details>
+<summary>🃏 <b>Una tabella può contenere una rete non collegata direttamente al router?</b></summary>
+Sì: la rete è la destinazione lontana; il prossimo passo indica a quale vicino consegnare il pacchetto per avvicinarsi. Il vicino sceglierà poi come proseguire con la propria tabella.
 </details>
 
 <details>
@@ -265,7 +270,7 @@ Si scrive <code>::/0</code>: prefisso zero, quindi corrisponde a qualunque indir
 
 <details>
 <summary>🃏 <b>Che cosa mostra in più <code>traceroute</code> rispetto a <code>ping</code> quando una comunicazione non riesce?</b></summary>
-<code>ping</code> dice solo se la risposta torna o no; <code>traceroute</code> elenca uno per uno i router raggiunti e mostra l'ultimo punto prima dell'interruzione.
+<code>ping</code> verifica se una risposta torna; <code>traceroute</code> raccoglie risposte dai router lungo il percorso. Una risposta mancante aiuta a capire dove cercare, ma da sola non dimostra dove sia il guasto.
 </details>
 
 ### Topologia del dossier: la cooperativa marittima «Tre Fari»
@@ -276,10 +281,12 @@ Tre sedi lungo la costa (valori inventati) sono unite in fila dai router **R1**,
 
 *Schema della rete «Tre Fari» (schema originale per questa dispensa): Rocca (`172.24.10.0/27`), Porto (`172.24.10.32/28`), Faro (`172.24.10.48/29`), collegamenti R1–R2 (`.64/30`) e R2–R3 (`.68/30`).*
 
+Negli indirizzi abbreviati, `.66` significa `172.24.10.66`; lo stesso vale per gli altri numeri preceduti dal punto. Il collegamento al provider usa invece gli indirizzi completi `203.0.113.14` e `203.0.113.13`.
+
 ### 3.1 ✏️ Pratica · ✅ · 🟢 Svolto — Scrivere le rotte mancanti su R1 e R2
 
 **Consegna.** Osserva lo schema di «Tre Fari»:
-1. Scrivi la rotta statica che serve su **R1** per raggiungere la sede **Faro** (`172.24.10.48/29`), eseguendo il controllo sul prossimo passo.
+1. Scrivi una rotta statica su **R1** per raggiungere la sede **Faro** (`172.24.10.48/29`), eseguendo il controllo sul prossimo passo. Spiega perché Faro può comparire nella tabella anche se non è collegata direttamente a R1.
 2. Completa le due righe statiche che mancano nella tabella del router centrale **R2** (verso **Rocca** e verso **Faro**).
 
 **Svolgimento.**
@@ -288,6 +295,7 @@ Tre sedi lungo la costa (valori inventati) sono unite in fila dai router **R1**,
    - **Rete e prefisso:** `172.24.10.48/29`.
    - **Prossimo passo:** per andare verso R3, R1 deve passare il pacchetto al vicino **R2** sul cavo che li unisce → **`172.24.10.66`**.
    - **Controllo:** R1 è collegato a `172.24.10.64/30` (indirizzi utili `.65` e `.66`). `.66` sta su quella rete ed è l'indirizzo di R2 (non di R1). Controllo superato.
+   - **Perché la riga è possibile:** `172.24.10.48/29` indica **dove si vuole arrivare**, non una rete necessariamente collegata a R1. La riga, inserita dall'amministratore, dice a R1 di consegnare a R2; R2 consulta poi la propria tabella e inoltra verso R3. La riga in R1 da sola non configura gli altri router.
 
 2. **Tabella completa delle sedi su R2:** R2 vede già direttamente Porto (`.32/28`), il cavo R1–R2 (`.64/30`) e il cavo R2–R3 (`.68/30`). Gli mancano le due sedi esterne:
 
@@ -300,15 +308,16 @@ Tre sedi lungo la costa (valori inventati) sono unite in fila dai router **R1**,
 
 ⚠️ **Errore comune.** Scrivere su R1 `172.24.10.70` (R3) come prossimo passo per Faro: R1 non è collegato al cavo `.68/30`, quindi non sa come raggiungere direttamente `.70`!
 
-🧠 <u>Su una catena di router, ogni router indica solo il vicino del primo salto: non salta mai al router in fondo.</u>
+🧠 <u>La destinazione può essere lontana: in questi esercizi il prossimo passo è il vicino del primo salto, non il router in fondo.</u>
 
 ### 3.2 ✏️ Pratica · 🔍 · 🎯 Da provare — Due guasti diagnosticati su carta
 
-**Consegna.** Sulla rete «Tre Fari» ti segnalano due problemi distinti. Analizzali:
+**Consegna.** Sulla rete «Tre Fari» ti segnalano due problemi distinti. In entrambi i casi considera solo prossimi passi collegati direttamente. I PC usano come gateway il router della propria sede e non ci sono filtri o altri guasti.
 
 - **Incidente A (andata senza ritorno):** su R1 e R2 tutte le rotte sono perfette. Sul router **R3** del Faro, invece, ci sono soltanto le due reti collegate direttamente (`172.24.10.48/29` e `172.24.10.68/30`) e nessuna rotta statica. Un tecnico dalla sede Rocca (`172.24.10.10`) lancia un `ping` verso il sensore del Faro (`172.24.10.50`) e non riceve risposta.
   1. Il pacchetto di andata arriva fino al sensore `.50` oppure si ferma prima? Dove si perde la comunicazione e perché?
-  2. Siccome dal Faro c'è un solo cavo per uscire verso tutto il resto della cooperativa e verso Internet, scrivi l'**unica riga** (`0.0.0.0/0`) da aggiungere su R3 per far funzionare tutto, indicando rete, prefisso e prossimo passo.
+  2. Scrivi su R3 due rotte statiche **specifiche**: una verso Rocca e una verso Porto. Per ciascuna indica rete, prefisso e prossimo passo; spiega perché entrambe possono usare lo stesso vicino.
+  3. In alternativa alle due righe specifiche, scrivi una rotta predefinita (`0.0.0.0/0`) su R3. Che cosa permette a R3 di fare? Basta questa riga a garantire il collegamento a Internet?
 - **Incidente B (la riga sbagliata):** su R1 un apprendista scrive la rotta verso Porto così: rete `172.24.10.32`, prefisso `/28`, prossimo passo `172.24.10.33`. Spiega quale controllo fallisce e correggi il prossimo passo.
 
 <details>
@@ -316,14 +325,15 @@ Tre sedi lungo la costa (valori inventati) sono unite in fila dai router **R1**,
 
 - **Incidente A:**
   1. Il pacchetto di **andata arriva** regolarmente fino al sensore `172.24.10.50` (R1 lo passa a R2 `.66`, R2 lo passa a R3 `.70`, R3 lo consegna sulla LAN Faro). Quando però il sensore risponde verso `172.24.10.10`, consegna la risposta al suo gateway **R3**, che cerca `172.24.10.10` nella propria tabella: non trovando nessuna riga per `.0/27` né una rotta predefinita, **R3 scarta il pacchetto di ritorno**.
-  2. Basta aggiungere su R3 la rotta predefinita **`0.0.0.0/0` con prossimo passo `172.24.10.69`** (l'interfaccia di R2 sul cavo `172.24.10.68/30`, collegato direttamente a R3).
+  2. Verso Rocca: **`172.24.10.0/27` → `172.24.10.69`**. Verso Porto: **`172.24.10.32/28` → `172.24.10.69`**. Sono reti di destinazione non collegate direttamente a R3; in entrambi i casi il primo passo è R2, raggiungibile all'indirizzo `.69` sul collegamento `.68/30`. Con la riga verso Rocca la risposta al ping può tornare.
+  3. L'alternativa è **`0.0.0.0/0` → `172.24.10.69`**: R3 invia a R2 anche le destinazioni non coperte dalle reti direttamente collegate. Nello scenario indicato permette alla risposta per Rocca di proseguire e indirizza il traffico esterno verso R2; non garantisce da sola Internet. Servono anche rotte valide sui router successivi e un percorso di ritorno dal provider.
 - **Incidente B:** `172.24.10.33` è l'interfaccia LAN di R2 dentro Porto (`.32/28`), una rete che **non** è collegata direttamente a R1. Il prossimo passo corretto su R1 è **`172.24.10.66`** (R2 sul cavo `.64/30`).
 
 </details>
 
 ### 3.3 📖 Teoria · 🔍 · 🎯 Da provare — Il ping-pong fra R1 e R2
 
-**Consegna.** Normalmente R2 ha la rotta predefinita `0.0.0.0/0` verso R1 (`172.24.10.65`), e R1 ha `0.0.0.0/0` verso il provider (`203.0.113.13`). Immagina che per errore qualcuno modifichi la `0.0.0.0/0` di R1 mettendole come prossimo passo R2 (`172.24.10.66`).
+**Consegna.** Normalmente R2 ha la rotta predefinita `0.0.0.0/0` verso R1 (`172.24.10.65`), e R1 ha `0.0.0.0/0` verso il provider (`203.0.113.13`). Immagina che per errore qualcuno modifichi la `0.0.0.0/0` di R1 mettendole come prossimo passo R2 (`172.24.10.66`). Supponi che nessuno dei due router abbia una rotta più specifica per `172.24.10.200` e che i router rispondano ai messaggi del traceroute.
 
 1. Che cosa succede passo dopo passo quando un PC di Rocca invia un pacchetto a `172.24.10.200` (un indirizzo che non appartiene a nessuna delle tre sedi)?
 2. Che cosa vedresti nell'elenco delle tappe di un `traceroute` lanciato verso `172.24.10.200`, e perché il pacchetto alla fine viene eliminato?
@@ -332,7 +342,37 @@ Tre sedi lungo la costa (valori inventati) sono unite in fila dai router **R1**,
 <summary>🃏 <b>3.3 — Soluzione</b></summary>
 
 1. Su R1 nessuna riga specifica contiene `172.24.10.200`, quindi R1 usa `0.0.0.0/0` e lo manda a **R2** (`.66`). Anche su R2 nessuna riga specifica corrisponde, quindi R2 usa la propria `0.0.0.0/0` e lo rimanda a **R1** (`.65`), che lo rimanda a R2, creando un **ciclo (loop) di instradamento**.
-2. Nel `traceroute` vedresti alternarsi ripetutamente gli indirizzi di R1 e R2 (`172.24.10.1`, `.66`, `.65`, `.66`, `.65`…). Il pacchetto non gira per sempre perché a ogni passaggio i router diminuiscono di 1 il campo **TTL** dell'header IP finché arriva a zero e il pacchetto viene scartato.
+2. Nel `traceroute` vedresti ripetersi le risposte di R1 e R2. Una possibile sequenza è `172.24.10.1`, `.66`, `.65`, `.66`, `.65`…: il percorso torna più volte sugli stessi router. Gli indirizzi mostrati possono però dipendere dall'interfaccia usata per la risposta; se un router non risponde possono comparire asterischi. Ogni sonda viene scartata quando il suo **TTL** arriva a zero, dopo essere stato ridotto a ogni passaggio.
+
+</details>
+
+### 3.4 ✏️ Pratica · ✅ · 🎯 Da provare — Costruiamo la tabella dallo schema
+
+**Consegna (10 min).** Torna allo **schema «Tre Fari»** sopra e costruisci la tabella del router **R1**. Immagina che le reti direttamente collegate siano già riconosciute e che l'amministratore debba inserire le altre rotte.
+
+1. Individua sul disegno le tre reti collegate direttamente a R1. Per ciascuna scrivi rete, prefisso e «collegata direttamente».
+2. Scrivi una rotta statica **specifica per ciascuna** delle altre tre reti mostrate: le sedi Porto e Faro e il collegamento R2–R3. Per ciascuna indica rete, prefisso e prossimo passo, scegliendo l'indirizzo del vicino sul collegamento con R1.
+3. Aggiungi la rotta predefinita verso il provider, indicando rete, prefisso e prossimo passo.
+4. Con la tua tabella, quale riga sceglie R1 per `172.24.10.50`? A chi lo consegna e perché Faro compare nella tabella pur non essendo direttamente collegata?
+
+📌 Usa tre colonne: **rete di destinazione**, **prefisso**, **prossimo passo**. Dovresti ottenere sette righe. Le rotte specifiche sono richieste per esercizio: in altri progetti una rotta predefinita potrebbe coprire alcune destinazioni.
+
+<details>
+<summary>🃏 <b>3.4 — Soluzione</b></summary>
+
+| Rete di destinazione | Prefisso | Prossimo passo |
+| --- | :---: | --- |
+| `172.24.10.0` (Rocca) | `/27` | collegata direttamente |
+| `172.24.10.64` (R1–R2) | `/30` | collegata direttamente |
+| `203.0.113.12` (R1–provider) | `/30` | collegata direttamente |
+| `172.24.10.32` (Porto) | `/28` | `172.24.10.66` |
+| `172.24.10.48` (Faro) | `/29` | `172.24.10.66` |
+| `172.24.10.68` (R2–R3) | `/30` | `172.24.10.66` |
+| `0.0.0.0` (predefinita) | `/0` | `203.0.113.13` |
+
+R1 ha un'interfaccia in ciascuna delle prime tre reti. Le tre reti successive sono lontane: per tutte, il primo vicino verso la destinazione è R2, con indirizzo `.66` sulla rete direttamente collegata `.64/30`. La predefinita punta invece al provider sul collegamento `203.0.113.12/30`.
+
+Per `172.24.10.50`, R1 sceglie **`172.24.10.48/29`**, più specifica della predefinita, e consegna a R2 (`172.24.10.66`). Faro è la **destinazione** della rotta, non il prossimo passo: R2 deciderà il passo successivo con la propria tabella.
 
 </details>
 

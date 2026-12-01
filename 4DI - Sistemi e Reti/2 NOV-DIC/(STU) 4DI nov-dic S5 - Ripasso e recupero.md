@@ -63,7 +63,7 @@ Il multicast, come l'indirizzo <i>ff02::1</i> che raggiunge tutti i nodi del col
 
 ### ✅ Prossimo passo, non destinazione
 
-Ripasso di S2: lo **switch** consegna frame dentro una sola rete locale; il **router** sta sul confine fra reti diverse, ha un'**interfaccia** per ciascuna rete (che per i PC di quella rete fa da **gateway**) e sceglie dove mandare ogni pacchetto leggendo la propria **tabella di instradamento**.
+Ripasso di S2: lo **switch** consegna frame dentro una rete locale; il **router** collega reti diverse. Ha un'**interfaccia** in ciascuna rete collegata; l'indirizzo dell'interfaccia usato da un PC come uscita è il suo **gateway**. Il router sceglie dove mandare ogni pacchetto leggendo la propria **tabella di instradamento**.
 
 🧪 **Scena (valori inventati):** un router R collega aula (`172.20.1.0/24`), server (`172.20.2.0/24`), segreteria (`172.20.3.0/24`) e il collegamento `/30` verso il router P del provider (`203.0.113.1`).
 
@@ -124,23 +124,23 @@ Perché la risposta deve tornare indietro: serve una strada valida anche nel ver
 
 ### ✅ Distance Vector
 
-Ripasso di S4: nel **routing dinamico** i router usano un protocollo per scambiarsi messaggi e aggiornare le tabelle da soli quando un collegamento cade. Nel principio **Distance Vector** (passaparola) ogni router conosce solo i propri vicini e invia loro la propria tabella («so andare a X con distanza *d*»). Non vede la mappa intera.
+Ripasso di S4: nel **routing dinamico** i router usano un protocollo per scambiarsi messaggi e aggiornare le tabelle quando cambia la rete. Nel principio **Distance Vector**, ogni router usa i collegamenti diretti e le distanze comunicate dai vicini per scegliere un percorso; non ricostruisce la mappa completa.
 
 ### ✅ Link State
 
-Nel principio **Link State** ogni router annuncia a tutti quali collegamenti possiede e il loro costo; tutti ricostruiscono la **stessa mappa completa** della rete e ciascun router calcola da sé i percorsi migliori.
+Nel principio **Link State** ogni router annuncia i collegamenti direttamente connessi e i loro costi. I router ricostruiscono la stessa mappa della rete in esame, poi ciascuno calcola la propria tabella: le tabelle non sono uguali.
 
 ### 🔍 Costi e convergenza
 
-Il **costo** misura quanto è «caro» attraversare un collegamento (più è basso, più conviene): in un triangolo dove A–B costa 1, B–C costa 2 e A–C costa 5, da A verso C conviene passare da B ($1 + 2 = 3 < 5$). Quando un collegamento cade, il momento in cui tutti i router tornano ad avere tabelle coerenti e aggiornate si chiama **convergenza**. Nel Distance Vector il passaparola di vicino in vicino può far circolare temporaneamente **notizie vecchie**.
+Il **costo** è un numero usato per confrontare percorsi: in un triangolo dove A–B costa 1, B–C costa 2 e A–C costa 5, da A verso C conviene passare da B ($1 + 2 = 3 < 5$). **Convergenza** è il processo con cui, dopo un cambiamento, i router aggiornano le tabelle finché queste si stabilizzano; le tabelle restano diverse perché ogni router si trova in un punto diverso della rete. Nel Distance Vector possono circolare temporaneamente **notizie vecchie**.
 
 ### 🤓 Nomi reali
 
-**RIP** (RFC 1058) è un protocollo *Distance Vector*; **OSPF** (RFC 2328) è un protocollo *Link State* molto diffuso nelle reti aziendali. Li conosciamo per nome, senza comandi di configurazione.
+**RIP** (*Routing Information Protocol*) è un esempio di *Distance Vector*; **OSPF** (*Open Shortest Path First*) è un esempio di *Link State*. Li conosciamo per nome, senza comandi di configurazione.
 
 <details>
 <summary>🃏 <b>Qual è la differenza chiave fra ciò che sa un router Distance Vector e un router Link State?</b></summary>
-Il Distance Vector sa solo ciò che gli dicono i vicini; il Link State possiede la mappa completa di router e collegamenti.
+Il Distance Vector usa i collegamenti diretti e le distanze ricevute dai vicini; il Link State ricostruisce la mappa dei collegamenti della rete in esame.
 </details>
 
 ✏️ **Prevedi il guasto (3 min).** Nel triangolo (A–B costo 1, B–C costo 2, A–C costo 5) si rompe B–C. Quale percorso sceglie A dopo la convergenza, e con quale costo?
@@ -166,7 +166,7 @@ Una sola volta: con due <code>::</code> non si saprebbe quanti gruppi di zeri me
 
 <details>
 <summary>🃏 <b>Che cosa significa convergenza nel routing dinamico?</b></summary>
-È lo stato raggiunto quando, dopo un cambiamento o un guasto, tutti i router hanno finito di aggiornarsi e condividono informazioni coerenti.
+È il processo con cui, dopo un cambiamento o un guasto, i router aggiornano le tabelle finché queste si stabilizzano. Le tabelle non diventano uguali.
 </details>
 
 <details>
@@ -211,7 +211,7 @@ Quattro cifre esadecimali per gruppo; ogni cifra vale 4 bit, quindi un gruppo va
 
 <details>
 <summary>🃏 <b>Perché in un protocollo Distance Vector possono circolare «notizie vecchie» dopo un guasto?</b></summary>
-Perché ogni router impara solo dai vicini diretti: la notizia passa di tabella in tabella e impiega tempo a propagarsi.
+Perché l'informazione passa da un router al successivo: finché non arriva l'aggiornamento, un router può continuare a usare dati vecchi.
 </details>
 
 <details>

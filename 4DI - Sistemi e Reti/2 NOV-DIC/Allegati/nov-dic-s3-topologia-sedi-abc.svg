@@ -1,43 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" viewBox="0 0 800 360" font-family="sans-serif">
-  <title>Topologia delle sedi A, B e C con router e collegamenti /30</title>
-  <rect id="background-white" x="0" y="0" width="800" height="360" fill="#ffffff" />
-  <rect x="5" y="30" width="210" height="105" rx="10" fill="#eef4fb" stroke="#4a6fa5" stroke-width="2"/>
-  <text x="110" y="56" font-size="18" font-weight="bold" text-anchor="middle">Sede A</text>
-  <text x="110" y="76" font-size="15" text-anchor="middle">aula</text>
-  <text x="110" y="98" font-size="16" text-anchor="middle">192.168.80.0/27</text>
-  <text x="110" y="120" font-size="15" text-anchor="middle">da .0 a .31</text>
-  <rect x="295" y="30" width="210" height="105" rx="10" fill="#eef4fb" stroke="#4a6fa5" stroke-width="2"/>
-  <text x="400" y="56" font-size="18" font-weight="bold" text-anchor="middle">Sede B</text>
-  <text x="400" y="76" font-size="15" text-anchor="middle">server</text>
-  <text x="400" y="98" font-size="16" text-anchor="middle">192.168.80.32/28</text>
-  <text x="400" y="120" font-size="15" text-anchor="middle">da .32 a .47</text>
-  <rect x="585" y="30" width="210" height="105" rx="10" fill="#eef4fb" stroke="#4a6fa5" stroke-width="2"/>
-  <text x="690" y="56" font-size="18" font-weight="bold" text-anchor="middle">Sede C</text>
-  <text x="690" y="76" font-size="15" text-anchor="middle">segreteria</text>
-  <text x="690" y="98" font-size="16" text-anchor="middle">192.168.80.48/29</text>
-  <text x="690" y="120" font-size="15" text-anchor="middle">da .48 a .55</text>
-  <line x1="110" y1="135" x2="110" y2="190" stroke="#333" stroke-width="2"/>
-  <text x="100" y="166" font-size="15" text-anchor="end">router A: .1</text>
-  <line x1="400" y1="135" x2="400" y2="190" stroke="#333" stroke-width="2"/>
-  <text x="390" y="166" font-size="15" text-anchor="end">router B: .33</text>
-  <line x1="690" y1="135" x2="690" y2="190" stroke="#333" stroke-width="2"/>
-  <text x="680" y="166" font-size="15" text-anchor="end">router C: .49</text>
-  <rect x="55" y="190" width="110" height="40" rx="8" fill="#fff4e0" stroke="#c77700" stroke-width="2"/>
-  <text x="110" y="216" font-size="17" font-weight="bold" text-anchor="middle">Router A</text>
-  <rect x="345" y="190" width="110" height="40" rx="8" fill="#fff4e0" stroke="#c77700" stroke-width="2"/>
-  <text x="400" y="216" font-size="17" font-weight="bold" text-anchor="middle">Router B</text>
-  <rect x="635" y="190" width="110" height="40" rx="8" fill="#fff4e0" stroke="#c77700" stroke-width="2"/>
-  <text x="690" y="216" font-size="17" font-weight="bold" text-anchor="middle">Router C</text>
-  <line x1="165" y1="210" x2="345" y2="210" stroke="#333" stroke-width="3"/>
-  <text x="255" y="202" font-size="15" text-anchor="middle">192.168.80.56/30</text>
-  <text x="170" y="232" font-size="15">A: .57</text>
-  <text x="340" y="232" font-size="15" text-anchor="end">B: .58</text>
-  <line x1="455" y1="210" x2="635" y2="210" stroke="#333" stroke-width="3"/>
-  <text x="545" y="202" font-size="15" text-anchor="middle">192.168.80.60/30</text>
-  <text x="460" y="232" font-size="15">B: .61</text>
-  <text x="630" y="232" font-size="15" text-anchor="end">C: .62</text>
-  <line x1="110" y1="230" x2="110" y2="300" stroke="#333" stroke-width="2"/>
-  <text x="120" y="268" font-size="15">uscita verso Internet: .2</text>
-  <rect x="40" y="300" width="140" height="40" rx="20" fill="#f2f2f2" stroke="#888" stroke-width="2"/>
-  <text x="110" y="326" font-size="17" text-anchor="middle">Internet</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="340" viewBox="0 0 1030 340" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>Topologia delle sedi A, B e C</title>
+  <desc>Tre sedi in fila. Ogni sede ha un router; i router A-B e B-C sono collegati da reti /30. Il router del provider sta nella stessa rete della sede A e porta a Internet.</desc>
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/>
+    </filter>
+  </defs>
+  <rect width="1030" height="340" fill="#ffffff"/>
+  <g filter="url(#rough)" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="10" y="60" width="110" height="50" rx="25" fill="#e4f6e4" stroke="#5a9a5a" stroke-width="2"/>
+    <rect x="150" y="50" width="130" height="70" rx="10" fill="#efe6ff" stroke="#7a5ca8" stroke-width="2"/>
+    <line x1="120" y1="85" x2="150" y2="85" stroke="#333" stroke-width="2.5"/>
+    <line x1="280" y1="85" x2="330" y2="85" stroke="#333" stroke-width="2.5"/>
+    <rect x="330" y="30" width="190" height="110" rx="10" fill="#e3f0ff" stroke="#4a6fa5" stroke-width="2"/>
+    <rect x="575" y="30" width="190" height="110" rx="10" fill="#e3f0ff" stroke="#4a6fa5" stroke-width="2"/>
+    <rect x="820" y="30" width="190" height="110" rx="10" fill="#e3f0ff" stroke="#4a6fa5" stroke-width="2"/>
+    <line x1="425" y1="140" x2="425" y2="200" stroke="#333" stroke-width="2.5"/>
+    <line x1="670" y1="140" x2="670" y2="200" stroke="#333" stroke-width="2.5"/>
+    <line x1="915" y1="140" x2="915" y2="200" stroke="#333" stroke-width="2.5"/>
+    <rect x="375" y="200" width="100" height="40" rx="8" fill="#fff1d6" stroke="#c77700" stroke-width="2"/>
+    <rect x="620" y="200" width="100" height="40" rx="8" fill="#fff1d6" stroke="#c77700" stroke-width="2"/>
+    <rect x="865" y="200" width="100" height="40" rx="8" fill="#fff1d6" stroke="#c77700" stroke-width="2"/>
+    <line x1="475" y1="220" x2="620" y2="220" stroke="#333" stroke-width="3.5"/>
+    <line x1="720" y1="220" x2="865" y2="220" stroke="#333" stroke-width="3.5"/>
+    <rect x="330" y="293" width="22" height="16" rx="4" fill="#e3f0ff" stroke="#4a6fa5" stroke-width="2"/>
+    <rect x="565" y="293" width="22" height="16" rx="4" fill="#fff1d6" stroke="#c77700" stroke-width="2"/>
+    <line x1="660" y1="301" x2="690" y2="301" stroke="#333" stroke-width="3.5"/>
+  </g>
+  <g text-anchor="middle" fill="#222">
+    <text x="65" y="91" font-size="17">Internet</text>
+    <text x="215" y="78" font-size="15" font-weight="bold">Router provider</text>
+    <text x="215" y="100" font-size="15">192.168.80.2</text>
+    <text x="215" y="148" font-size="14" fill="#555">sta nella stessa rete</text>
+    <text x="215" y="166" font-size="14" fill="#555">della sede A (.2)</text>
+    <text x="425" y="56" font-size="18" font-weight="bold">Sede A</text>
+    <text x="425" y="76" font-size="15">aula</text>
+    <text x="425" y="98" font-size="16">192.168.80.0/27</text>
+    <text x="425" y="120" font-size="15">da .0 a .31</text>
+    <text x="670" y="56" font-size="18" font-weight="bold">Sede B</text>
+    <text x="670" y="76" font-size="15">server</text>
+    <text x="670" y="98" font-size="16">192.168.80.32/28</text>
+    <text x="670" y="120" font-size="15">da .32 a .47</text>
+    <text x="915" y="56" font-size="18" font-weight="bold">Sede C</text>
+    <text x="915" y="76" font-size="15">segreteria</text>
+    <text x="915" y="98" font-size="16">192.168.80.48/29</text>
+    <text x="915" y="120" font-size="15">da .48 a .55</text>
+    <text x="425" y="226" font-size="17" font-weight="bold">Router A</text>
+    <text x="670" y="226" font-size="17" font-weight="bold">Router B</text>
+    <text x="915" y="226" font-size="17" font-weight="bold">Router C</text>
+    <text x="547" y="210" font-size="15">192.168.80.56/30</text>
+    <text x="792" y="210" font-size="15">192.168.80.60/30</text>
+  </g>
+  <g font-size="15" fill="#222">
+    <text x="415" y="176" text-anchor="end">router A: .1</text>
+    <text x="660" y="176" text-anchor="end">router B: .33</text>
+    <text x="905" y="176" text-anchor="end">router C: .49</text>
+    <text x="480" y="262">A: .57</text>
+    <text x="615" y="262" text-anchor="end">B: .58</text>
+    <text x="725" y="262">B: .61</text>
+    <text x="860" y="262" text-anchor="end">C: .62</text>
+    <text x="360" y="306">rete (con i suoi indirizzi)</text>
+    <text x="595" y="306">router</text>
+    <text x="700" y="306">collegamento fra router (rete /30)</text>
+  </g>
 </svg>
