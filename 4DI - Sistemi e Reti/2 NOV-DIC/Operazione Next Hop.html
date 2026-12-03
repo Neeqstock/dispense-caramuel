@@ -1,0 +1,180 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Operazione Next Hop</title>
+<style>
+/* layout: intestazione, missione, mappa, terminale, tabelle in griglia. Tema unico scuro, da console */
+:root{color-scheme:dark;--bg:#0f1830;--panel:#18233f;--line:#34436b;--fg:#e8ecf7;--dim:#9eaacb;--amber:#ffbd4a;--cyan:#63d8e6;--bad:#ff7a85;--ok:#7ee2a0;
+--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;--sans:'IBM Plex Sans',system-ui,sans-serif}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--sans)}
+main{max-width:980px;margin:auto;padding-block:20px 48px;padding-inline:16px;display:flex;flex-direction:column;gap:16px}
+h1{font:700 26px var(--mono);margin:0;color:var(--amber)}h2{font:700 18px var(--mono);margin:0 0 6px}h3{font:700 15px var(--mono);margin:0;color:var(--cyan)}
+p{margin:4px 0;max-width:70ch}.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:14px;min-width:0}
+button{font:700 13px var(--mono);background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:3px;padding:8px 12px;cursor:pointer}
+button:hover{border-color:var(--cyan)}button:disabled{opacity:.4;cursor:default}button.go{background:var(--amber);border-color:var(--amber);color:var(--bg)}
+button[aria-current=true]{border-color:var(--amber);color:var(--amber)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.scroll{overflow-x:auto}svg{display:block;width:100%;min-width:640px;height:auto;font-family:var(--mono)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.if{font:12px var(--mono);color:var(--dim)}
+.rt{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) 34px;gap:6px;margin-top:6px}.rt span{font-size:12px;color:var(--dim)}
+input{font:12px var(--mono);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:3px;padding:7px 4px;width:100%;box-sizing:border-box;min-width:0}
+input:read-only{color:var(--dim);border-style:dashed}input.err{border-color:var(--bad)}
+#log{font:13px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;margin:0}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.dim{color:var(--dim)}
+details summary{cursor:pointer;color:var(--cyan)}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<main>
+<div class="top"><h1>&gt; Operazione Next Hop</h1><div class="if" id="score"></div></div>
+<details class="panel"><summary>Come si gioca (leggi prima)</summary>
+<p>Sei entrato nel pannello dei router. Scrivi le <b>rotte statiche</b> e premi <b>Lancia ping</b>. Ogni ping deve andare e tornare.</p>
+<p>Una rotta dice: per raggiungere questa <b>destinazione</b> (rete/prefisso, es. <code>192.168.9.0/24</code>) consegna il pacchetto a questo <b>next hop</b>, cioè all'IP del router vicino.</p>
+<p>Le reti collegate direttamente il router le conosce già. Se più rotte corrispondono, vince quella col prefisso più lungo. <code>0.0.0.0/0</code> corrisponde a tutto.</p>
+<p>Punti: 100 a livello, meno 10 per ogni lancio fallito e meno 20 se apri l'indizio (minimo 30).</p></details>
+<nav class="row" id="nav" aria-label="Livelli"></nav>
+<section class="panel"><h2 id="title"></h2><p id="story"></p><ul id="goals"></ul>
+<div class="row"><button class="go" id="run">Lancia ping</button><button id="hintb">Indizio (−20)</button><button id="reset">Ricomincia livello</button><button id="next" hidden>Livello successivo</button></div>
+<p id="hint" class="dim" hidden></p></section>
+<div class="panel scroll"><svg id="map" role="img" aria-label="Mappa della rete"></svg></div>
+<div class="panel"><pre id="log" aria-live="polite"></pre></div>
+<div class="grid" id="routers"></div>
+</main>
+<script>
+/*ENGINE*/
+const ip=s=>{const m=/^(\d+)\.(\d+)\.(\d+)\.(\d+)$/.exec(s.trim());if(!m||m.slice(1).some(x=>+x>255))return null;return m.slice(1).reduce((a,x)=>a*256+ +x,0)};
+const mask=p=>p?(0xffffffff<<(32-p))>>>0:0;
+const cidr=s=>{const [a,p,x]=s.trim().split('/');const n=ip(a||'');if(n===null||x!==undefined||!/^\d+$/.test(p||'')||+p>32)return null;return{n,p:+p,aligned:((n&mask(+p))>>>0)===n}};
+const inNet=(a,c)=>((a&mask(c.p))>>>0)===((c.n&mask(c.p))>>>0);
+const netStr=s=>{const [a,p]=s.split('/');const n=(ip(a)&mask(+p))>>>0;return [24,16,8,0].map(k=>(n>>>k)&255).join('.')+'/'+p};
+// router: {x,y,if:[ip/prefisso]}  host: {x,y,ip,r}
+const H=(x,y,addr,r)=>({x,y,ip:addr,r}), R=(x,y,...f)=>({x,y,if:f});
+const line3=()=>({R1:R(250,120,'192.168.1.1/24','10.0.12.1/30'),R2:R(430,120,'10.0.12.2/30','10.0.23.1/30'),R3:R(610,120,'10.0.23.2/30','192.168.3.1/24')});
+const LEVELS=[
+{name:'Il pacchetto che non torna',story:'Il PC manda richieste al server, ma non riceve mai risposta. R1 è già configurato.',hint:'Segui la risposta: quando arriva a R2, sa dove si trova 192.168.1.0/24?',
+ r:{R1:R(290,120,'192.168.1.1/24','10.0.12.1/30'),R2:R(560,120,'10.0.12.2/30','192.168.2.1/24')},
+ h:{PC:H(90,120,'192.168.1.10','R1'),SERVER:H(760,120,'192.168.2.10','R2')},links:[['PC','R1'],['R1','R2'],['R2','SERVER']],
+ t:{R1:[['192.168.2.0/24','10.0.12.2',1]],R2:[]},f:[{a:'PC',b:'SERVER'}],
+ sol:{R2:[['192.168.1.0/24','10.0.12.1']]}},
+{name:'Tre salti',story:'Raggiungi l\'archivio attraverso tre router. Le tabelle sono vuote.',hint:'R2 sta in mezzo: gli servono due rotte, una per ogni direzione.',
+ r:line3(),h:{PC:H(80,120,'192.168.1.10','R1'),ARCHIVIO:H(780,120,'192.168.3.10','R3')},links:[['PC','R1'],['R1','R2'],['R2','R3'],['R3','ARCHIVIO']],
+ t:{R1:[],R2:[],R3:[]},f:[{a:'PC',b:'ARCHIVIO'}],
+ sol:{R1:[['192.168.3.0/24','10.0.12.2']],R2:[['192.168.3.0/24','10.0.23.2'],['192.168.1.0/24','10.0.12.1']],R3:[['192.168.1.0/24','10.0.23.1']]}},
+{name:'Sabotaggio',story:'Qualcuno è passato prima di te e ha lasciato tre errori. Trovali e ripara la rete.',hint:'Un next hop deve essere l\'IP del vicino, mai il proprio. E leggi bene i numeri delle destinazioni.',
+ r:line3(),h:{PC:H(80,120,'192.168.1.10','R1'),ARCHIVIO:H(780,120,'192.168.3.10','R3')},links:[['PC','R1'],['R1','R2'],['R2','R3'],['R3','ARCHIVIO']],
+ t:{R1:[['192.168.3.0/24','10.0.12.1']],R2:[['192.168.30.0/24','10.0.23.2'],['192.168.1.0/24','10.0.12.1']],R3:[['192.168.1.0/24','10.0.23.2']]},f:[{a:'PC',b:'ARCHIVIO'}],
+ sol:{R1:[['192.168.3.0/24','10.0.12.2']],R2:[['192.168.3.0/24','10.0.23.2'],['192.168.1.0/24','10.0.12.1']],R3:[['192.168.1.0/24','10.0.23.1']]}},
+{name:'Memoria quasi piena',story:'Tre reti devono parlarsi tutte. R1 e R3 hanno spazio per una sola rotta, R2 per due.',hint:'Da R1 tutto ciò che non è locale va nella stessa direzione. Esiste una destinazione che significa "tutto".',
+ r:{R1:R(250,100,'192.168.1.1/24','10.0.12.1/30'),R2:R(430,100,'10.0.12.2/30','10.0.23.1/30','192.168.2.1/24'),R3:R(610,100,'10.0.23.2/30','192.168.3.1/24')},
+ h:{ALFA:H(80,100,'192.168.1.10','R1'),BETA:H(430,230,'192.168.2.10','R2'),GAMMA:H(780,100,'192.168.3.10','R3')},links:[['ALFA','R1'],['R1','R2'],['R2','R3'],['R3','GAMMA'],['R2','BETA']],
+ t:{R1:[],R2:[],R3:[]},max:{R1:1,R2:2,R3:1},f:[{a:'ALFA',b:'BETA'},{a:'ALFA',b:'GAMMA'},{a:'BETA',b:'GAMMA'}],
+ sol:{R1:[['0.0.0.0/0','10.0.12.2']],R2:[['192.168.1.0/24','10.0.12.1'],['192.168.3.0/24','10.0.23.2']],R3:[['0.0.0.0/0','10.0.23.1']]}},
+{name:'L\'intercettazione',story:'Controlli RX. Fai passare da RX i pacchetti diretti alla BANCA, senza toccare il traffico verso il BACKUP, che sta nella stessa rete. Le rotte tratteggiate non si possono cambiare, ma puoi aggiungerne.',hint:'Vince il prefisso più lungo. /32 indica un solo indirizzo. E anche RX deve sapere dove inoltrare.',
+ r:{R1:R(230,90,'192.168.1.1/24','10.0.12.1/30'),R2:R(430,90,'10.0.12.2/30','10.0.23.1/30','10.0.24.1/30'),R3:R(650,90,'10.0.23.2/30','192.168.3.1/24','10.0.43.2/30'),RX:R(540,250,'10.0.24.2/30','10.0.43.1/30')},
+ h:{VITTIMA:H(70,90,'192.168.1.10','R1'),BANCA:H(790,60,'192.168.3.10','R3'),BACKUP:H(790,180,'192.168.3.20','R3')},links:[['VITTIMA','R1'],['R1','R2'],['R2','R3'],['R2','RX'],['RX','R3'],['R3','BANCA'],['R3','BACKUP']],
+ t:{R1:[['192.168.3.0/24','10.0.12.2',1]],R2:[['192.168.3.0/24','10.0.23.2',1],['192.168.1.0/24','10.0.12.1',1]],R3:[['192.168.1.0/24','10.0.23.1',1]],RX:[]},
+ f:[{a:'VITTIMA',b:'BANCA',via:'RX'},{a:'VITTIMA',b:'BACKUP',avoid:'RX'}],
+ sol:{R2:[['192.168.3.10/32','10.0.24.2']],RX:[['192.168.3.0/24','10.0.43.2']]}},
+{name:'La grande fuga',story:'R2 è sorvegliato. Collega il tuo PC al covo senza che nessun pacchetto, né all\'andata né al ritorno, passi da R2.',hint:'Il giro lungo è R1, R3, R5, R4. Cambia anche le vecchie rotte e controlla il ritorno.',
+ r:{R1:R(220,160,'192.168.1.1/24','10.0.12.1/30','10.0.13.1/30'),R2:R(430,60,'10.0.12.2/30','10.0.24.1/30'),R3:R(330,270,'10.0.13.2/30','10.0.35.1/30'),R5:R(540,270,'10.0.35.2/30','10.0.54.1/30'),R4:R(650,160,'10.0.24.2/30','10.0.54.2/30','192.168.4.1/24')},
+ h:{PC:H(70,160,'192.168.1.10','R1'),COVO:H(790,160,'192.168.4.10','R4')},links:[['PC','R1'],['R1','R2'],['R2','R4'],['R1','R3'],['R3','R5'],['R5','R4'],['R4','COVO']],
+ t:{R1:[['192.168.4.0/24','10.0.12.2']],R2:[['192.168.4.0/24','10.0.24.2',1],['192.168.1.0/24','10.0.12.1',1]],R3:[],R4:[['192.168.1.0/24','10.0.24.1']],R5:[]},
+ f:[{a:'PC',b:'COVO',avoid:'R2'}],
+ sol:{R1:[['192.168.4.0/24','10.0.13.2']],R3:[['192.168.4.0/24','10.0.35.2'],['192.168.1.0/24','10.0.13.1']],R5:[['192.168.4.0/24','10.0.54.2'],['192.168.1.0/24','10.0.35.1']],R4:[['192.168.1.0/24','10.0.54.1']]}}
+];
+function trace(L,T,from,to){
+ const dst=ip(L.h[to].ip);let cur=L.h[from].r;const path=[from,cur],log=[];
+ for(let ttl=12;ttl>0;ttl--){
+  const ifs=L.r[cur].if.map(cidr);let best=null;
+  ifs.forEach(c=>{if(inNet(dst,c)&&(!best||c.p>best.p))best={p:c.p,direct:true}});
+  for(const [d,nh] of T[cur]){const c=cidr(d);if(c&&c.aligned&&inNet(dst,c)&&(!best||c.p>best.p))best={p:c.p,d,nh}}
+  if(!best)return{ok:false,path,log,why:cur+': nessuna rotta verso '+L.h[to].ip};
+  if(best.direct){path.push(to);log.push(cur+': rete collegata, consegnato a '+to);return{ok:true,path,log}}
+  const n=ip(best.nh);
+  if(n===null||!ifs.some(c=>inNet(n,c)))return{ok:false,path,log,why:cur+': next hop "'+best.nh+'" non raggiungibile direttamente'};
+  const nx=Object.keys(L.r).find(k=>k!==cur&&L.r[k].if.some(f=>ip(f.split('/')[0])===n));
+  if(!nx)return{ok:false,path,log,why:cur+': nessun router vicino ha l\'IP '+best.nh};
+  log.push(cur+': uso '+best.d+' → '+best.nh+' ('+nx+')');cur=nx;path.push(cur);
+ }
+ return{ok:false,path,log,why:'TTL scaduto: il pacchetto gira in tondo'};
+}
+function check(L,T){
+ return L.f.map(f=>{const go=trace(L,T,f.a,f.b),back=go.ok?trace(L,T,f.b,f.a):null;let why=!go.ok?go.why:!back.ok?back.why:'';
+  if(!why&&f.via&&!go.path.includes(f.via))why='il ping funziona, ma l\'andata non passa da '+f.via;
+  if(!why&&f.avoid&&[...go.path,...back.path].includes(f.avoid))why='il ping funziona, ma passa da '+f.avoid;
+  return{f,go,back,ok:!why,why}});
+}
+/*UI*/
+const $=id=>document.getElementById(id);
+const fresh=i=>JSON.parse(JSON.stringify(LEVELS[i].t));
+let S={cur:0,lv:LEVELS.map((_,i)=>({t:fresh(i),fail:0,hint:false,pts:null}))};
+try{const s=JSON.parse(localStorage.getItem('nexthop'));if(s&&s.lv&&s.lv.length===LEVELS.length)S=s}catch(e){}
+const save=()=>{try{localStorage.setItem('nexthop',JSON.stringify(S))}catch(e){}};
+let anim=0;
+const el=(t,a={},txt)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;return e};
+const pos=(L,n)=>L.r[n]||L.h[n];
+function drawMap(L){
+ const m=$('map');m.replaceChildren();m.setAttribute('viewBox','0 0 860 320');
+ for(const [a,b] of L.links){const p=pos(L,a),q=pos(L,b);m.append(el('line',{x1:p.x,y1:p.y,x2:q.x,y2:q.y,stroke:'var(--line)','stroke-width':3}));
+  if(L.r[a]&&L.r[b]){let net='';for(const f of L.r[a].if)if(L.r[b].if.some(g=>netStr(g)===netStr(f)))net=netStr(f);
+   const x=(p.x+q.x)/2,y=(p.y+q.y)/2,flat=p.y===q.y;m.append(el('text',{x,y:flat?y-38:y,'text-anchor':'middle','font-size':11,fill:'var(--amber)',stroke:'var(--panel)','stroke-width':4,'paint-order':'stroke'},net))}}
+ for(const n in L.r){const p=L.r[n];m.append(el('circle',{cx:p.x,cy:p.y,r:26,fill:'var(--bg)',stroke:'var(--cyan)','stroke-width':2}),el('text',{x:p.x,y:p.y+5,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'var(--fg)'},n))}
+ for(const n in L.h){const p=L.h[n];m.append(el('rect',{x:p.x-48,y:p.y-18,width:96,height:36,rx:3,fill:'var(--bg)',stroke:'var(--amber)'}),el('text',{x:p.x,y:p.y+5,'text-anchor':'middle','font-size':13,fill:'var(--fg)'},n),el('text',{x:p.x,y:p.y+34,'text-anchor':'middle','font-size':11,fill:'var(--dim)'},p.ip))}
+ m.append(el('circle',{id:'pkt',r:8,fill:'var(--ok)',visibility:'hidden'}));
+}
+function animate(L,paths){
+ const id=++anim,d=$('pkt');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const seg=[];for(const p of paths)for(let i=1;i<p.path.length;i++)seg.push([pos(L,p.path[i-1]),pos(L,p.path[i]),p.ok]);
+ let t0;const step=t=>{if(id!==anim)return;t0??=t;const k=(t-t0)/300,i=Math.floor(k);if(i>=seg.length){d.setAttribute('visibility','hidden');return}
+  const [a,b,ok]=seg[i],u=k-i;d.setAttribute('cx',a.x+(b.x-a.x)*u);d.setAttribute('cy',a.y+(b.y-a.y)*u);d.setAttribute('fill',ok?'var(--ok)':'var(--bad)');d.setAttribute('visibility','visible');requestAnimationFrame(step)};
+ requestAnimationFrame(step);
+}
+const say=(t,c)=>{const s=document.createElement('div');s.textContent=t;if(c)s.className=c;$('log').append(s)};
+const maxUnlocked=()=>{const i=S.lv.findIndex(l=>l.pts===null);return i<0?LEVELS.length-1:i};
+function header(){
+ $('score').textContent='punti '+S.lv.reduce((a,l)=>a+(l.pts||0),0)+' / '+LEVELS.length*100;
+ $('nav').replaceChildren(...LEVELS.map((l,i)=>{const b=document.createElement('button');b.textContent=(i+1)+(S.lv[i].pts!==null?' ✓':'');b.title=l.name;b.disabled=i>maxUnlocked();b.setAttribute('aria-current',i===S.cur);b.onclick=()=>load(i);return b}));
+}
+function routers(){
+ const L=LEVELS[S.cur],T=S.lv[S.cur].t;
+ $('routers').replaceChildren(...Object.keys(L.r).map(n=>{
+  const box=document.createElement('div');box.className='panel';const max=L.max?.[n];
+  box.innerHTML='<h3>'+n+(max?' · max '+max+(max>1?' rotte':' rotta'):'')+'</h3><div class="if">'+L.r[n].if.map(f=>'interfaccia '+f.split('/')[0]+' → rete '+netStr(f)).join('<br>')+'</div><div class="rt"><span>destinazione/prefisso</span><span>next hop</span><span></span></div>';
+  T[n].forEach((row,j)=>{const g=document.createElement('div');g.className='rt';
+   [0,1].forEach(k=>{const i=document.createElement('input');i.id=n+'-'+j+'-'+k;i.value=row[k];i.readOnly=!!row[2];i.placeholder=k?'IP del vicino':'rete/prefisso';i.setAttribute('aria-label',n+(k?' next hop':' destinazione'));i.spellcheck=false;i.oninput=()=>{row[k]=i.value.trim();i.classList.remove('err');save()};g.append(i)});
+   const x=document.createElement('button');x.textContent='×';x.disabled=!!row[2];x.setAttribute('aria-label','Elimina rotta');x.onclick=()=>{T[n].splice(j,1);save();routers()};g.append(x);box.append(g)});
+  const add=document.createElement('button');add.textContent='+ rotta';add.style.marginTop='8px';add.disabled=!!max&&T[n].length>=max;add.onclick=()=>{T[n].push(['','']);save();routers();$(n+'-'+(T[n].length-1)+'-0').focus()};box.append(add);return box}));
+}
+function load(i){
+ if(i>maxUnlocked())i=maxUnlocked();
+ anim++;S.cur=i;const L=LEVELS[i],st=S.lv[i];
+ $('title').textContent='Livello '+(i+1)+': '+L.name;$('story').textContent=L.story;
+ $('goals').replaceChildren(...L.f.map(f=>{const li=document.createElement('li');li.textContent='ping '+f.a+' ⇄ '+f.b+(f.via?' (andata attraverso '+f.via+')':'')+(f.avoid?' (senza passare da '+f.avoid+')':'');return li}));
+ $('hint').textContent=L.hint;$('hint').hidden=!st.hint;$('next').hidden=st.pts===null||i===LEVELS.length-1;
+ $('log').replaceChildren();say(st.pts===null?'In attesa di comandi…':'Livello già superato: '+st.pts+' punti.','dim');
+ drawMap(L);routers();header();save();
+}
+$('run').onclick=()=>{
+ const L=LEVELS[S.cur],st=S.lv[S.cur];$('log').replaceChildren();let bad=false;
+ for(const n in st.t)st.t[n].forEach((r,j)=>{const c=cidr(r[0]);let m='';
+  if(!c){m='destinazione scritta male (esempio: 192.168.9.0/24)';$(n+'-'+j+'-0').classList.add('err')}
+  else if(!c.aligned){m=r[0]+' non è un indirizzo di rete: con /'+c.p+' sarebbe '+netStr(r[0]);$(n+'-'+j+'-0').classList.add('err')}
+  else if(ip(r[1])===null){m='next hop scritto male';$(n+'-'+j+'-1').classList.add('err')}
+  if(m){say(n+', riga '+(j+1)+': '+m,'bad');bad=true}});
+ if(bad){say('Correggi la sintassi e rilancia (nessuna penalità).','dim');return}
+ const res=check(L,st.t),paths=[];
+ for(const x of res){say('$ ping '+x.f.b+'   (da '+x.f.a+')');say('andata','dim');x.go.log.forEach(l=>say('  '+l));paths.push(x.go);
+  if(x.back){say('ritorno','dim');x.back.log.forEach(l=>say('  '+l));paths.push(x.back)}
+  say(x.ok?'✓ obiettivo raggiunto':'✗ '+x.why,x.ok?'ok':'bad')}
+ if(res.every(x=>x.ok)){if(st.pts===null)st.pts=Math.max(30,100-10*st.fail-(st.hint?20:0));say('ACCESSO OTTENUTO: livello superato, '+st.pts+' punti.','ok');
+  if(S.lv.every(l=>l.pts!==null))say('Missione completa. Chiama il prof.','ok');$('next').hidden=S.cur===LEVELS.length-1}
+ else{if(st.pts===null)st.fail++;say('Livello non superato.','bad')}
+ animate(L,paths);header();save();
+};
+$('hintb').onclick=()=>{S.lv[S.cur].hint=true;$('hint').hidden=false;save()};
+$('reset').onclick=()=>{S.lv[S.cur].t=fresh(S.cur);load(S.cur)};
+$('next').onclick=()=>{load(S.cur+1);scrollTo(0,0)};
+load(S.cur);
+</script>
+
+</body></html>

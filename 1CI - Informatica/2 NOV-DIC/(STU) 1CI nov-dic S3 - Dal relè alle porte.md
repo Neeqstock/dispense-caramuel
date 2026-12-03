@@ -147,11 +147,11 @@ Con A, B e C le righe sono otto, sempre in ordine binario: 000, 001, 010, 011, 1
 
 Lo stesso concetto ha più nomi, a seconda di chi lo usa. Se a matematica hai già incontrato i simboli, ritrovali qui.
 
-| Nome | Con le parole | Simbolo di matematica | Quando è 1 |
-| --- | --- | --- | --- |
-| **NOT** | non A | ¬A | A è 0 |
-| **AND** | A e B | A ∧ B | tutti e due sono 1 |
-| **OR** | A o B | A ∨ B | almeno uno è 1 |
+| Nome    | Con le parole | Simbolo di matematica | Quando è 1         |
+| ------- | ------------- | --------------------- | ------------------ |
+| **NOT** | non A         | ¬A                    | A è 0              |
+| **AND** | A e B         | A ∧ B                 | tutti e due sono 1 |
+| **OR**  | A o B         | A ∨ B                 | almeno uno è 1     |
 
 *Didascalia: gli stessi tre concetti con i nomi dell'informatica e con i simboli della matematica.*
 

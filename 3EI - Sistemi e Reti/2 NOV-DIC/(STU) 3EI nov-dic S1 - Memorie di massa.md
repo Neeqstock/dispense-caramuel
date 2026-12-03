@@ -27,6 +27,7 @@ In queste quattro lezioni useremo un filo comune: *come si prepara un PC per far
 ## Memoria volatile e persistente
 
 ### ✅ Volatile e persistente
+#fatto👍 
 
 Prova questa scena. Stai scrivendo un file di testo senza salvarlo. Qualcuno stacca la spina del PC. Quando lo riaccendi, quel testo non c'è più. Le foto delle vacanze, invece, sono ancora lì. Che cosa cambia tra i due casi? Il posto in cui stavano i dati.
 
@@ -100,12 +101,12 @@ I piatti magnetici che girano e il braccetto con la testina che si sposta sulla 
 
 ### ✅ Confronto RAM, SSD, HDD e USB
 
-| Memoria | Persistente? | Capacità tipica | Tempo di accesso tipico |
-|---|---|---|---|
-| RAM | No | 8–16 GB | circa 0,0001 ms |
-| SSD | Sì | 256 GB – 2 TB | circa 0,1 ms |
-| HDD | Sì | 1–4 TB | circa 5–10 ms |
-| Chiavetta USB | Sì | 16–128 GB | più lenta di un SSD, molto variabile |
+| Memoria       | Persistente? | Capacità tipica | Tempo di accesso tipico              |
+| ------------- | ------------ | --------------- | ------------------------------------ |
+| RAM           | No           | 8–16 GB         | circa 0,0001 ms                      |
+| SSD           | Sì           | 256 GB – 2 TB   | circa 0,1 ms                         |
+| HDD           | Sì           | 1–4 TB          | circa 5–10 ms                        |
+| Chiavetta USB | Sì           | 16–128 GB       | più lenta di un SSD, molto variabile |
 
 *Valori tipici e approssimati (2026), utili solo come ordini di grandezza.*
 
@@ -145,6 +146,7 @@ Il **formato** è la forma e la dimensione fisica del disco:
 - **M.2:** una piccola schedina rettangolare che si avvita direttamente sulla scheda madre, senza cavi.
 
 ### ✅ Interfaccia e protocollo
+#fatto👍 
 
 L'**interfaccia** è il collegamento elettrico e il linguaggio con cui il disco parla alla scheda madre (richiamando i bus di ottobre).
 
