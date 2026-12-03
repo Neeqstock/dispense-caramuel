@@ -103,7 +103,7 @@ Con due NAND: la prima calcola la NAND, la seconda la capovolge usando gli ingre
 
 <iframe src="Allegati/s4-nand-costruzioni.html" title="NAND interattive: costruisci NOT, AND e OR e segui i valori sui fili" width="100%" height="480" style="border:0;max-width:640px" loading="lazy"></iframe>
 
-🎮 **Prova:** scegli NOT, AND o OR, cambia gli ingressi e segui i valori sui fili da una NAND all'altra.
+🎮 **Prova:** [apri le NAND interattive](https://neeqstock.github.io/dispense-caramuel/1CI%20-%20Informatica/2%20NOV-DIC/Allegati/s4-nand-costruzioni.html), scegli NOT, AND o OR, cambia gli ingressi e segui i valori sui fili da una NAND all'altra.
 
 *Didascalia: un solo tipo di porta, collegato in modi diversi, realizza NOT, AND e OR. Schema originale per questa dispensa.*
 

@@ -40,7 +40,7 @@ Un relè ha un ingresso e un contatto d'uscita:
 
 <iframe src="Allegati/s3-rele.html" title="Relè interattivo: dai corrente alla bobina e guarda la lamella spostarsi da NC a NO" width="100%" height="400" style="border:0;max-width:640px" loading="lazy"></iframe>
 
-🎮 **Prova:** premi il pulsante e guarda quale lampada si accende.
+🎮 **Prova:** [apri il relè interattivo](https://neeqstock.github.io/dispense-caramuel/1CI%20-%20Informatica/2%20NOV-DIC/Allegati/s3-rele.html), premi il pulsante e guarda quale lampada si accende.
 
 *Didascalia: «Normalmente» descrive lo stato a riposo, cioè con bobina non alimentata. A riposo il contatto comune COM tocca NC; quando la bobina è alimentata, la lamella si sposta e COM tocca NO. Schema originale per questa dispensa.*
 
@@ -66,7 +66,7 @@ No: il relè è un mattone fisico; la porta è la funzione realizzata, con relè
 
 <iframe src="Allegati/s3-serie-parallelo.html" title="Circuiti interattivi: interruttori in serie (AND), in parallelo (OR) e relè chiuso a riposo (NOT), con tabella di verità" width="100%" height="440" style="border:0;max-width:640px" loading="lazy"></iframe>
 
-🎮 **Prova:** cambia A e B e cerca da solo quando la lampadina si accende. Poi controlla la riga evidenziata nella tabella.
+🎮 **Prova:** [apri i circuiti interattivi](https://neeqstock.github.io/dispense-caramuel/1CI%20-%20Informatica/2%20NOV-DIC/Allegati/s3-serie-parallelo.html), cambia A e B e cerca da solo quando la lampadina si accende. Poi controlla la riga evidenziata nella tabella.
 
 *Didascalia: AND richiede due contatti chiusi in serie; OR funziona con almeno un contatto chiuso in parallelo. Schema originale per questa dispensa.*
 

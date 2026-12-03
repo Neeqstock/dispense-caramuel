@@ -115,7 +115,7 @@ Quindi per sommare due bit bastano **due porte**. Questo circuito si chiama **se
 
 <iframe src="Allegati/s5-semisommatore.html" title="Semisommatore interattivo: cambia A e B e osserva somma S e riporto C" width="100%" height="400" style="border:0;max-width:640px" loading="lazy"></iframe>
 
-🎮 **Prova:** cambia A e B e guarda quali uscite si accendono.
+🎮 **Prova:** [apri il semisommatore interattivo](https://neeqstock.github.io/dispense-caramuel/1CI%20-%20Informatica/2%20NOV-DIC/Allegati/s5-semisommatore.html), cambia A e B e guarda quali uscite si accendono.
 
 *Didascalia: il semisommatore. A e B entrano in due porte (XOR e AND): da una esce la somma S, dall'altra il riporto C.*
 
@@ -152,7 +152,7 @@ Colonna per colonna, da destra: `0 + 1 = 1`; `1 + 1 = 10` (scrivo 0, riporto 1);
 
 <iframe src="Allegati/s5-somma-colonne.html" title="Somma binaria in colonna interattiva: scegli i bit e segui i riporti colonna per colonna" width="100%" height="400" style="border:0;max-width:640px" loading="lazy"></iframe>
 
-🎮 **Prova:** premi *Prossima colonna* e guarda il riporto spostarsi a sinistra. Poi cambia i bit e prova `5 + 6`.
+🎮 **Prova:** [apri la somma interattiva](https://neeqstock.github.io/dispense-caramuel/1CI%20-%20Informatica/2%20NOV-DIC/Allegati/s5-somma-colonne.html), premi *Prossima colonna* e guarda il riporto spostarsi a sinistra. Poi cambia i bit e prova `5 + 6`.
 
 *Didascalia: il riporto nasce in una colonna e passa a quella immediatamente a sinistra. Schema originale per questa dispensa.*
 
