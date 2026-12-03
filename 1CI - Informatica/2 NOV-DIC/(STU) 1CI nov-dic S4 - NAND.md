@@ -5,7 +5,7 @@
 **1CI · Novembre-Dicembre · S4 · Teoria**
 ⏱️ **Tempo di studio: circa 20 minuti per i soli ✅** · 🔍 altri 10 · 🤓 facoltativo · nessun compito a casa obbligatorio.
 
->**Legenda:** ✅ da sapere · 🔍 per capire fino in fondo · 🤓 facoltativo, per curiosi · 📜 storia · 🧪 esempio · ✏️ da fare · ⚠️ errore comune · 🎮 gioco · 🛠️ strumento · 💭 da pensare · 🚪 uscita · 🃏 flashcard: rispondi a voce, poi apri per controllare
+>**Legenda:** ✅ da sapere · 🔍 per capire fino in fondo · 🤓 facoltativo, per curiosi · 📜 storia · 🧪 esempio · ✏️ da fare · ⚠️ errore comune · 🎮 gioco · 🛠️ strumento · 🎬 video · 💭 da pensare · 🚪 uscita · 🃏 flashcard: rispondi a voce, poi apri per controllare
 
 <img src="Allegati/1ci-nov-dic-s4-nand-mappa-html-1.svg" alt="Mappa mentale: NAND" width="100%">
 
@@ -61,12 +61,6 @@ Che il risultato viene capovolto, cioè passa per un NOT.
 
 **Il problema.** Hai soltanto porte NAND. Come fai un NOT? Collega **lo stesso segnale A a tutti e due gli ingressi**: la NAND diventa `A NAND A`.
 
-```text
- A ──┬──┐
-     │  ├─[ NAND ]── NOT A
-     └──┘
-```
-
 | A | A NAND A |
 | --- | --- |
 | 0 | 1 |
@@ -78,14 +72,7 @@ Che il risultato viene capovolto, cioè passa per un NOT.
 
 Una NAND è un AND capovolto. Se la capovolgi ancora, torni all'AND: basta mettere dopo la NAND un NOT, fatto con una seconda NAND.
 
-```text
- A ──┐
-     ├─[ NAND ]──┬──┐
- B ──┘           │  ├─[ NAND ]── A AND B
-                 └──┘
-```
-
-*Didascalia: due NAND. La prima calcola `NOT (A AND B)`, la seconda la capovolge e restituisce `A AND B`.* Ecco un AND fatto con **due** NAND.
+Ecco un AND fatto con **due** NAND.
 
 <details>
 <summary>🃏 <b>Come si fa un NOT con una NAND?</b></summary>
@@ -105,14 +92,6 @@ Con due NAND: la prima calcola la NAND, la seconda la capovolge usando gli ingre
 1. Capovolgi A e capovolgi B (due NOT, fatti con due NAND);
 2. Metti i due risultati in una NAND.
 
-```text
- A ──[ NAND con ingressi uniti = NOT A ]──┐
-                                          ├─[ NAND ]── A OR B
- B ──[ NAND con ingressi uniti = NOT B ]──┘
-```
-
-*Didascalia: tre NAND. Le prime due fanno i NOT, la terza combina.*
-
 | A | B | NOT A | NOT B | NAND dei due | A OR B |
 | --- | --- | --- | --- | --- | --- |
 | 0 | 0 | 1 | 1 | 0 | 0 |
@@ -121,6 +100,10 @@ Con due NAND: la prima calcola la NAND, la seconda la capovolge usando gli ingre
 | 1 | 1 | 0 | 0 | 1 | 1 |
 
 *Didascalia: l'ultima colonna del circuito coincide con la tabella dell'OR.* Ecco un OR fatto con **tre** NAND.
+
+<img src="Allegati/nand-costruzioni.svg" alt="Tre schemi di porte NAND: una NAND realizza NOT, due realizzano AND e tre realizzano OR" width="100%">
+
+*Didascalia: un solo tipo di porta, collegato in modi diversi, realizza NOT, AND e OR. Schema originale per questa dispensa.*
 
 <details>
 <summary>🃏 <b>Quante NAND servono per NOT, AND e OR?</b></summary>
@@ -176,6 +159,10 @@ Anche la **NOR** («NOT OR») è universale: vale 1 solo quando tutti gli ingres
 
 Il computer che guidò le missioni Apollo verso la Luna (nella versione chiamata Block II) era costruito con circuiti integrati che contenevano porte **NOR**: un solo tipo di mattone, ripetuto moltissime volte.
 
+<img src="Allegati/agc-nor2.jpg" width="420" alt="Primo piano di un chip logico del computer di guida Apollo, con fili di collegamento visibili">
+
+*Didascalia: un chip logico NOR dell'Apollo Guidance Computer. Foto storica, non uno schema del circuito.*
+
 ## ✏️ Metti alla prova
 
 1. **Tabella a mano (✅, 2 min).** Scrivi la tabella di verità di una NAND con tre ingressi A, B, C. In quante righe l'uscita vale 0?
@@ -194,10 +181,12 @@ Nella [S3](%28STU%29%201CI%20nov-dic%20S3%20-%20Dal%20rel%C3%A8%20alle%20porte.m
 ## 📚 Fonti e risorse
 
 - [Nandgame](https://nandgame.com/): il gioco proiettato in classe. A casa, solo se vuoi.
+- [NAND gate as Universal Gate](https://www.youtube.com/watch?v=cNFgilYDxuA) · ALL ABOUT ELECTRONICS, **13 min 55 s**, in inglese: osserva come si costruiscono le porte di base con le NAND.
 - [NAND gate (Wikipedia, in inglese)](https://en.wikipedia.org/wiki/NAND_gate): tabella e usi della NAND. Guarda soprattutto la parte sulle porte universali.
 - [Sheffer stroke (Wikipedia, in inglese)](https://en.wikipedia.org/wiki/Sheffer_stroke): la NAND vista dalla logica. Leggi solo l'introduzione.
 - [Apollo Guidance Computer (Wikipedia, in inglese)](https://en.wikipedia.org/wiki/Apollo_Guidance_Computer): il computer delle missioni lunari. Guarda la foto del chip con due porte NOR.
 - **Crediti immagine:** «NAND ANSI Labelled», di Inductiveload, pubblico dominio, da [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:NAND_ANSI_Labelled.svg).
+- **Crediti immagine:** «AGC NOR gate», di Grabert, pubblico dominio, da [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Agc_nor2.jpg).
 
 ---
 

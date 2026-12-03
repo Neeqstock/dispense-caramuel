@@ -5,7 +5,7 @@
 **1CI · Novembre-Dicembre · S5 · Teoria**
 ⏱️ **Tempo di studio: circa 15 minuti per i soli ✅** · 🔍 altri 15 · 🤓 facoltativo · nessun compito a casa obbligatorio.
 
->**Legenda:** ✅ da sapere · 🔍 per capire fino in fondo · 🤓 facoltativo, per curiosi · 📜 storia · 🧪 esempio · ✏️ da fare · ⚠️ errore comune · 🎮 gioco · 🛠️ strumento · 💭 da pensare · 🚪 uscita · 🃏 flashcard: rispondi a voce, poi apri per controllare
+>**Legenda:** ✅ da sapere · 🔍 per capire fino in fondo · 🤓 facoltativo, per curiosi · 📜 storia · 🧪 esempio · ✏️ da fare · ⚠️ errore comune · 🎮 gioco · 🛠️ strumento · 🎬 video · 💭 da pensare · 🚪 uscita · 🃏 flashcard: rispondi a voce, poi apri per controllare
 
 <img src="Allegati/1ci-nov-dic-s5-xor-e-la-somma-mappa-html-1.svg" alt="Mappa mentale: XOR e la somma" width="100%">
 
@@ -16,6 +16,10 @@ Un circuito non sa che cosa sia un numero. Non sa niente. Eppure ogni volta che 
 Nel novembre del 1937 un ricercatore dei Bell Laboratories, George Stibitz, completò un circuito a **relè** che sommava numeri binari. Lo chiamò **Model K**, con la K di *kitchen*, cucina: secondo la storia, lo assemblò sul tavolo della sua cucina. Era il periodo in cui Shannon scriveva la sua tesi: due persone diverse, nello stesso anno, capiscono che gli interruttori possono fare i conti.
 
 Questa dispensa ricostruisce, con le porte che già hai, un circuito come quello. Alla fine saprai perché 1 + 1 fa 10.
+
+<img src="Allegati/model-k-adder-1936.jpg" width="420" alt="Sommatore a relè Model K: due grandi bobine e contatti elettrici montati su una base di legno">
+
+*Didascalia: il sommatore a relè Model K di George Stibitz, conservato al Computer History Museum.*
 
 🎮 **In classe sommiamo con le mani:** due file di cartelli «0» e «1», io faccio il riporto.
 
@@ -144,6 +148,10 @@ Per sommare numeri a più cifre si va **colonna per colonna da destra**, come in
 
 Colonna per colonna, da destra: `0 + 1 = 1`; `1 + 1 = 10` (scrivo 0, riporto 1); `1 + 0 + 1 = 10` (scrivo 0, riporto 1); `0 + 0 + 1 = 1`. Il risultato è `1001`, cioè 9 in decimale: 6 + 3 = 9.
 
+<img src="Allegati/riporto-colonne.svg" alt="Schema dell'addizione 0110 più 0011 uguale 1001, con i riporti che si spostano da destra verso sinistra" width="100%">
+
+*Didascalia: il riporto nasce in una colonna e passa a quella immediatamente a sinistra. Schema originale per questa dispensa.*
+
 ### 🔍 Il riporto che viaggia
 
 Il semisommatore va bene per la colonna di destra, che non riceve riporti. Le altre colonne ricevono **tre** bit: i due da sommare più il riporto della colonna precedente. Serve un **sommatore completo** (*full adder*): somma tre bit e dà due uscite, somma e riporto. Si può costruire con **due semisommatori e un OR**.
@@ -205,9 +213,11 @@ Da un interruttore che decide a un circuito che somma: hai salito tutta la scala
 ## 📚 Fonti e risorse
 
 - [Adder (Wikipedia, in inglese)](https://en.wikipedia.org/wiki/Adder_%28electronics%29): semisommatore e sommatore completo, con gli schemi. Guarda soprattutto le immagini.
+- [Elettronica digitale -038- Semisommatore](https://www.youtube.com/watch?v=H5TYJOHxZYU) · SERGIO PRENLELOUP, **5 min 08 s**, in italiano: guarda la tabella e i due risultati del semisommatore.
 - [George Stibitz (Wikipedia, in inglese)](https://en.wikipedia.org/wiki/George_Stibitz): chi era e il «Model K» del 1937. Leggi la sezione sulla sua carriera.
 - [Nandgame](https://nandgame.com/): per chi vuole costruire il semisommatore da sé.
 - **Crediti immagine:** «Half Adder», di Inductiveload, pubblico dominio, da [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Half_Adder.svg).
+- **Crediti immagine:** «Model K adder 1936», di ArnoldReinhold, licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), da [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Model_K_adder_1936_CHM.agr.jpg).
 
 ---
 

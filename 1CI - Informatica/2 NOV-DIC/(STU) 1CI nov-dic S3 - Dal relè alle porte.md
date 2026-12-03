@@ -5,7 +5,7 @@
 **1CI · Novembre-Dicembre · S3 · Teoria**
 ⏱️ **Tempo di studio: circa 20 minuti per i soli ✅** · 🔍 altri 10 · 🤓 facoltativo · nessun compito a casa obbligatorio.
 
->**Legenda:** ✅ da sapere · 🔍 per capire fino in fondo · 🤓 facoltativo, per curiosi · 📜 storia · 🧪 esempio · ✏️ da fare · ⚠️ errore comune · 🎮 gioco · 🛠️ strumento · 💭 da pensare · 🚪 uscita · 🃏 flashcard: rispondi a voce, poi apri per controllare
+>**Legenda:** ✅ da sapere · 🔍 per capire fino in fondo · 🤓 facoltativo, per curiosi · 📜 storia · 🧪 esempio · ✏️ da fare · ⚠️ errore comune · 🎮 gioco · 🛠️ strumento · 🎬 video · 💭 da pensare · 🚪 uscita · 🃏 flashcard: rispondi a voce, poi apri per controllare
 
 <img src="Allegati/1ci-nov-dic-s3-dal-rele-alle-porte-mappa-html-1.svg" alt="Mappa mentale: Dal relè alle porte" width="100%">
 
@@ -33,10 +33,14 @@ Un **interruttore** apre o chiude un circuito. Si muove con la mano. Un **relè*
 
 Quindi: **una corrente piccola controlla un altro circuito**. Nelle centrali telefoniche e nei primi computer ce n'erano a migliaia. (Sì, è un interruttore che comanda un interruttore. Come i sogni dentro i sogni di *Inception*, ma con più clic.)
 
-Un relè ha due ingressi e un'uscita nascosta:
+Un relè ha un ingresso e un contatto d'uscita:
 
-- **Bobina:** è l'ingresso. Con corrente = 1, senza corrente = 0.
-- **Contatto:** è l'uscita. Può essere **aperto a riposo** (si chiude quando la bobina è alimentata) oppure **chiuso a riposo** (si apre quando la bobina è alimentata).
+- **Bobina:** è l'ingresso. Con corrente = 1, senza corrente = 0. **A riposo** significa che la bobina non è alimentata.
+- **Contatto:** è l'uscita. Un contatto **normalmente aperto (NO)** è aperto a riposo e si chiude quando la bobina è alimentata; uno **normalmente chiuso (NC)** è chiuso a riposo e si apre quando la bobina è alimentata.
+
+<img src="Allegati/rele-no-nc.svg" alt="Relè a riposo e alimentato: a riposo COM tocca NC mentre NO è aperto; alimentando la bobina COM si sposta su NO" width="100%">
+
+*Didascalia: «Normalmente» descrive lo stato a riposo, cioè con bobina non alimentata. A riposo il contatto comune COM tocca NC; quando la bobina è alimentata, la lamella si sposta e COM tocca NO. Schema originale per questa dispensa.*
 
 <details>
 <summary>🃏 <b>Che cos'è un relè?</b></summary>
@@ -58,15 +62,13 @@ No: il relè è un mattone fisico; la porta è la funzione realizzata, con relè
 
 ## 🔀 Decisioni con gli interruttori
 
+<img src="Allegati/rele-e-porte.svg" alt="Due circuiti: interruttori in serie per AND e in parallelo per OR" width="100%">
+
+*Didascalia: AND richiede due contatti chiusi in serie; OR funziona con almeno un contatto chiuso in parallelo. Schema originale per questa dispensa.*
+
 ### ✅ In serie: AND
 
 **Il problema.** Una lampadina deve accendersi **solo se** due interruttori A e B sono chiusi. Come si collegano? Mettendoli **in serie**, uno dopo l'altro sullo stesso filo. Se ne manca uno, la corrente si ferma.
-
-```text
-pila ──[ A ]──[ B ]──( lampadina )── pila
-```
-
-*Didascalia: due interruttori in serie. La corrente passa solo se A e B sono chiusi.*
 
 Questa decisione si chiama **AND** («e»).
 
@@ -74,25 +76,15 @@ Questa decisione si chiama **AND** («e»).
 
 Ora la lampadina deve accendersi se **almeno uno** dei due interruttori è chiuso. I due interruttori stanno su **due strade separate** che si ricongiungono: basta che una sia aperta alla corrente.
 
-```text
-         ┌──[ A ]──┐
-pila ────┤         ├──( lampadina )── pila
-         └──[ B ]──┘
-```
-
-*Didascalia: due interruttori in parallelo. Basta che uno sia chiuso.* Questa decisione si chiama **OR** («o»).
+Questa decisione si chiama **OR** («o»).
 
 ### ✅ Capovolgere: NOT
 
 Per capovolgere una risposta serve un relè con il contatto **chiuso a riposo**. Senza corrente nella bobina la lampadina è accesa; se la bobina riceve corrente, il contatto si apre e la lampadina si spegne.
 
-```text
-ingresso A ──► bobina del relè        pila ──[ contatto del relè ]──( lampadina )── pila
-```
-
 Questa decisione si chiama **NOT** («non»).
 
-🧪 **Un NOT che usi ogni giorno.** Sul telefono, il Wi-Fi è attivo se la modalità aereo **non** è attiva.
+🧪 **Modello semplificato.** Immagina un dispositivo in cui il Wi-Fi si attiva solo se la modalità aereo non è attiva. In questo esempio inventato, «Wi-Fi attivo» è il NOT di «modalità aereo attiva»: i telefoni reali possono comportarsi diversamente.
 
 <details>
 <summary>🃏 <b>Con quale collegamento si ottiene un AND?</b></summary>
@@ -258,6 +250,22 @@ Negli anni Quaranta alcuni grandi calcolatori erano fatti proprio di relè, come
 
 **🚪 Uscita.** Rispondi con tre azioni: 1) disegna due interruttori che accendano la lampadina solo se sono tutti e due chiusi; 2) scrivi la tabella di verità di un OR a due ingressi; 3) dimmi quante righe ha la tabella con quattro ingressi.
 
+## 🔣 Come si disegnano le porte
+
+Finora abbiamo disegnato interruttori e relè. Nei manuali e nei progetti i circuiti si disegnano con **simboli standard**: ogni porta ha la sua forma, e i fili entrano da sinistra ed escono a destra.
+
+<img src="Allegati/simboli-porte.svg" alt="Simboli delle porte NOT (triangolo con cerchietto), AND (lato destro tondo) e OR (lato sinistro incavato e punta a destra), con le scritture NOT A, A AND B e A OR B" width="100%">
+
+*Didascalia: i simboli più usati (stile ANSI) e le scritture che già conosci. Il cerchietto vuol dire «capovolgi»: lo ritroverai nella NAND. Schema originale per questa dispensa.*
+
+## 👀 Un assaggio: come possono diventare
+
+Con poche porte si fanno già cose utili. Il circuito a sinistra ne usa **cinque** e somma tre bit: lo costruiremo noi nelle prossime dispense. Ripetendo e collegando porte di questo tipo si arriva ai circuiti dei processori. Non devi capire il disegno a destra: serve solo a vedere dove porta l'idea.
+
+<img src="Allegati/circuito-teaser.svg" alt="A sinistra un circuito di cinque porte, due XOR, due AND e un OR, che somma tre bit; a destra una fitta rete di porte ripetute che rappresenta un processore" width="100%">
+
+*Didascalia: a sinistra un sommatore reale di cinque porte; a destra una rappresentazione stilizzata, non un vero processore, di quante porte servono in un chip moderno. Schema originale per questa dispensa.*
+
 ## 🔗 Dove andiamo
 
 Nella [S2](%28STU%29%201CI%20nov-dic%20S2%20-%20Il%20boot.md) la staffetta partiva da un chip. Ora sai di che cosa è fatto: di decisioni a due risposte. Nella prossima dispensa scopriamo che **una sola porta basta** a costruire tutte le altre. Poi un circuito imparerà a **sommare**.
@@ -265,6 +273,7 @@ Nella [S2](%28STU%29%201CI%20nov-dic%20S2%20-%20Il%20boot.md) la staffetta parti
 ## 📚 Fonti e risorse
 
 - [Nandgame](https://nandgame.com/): il gioco proiettato in classe; si parte dai relè e si costruisce un computer. Provalo a casa se hai voglia, nessun obbligo.
+- [Relay computer ep. 1 - Basic logic gates](https://www.youtube.com/watch?v=F__TroRudww) · Clickety Clack, **11 min 16 s**, in inglese: guarda come i relè realizzano le prime porte logiche.
 - [Logica booleana (Wikipedia)](https://it.wikipedia.org/wiki/Logica_booleana): storia di Boole. Leggi solo l'inizio.
 - [A Symbolic Analysis of Relay and Switching Circuits (Wikipedia, in inglese)](https://en.wikipedia.org/wiki/A_Symbolic_Analysis_of_Relay_and_Switching_Circuits): la tesi di Shannon. Leggi la prima frase.
 - **Crediti immagine:** «Bell Relay Computer», fotografia dell'esercito degli Stati Uniti, pubblico dominio, da [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bell_Relay_Computer.png).

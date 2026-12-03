@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="title desc">
+  <title id="title">Interruttori in serie e in parallelo</title>
+  <desc id="desc">Due circuiti illustrano AND con due interruttori in serie e OR con due rami in parallelo.</desc>
+  <defs>
+    <style>
+      text { font-family: "Trebuchet MS", Arial, sans-serif; fill: #314155; }
+      .card { fill: #fffaf1; stroke: #53667c; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .wire { fill: none; stroke: #53667c; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+      .contact { fill: #f7d88a; stroke: #836828; stroke-width: 3; }
+      .lamp { fill: #ffe69a; stroke: #9c7622; stroke-width: 3; }
+      .heading { font-size: 25px; font-weight: 700; }
+      .label { font-size: 19px; font-weight: 700; }
+      .small { font-size: 17px; }
+    </style>
+  </defs>
+  <rect width="960" height="400" rx="28" fill="#f3f0e9"/>
+  <g transform="rotate(-0.45 240 200)">
+    <rect class="card" x="22" y="24" width="444" height="350" rx="27"/>
+    <text class="heading" x="244" y="67" text-anchor="middle">IN SERIE · AND</text>
+    <text class="small" x="244" y="96" text-anchor="middle">la corrente passa solo se A e B sono chiusi</text>
+    <path class="wire" d="M92 205 H163 M199 205 H257 M293 205 H365 M401 205 H424 V290 H92 V253"/>
+    <path class="wire" d="M92 205 V218 M92 253 V290"/>
+    <circle class="contact" cx="163" cy="205" r="7"/>
+    <circle class="contact" cx="199" cy="205" r="7"/>
+    <path class="wire" d="M163 205 Q179 198 199 205"/>
+    <circle class="contact" cx="257" cy="205" r="7"/>
+    <circle class="contact" cx="293" cy="205" r="7"/>
+    <path class="wire" d="M257 205 Q275 198 293 205"/>
+    <circle class="lamp" cx="383" cy="205" r="18"/>
+    <path class="wire" d="M375 197 L391 213 M391 197 L375 213"/>
+    <path d="M77 218 H107 M83 253 H101" stroke="#53667c" stroke-width="4" stroke-linecap="round"/>
+    <text class="label" x="181" y="178" text-anchor="middle">A</text>
+    <text class="label" x="275" y="178" text-anchor="middle">B</text>
+    <text class="small" x="244" y="333" text-anchor="middle">A=1 e B=1 → lampada accesa</text>
+  </g>
+  <g transform="rotate(0.35 720 200)">
+    <rect class="card" x="494" y="24" width="444" height="350" rx="27"/>
+    <text class="heading" x="716" y="67" text-anchor="middle">IN PARALLELO · OR</text>
+    <text class="small" x="716" y="96" text-anchor="middle">basta che una delle due strade sia chiusa</text>
+    <path class="wire" d="M554 205 H600 V157 H650 M600 205 V253 H650 M686 157 H806 V205 M686 253 H806 V205 H824 M860 205 H868 V290 H554 V253"/>
+    <circle class="contact" cx="650" cy="157" r="7"/>
+    <circle class="contact" cx="686" cy="157" r="7"/>
+    <path class="wire" d="M650 157 Q668 150 686 157"/>
+    <circle class="contact" cx="650" cy="253" r="7"/>
+    <circle class="contact" cx="686" cy="253" r="7"/>
+    <path class="wire" d="M650 253 Q668 246 686 253"/>
+    <circle class="lamp" cx="842" cy="205" r="18"/>
+    <path class="wire" d="M834 197 L850 213 M850 197 L834 213"/>
+    <path d="M539 218 H569 M545 253 H563" stroke="#53667c" stroke-width="4" stroke-linecap="round"/>
+    <text class="label" x="668" y="134" text-anchor="middle">A</text>
+    <text class="label" x="668" y="284" text-anchor="middle">B</text>
+    <text class="small" x="716" y="333" text-anchor="middle">A=1 oppure B=1 → lampada accesa</text>
+  </g>
+</svg>

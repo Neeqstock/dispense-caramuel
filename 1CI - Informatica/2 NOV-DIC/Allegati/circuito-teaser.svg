@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" role="img" aria-labelledby="title desc">
+  <title id="title">Da poche porte a un circuito enorme</title>
+  <desc id="desc">A sinistra un piccolo circuito di cinque porte che somma tre bit. A destra, ingrandendo la scala, una fitta rete di porte e fili che rappresenta un processore.</desc>
+  <defs>
+    <style>
+      text { font-family: "Trebuchet MS", Arial, sans-serif; fill: #314155; }
+      .card { fill: #fffaf1; stroke: #53667c; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .wire { fill: none; stroke: #53667c; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .thin { fill: none; stroke: #8da0b5; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+      .and { fill: #dceafb; stroke: #57799f; stroke-width: 3; }
+      .or { fill: #f9e5e1; stroke: #b65f57; stroke-width: 3; }
+      .xor { fill: #e1f0e3; stroke: #548064; stroke-width: 3; }
+      .heading { font-size: 24px; font-weight: 700; }
+      .label { font-size: 17px; font-weight: 700; }
+      .small { font-size: 15px; }
+      .pill { fill: #f5e8bd; stroke: #ad8b3d; stroke-width: 2; }
+    </style>
+    <g id="mAnd"><path class="and" d="M0 0 H9 A10 10 0 0 1 9 20 H0 Z"/><path class="thin" d="M-7 5 H0 M-7 15 H0 M19 10 H26"/></g>
+    <g id="mOr"><path class="or" d="M0 0 H6 C14 0 18 5 20 10 C18 15 14 20 6 20 H0 C4 15 4 5 0 0 Z"/><path class="thin" d="M-7 5 H2 M-7 15 H2 M20 10 H26"/></g>
+    <g id="mXor"><path class="xor" d="M3 0 H8 C14 0 18 5 20 10 C18 15 14 20 8 20 H3 C7 15 7 5 3 0 Z"/><path class="thin" d="M0 0 C4 5 4 15 0 20 M-7 5 H4 M-7 15 H4 M20 10 H26"/></g>
+    <g id="row">
+      <use href="#mAnd" x="0" y="0"/><use href="#mOr" x="40" y="0"/><use href="#mXor" x="80" y="0"/><use href="#mAnd" x="120" y="0"/>
+      <use href="#mXor" x="160" y="0"/><use href="#mOr" x="200" y="0"/><use href="#mAnd" x="240" y="0"/><use href="#mXor" x="280" y="0"/>
+      <use href="#mOr" x="320" y="0"/><use href="#mAnd" x="360" y="0"/>
+    </g>
+  </defs>
+  <rect width="1000" height="420" rx="28" fill="#f3f0e9"/>
+
+  <g transform="rotate(-0.3 250 210)">
+    <rect class="card" x="18" y="22" width="440" height="376" rx="26"/>
+    <text class="heading" x="238" y="62" text-anchor="middle">5 porte: un sommatore</text>
+    <text class="small" x="238" y="87" text-anchor="middle">somma A, B e il riporto in entrata R</text>
+    <text class="label" x="38" y="156">A</text><text class="label" x="38" y="212">B</text><text class="label" x="38" y="372">R</text>
+    <path class="wire" d="M60 150 H120 M60 206 H120 M60 366 H240 M240 366 V210 H270 M240 340 H270"/>
+    <path class="wire" d="M90 150 V280 H120 M104 206 V300 H120"/>
+    <circle cx="90" cy="150" r="4" fill="#53667c"/><circle cx="104" cy="206" r="4" fill="#53667c"/><circle cx="240" cy="340" r="4" fill="#53667c"/>
+    <rect class="xor" x="120" y="130" width="60" height="96" rx="20"/>
+    <text class="label" x="150" y="184" text-anchor="middle">XOR</text>
+    <rect class="and" x="120" y="262" width="60" height="56" rx="16"/>
+    <text class="small" x="150" y="295" text-anchor="middle">AND</text>
+    <path class="wire" d="M180 178 H210 V166 H270 M210 178 V316 H270"/>
+    <circle cx="210" cy="178" r="4" fill="#53667c"/>
+    <rect class="xor" x="270" y="150" width="60" height="76" rx="20"/>
+    <text class="label" x="300" y="194" text-anchor="middle">XOR</text>
+    <path class="wire" d="M330 188 H396"/>
+    <text class="label" x="404" y="194">S</text>
+    <rect class="and" x="270" y="300" width="60" height="56" rx="16"/>
+    <text class="small" x="300" y="333" text-anchor="middle">AND</text>
+    <path class="wire" d="M180 290 H350 V270 H370 M330 328 H350 V310 H370"/>
+    <rect class="or" x="370" y="252" width="56" height="76" rx="18"/>
+    <text class="small" x="398" y="295" text-anchor="middle">OR</text>
+    <path class="wire" d="M426 290 H438"/>
+    <text class="label" x="436" y="296">C</text>
+    <text class="small" x="238" y="388" text-anchor="middle">S = somma, C = riporto in uscita</text>
+  </g>
+
+  <path d="M468 210 C482 196 494 196 508 210" fill="none" stroke="#d49755" stroke-width="5" stroke-linecap="round"/>
+  <path d="M495 198 L508 210 L494 221" fill="none" stroke="#d49755" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g transform="rotate(0.3 750 210)">
+    <rect class="card" x="522" y="22" width="460" height="376" rx="26"/>
+    <text class="heading" x="752" y="62" text-anchor="middle">Zoom out: un processore</text>
+    <text class="small" x="752" y="87" text-anchor="middle">stesse porte, ripetute miliardi di volte</text>
+    <g transform="translate(556 108)">
+      <path class="thin" d="M0 12 H-6 M26 12 H34 V34 M0 52 H-6 M52 40 H60 V72 M110 10 H118 V50 M150 30 H160 V70 M190 12 H198 V56 M230 30 H240 V60 M270 12 H282 V56 M310 30 H322 V68 M350 12 H360 V50 M390 30 H400"/>
+      <use href="#row" x="0" y="0"/>
+      <use href="#row" x="14" y="34"/>
+      <use href="#row" x="-4" y="68"/>
+      <use href="#row" x="20" y="102"/>
+      <use href="#row" x="6" y="136"/>
+      <use href="#row" x="-8" y="170"/>
+      <path class="thin" d="M30 22 C20 40 60 30 50 34 M90 22 C80 40 120 28 110 34 M150 22 C140 40 180 28 170 34 M210 22 C200 40 240 28 230 34 M270 22 C260 40 300 28 290 34 M330 22 C320 40 360 28 350 34"/>
+      <path class="thin" d="M44 56 C34 74 74 64 64 68 M104 56 C94 74 134 62 124 68 M164 56 C154 74 194 62 184 68 M224 56 C214 74 254 62 244 68 M284 56 C274 74 314 62 304 68 M344 56 C334 74 374 62 364 68"/>
+      <path class="thin" d="M30 90 C20 108 60 98 50 102 M90 90 C80 108 120 96 110 102 M150 90 C140 108 180 96 170 102 M210 90 C200 108 240 96 230 102 M270 90 C260 108 300 96 290 102 M330 90 C320 108 360 96 350 102"/>
+      <path class="thin" d="M44 122 C34 140 74 130 64 136 M104 122 C94 140 134 128 124 136 M164 122 C154 140 194 128 184 136 M224 122 C214 140 254 128 244 136 M284 122 C274 140 314 128 304 136 M344 122 C334 140 374 128 364 136"/>
+    </g>
+    <rect class="pill" x="582" y="332" width="340" height="40" rx="16"/>
+    <text class="small" x="752" y="358" text-anchor="middle">…e questo è solo un angolino minuscolo</text>
+  </g>
+</svg>

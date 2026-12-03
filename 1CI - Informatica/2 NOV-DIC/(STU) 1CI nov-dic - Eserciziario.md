@@ -4,7 +4,7 @@
 
 **1CI · Novembre-Dicembre · Eserciziario di ripasso**
 
-⏱️ **Tempo: ✅ circa 30 minuti · 🔍 circa 25 minuti in più** · nessun compito a casa obbligatorio.
+⏱️ **Tempo: ✅ circa 30 minuti · 🔍 circa 30 minuti in più** · nessun compito a casa obbligatorio.
 
 >**Legenda:** 📜 caso reale · 🟢 svolto: guarda come si fa · 🎯 da provare: prova da solo · ✅ base · 🔍 più impegnativo · 📖 teoria · ✏️ pratica scritta · 📌 controllo · ⚠️ errore comune · 🧠 da ricordare · 🃏 soluzione: prova prima, poi apri
 
@@ -14,7 +14,7 @@ Ogni parte nasce da un caso: una scena, un problema da risolvere. Prima guarda i
 |---|---|:-:|---:|
 | 1 | Sistema operativo: processore, memoria, kernel | ✅ 🔍 | 6 |
 | 2 | Boot: dalla staffetta di avvio al loop | ✅ 🔍 | 4 |
-| 3 | Relè e porte: NOT, AND, OR, XOR | ✅ 🔍 | 5 |
+| 3 | Relè e porte: NOT, AND, OR | ✅ 🔍 | 6 |
 | 4 | NAND: un mattone per tutto | ✅ 🔍 | 4 |
 | 5 | Somma binaria: XOR, AND e riporto | ✅ 🔍 | 5 |
 
@@ -250,12 +250,12 @@ Righe in cui suona: P=0 F=1 R=1; P=1 F=0 R=1; P=1 F=1 R=1. In tutte e tre R = 1:
 
 ### 🎯 3.3 · Dal simbolo al nome ✅ 📖
 
-**Consegna.** Scrivi il nome della porta per ciascun simbolo: ¬ · ∧ · ∨ · ⊻ · ↔.
+**Consegna.** Scrivi il nome della porta per ciascun simbolo: ¬ · ∧ · ∨.
 
 <details>
 <summary>🃏 <b>3.3 — Soluzione</b></summary>
 
-¬ = NOT · ∧ = AND · ∨ = OR · ⊻ = XOR (la «o… o…») · ↔ = XNOR (vero quando gli ingressi sono uguali).
+¬ = NOT (capovolge) · ∧ = AND (tutti e due) · ∨ = OR (almeno uno).
 
 </details>
 
@@ -273,7 +273,7 @@ Righe in cui suona: P=0 F=1 R=1; P=1 F=0 R=1; P=1 F=1 R=1. In tutte e tre R = 1:
 <details>
 <summary>🃏 <b>3.4 — Soluzione</b></summary>
 
-L'ultima riga è sbagliata: con 1 OR 1 l'uscita è **1**. L'OR è vero anche quando entrambi gli ingressi sono veri; l'«o… o…» esclusivo è lo XOR.
+L'ultima riga è sbagliata: con 1 OR 1 l'uscita è **1**. L'OR è vero anche quando entrambi gli ingressi sono veri; una tabella con 0 nell'ultima riga è di un'altra porta, che vedrai nella S5.
 
 </details>
 
@@ -285,6 +285,35 @@ L'ultima riga è sbagliata: con 1 OR 1 l'uscita è **1**. L'OR è vero anche qua
 <summary>🃏 <b>3.5 — Soluzione</b></summary>
 
 Spenta (0) → Wi-Fi attivo (1). Accesa (1) → Wi-Fi spento (0). È la porta **NOT**: inverte il valore.
+
+</details>
+
+### 🎯 3.6 · L'irrigazione dell'orto 🔍 ✏️
+
+*Scenario verosimile e inventato.*
+
+**Consegna.** Gli studenti di una scuola vogliono automatizzare l'irrigazione dell'orto. La pompa deve partire quando **il serbatoio non è vuoto e**, in più, **o il timer è attivo e il terreno è asciutto, oppure** qualcuno preme il pulsante manuale (per le prove). Sul quaderno:
+1. Dai un nome a ogni condizione (V, A, T, M) e scrivi la frase con NOT, AND, OR, usando le parentesi.
+2. **Disegna la rete logica**: un ingresso per ogni condizione, una porta per ogni parola, l'uscita «pompa» a destra.
+3. Con la tua rete, dimmi se la pompa parte in queste situazioni: **a)** serbatoio pieno, timer attivo, terreno asciutto, pulsante non premuto; **b)** serbatoio vuoto, pulsante premuto; **c)** serbatoio pieno, timer attivo, terreno umido, pulsante non premuto.
+4. Quante delle 16 righe della tabella danno pompa accesa? Contale ragionando, senza scriverle tutte.
+
+<details>
+<summary>🃏 <b>3.6 — Soluzione</b></summary>
+
+1. V = serbatoio vuoto, A = terreno asciutto, T = timer attivo, M = pulsante manuale. Frase: `NOT V AND ((T AND A) OR M)`.
+2. Una rete possibile:
+
+```text
+ T ──┐
+     ├─[ AND ]──┐
+ A ──┘          ├─[ OR ]──┐
+ M ─────────────┘         ├─[ AND ]── pompa
+ V ──[ NOT ]──────────────┘
+```
+
+3. **a)** sì: NOT V = 1, T AND A = 1, quindi la parentesi vale 1. **b)** no: V = 1, quindi NOT V = 0 e l'AND finale dà 0, anche con M = 1. **c)** no: T AND A = 0 e M = 0, quindi la parentesi vale 0.
+4. **5 righe.** Serve V = 0 (8 righe). Con M = 1 la parentesi vale sempre 1: 4 righe. Con M = 0 serve T = 1 e A = 1: 1 riga. In tutto 4 + 1 = 5.
 
 </details>
 

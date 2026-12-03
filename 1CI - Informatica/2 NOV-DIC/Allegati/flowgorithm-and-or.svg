@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 430" role="img" aria-labelledby="title desc">
+  <title id="title">Decisioni AND e OR in un diagramma di flusso</title>
+  <desc id="desc">Nel primo esempio il Wi-Fi si attiva solo se entrambi i controlli sono veri. Nel secondo l'allarme si attiva se almeno una porta è aperta.</desc>
+  <defs>
+    <style>
+      text { font-family: "Trebuchet MS", Arial, sans-serif; fill: #314155; }
+      .card { fill: #fffaf1; stroke: #53667c; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .start { fill: #dceafb; stroke: #57799f; stroke-width: 3; }
+      .decision { fill: #fff0c8; stroke: #a47a2c; stroke-width: 3; stroke-linejoin: round; }
+      .on { fill: #e1f0e3; stroke: #548064; stroke-width: 3; }
+      .off { fill: #f9e5e1; stroke: #b65f57; stroke-width: 3; }
+      .line { fill: none; stroke: #53667c; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+      .yes { fill: none; stroke: #548064; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+      .no { fill: none; stroke: #b65f57; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+      .heading { font-size: 23px; font-weight: 700; }
+      .label { font-size: 17px; font-weight: 700; }
+      .small { font-size: 15px; }
+    </style>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0 0 L9 4.5 L0 9 Z" fill="#53667c"/>
+    </marker>
+    <marker id="arrowYes" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0 0 L9 4.5 L0 9 Z" fill="#548064"/>
+    </marker>
+    <marker id="arrowNo" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0 0 L9 4.5 L0 9 Z" fill="#b65f57"/>
+    </marker>
+  </defs>
+  <rect width="1080" height="430" rx="28" fill="#f3f0e9"/>
+  <g transform="rotate(-0.3 270 215)">
+    <rect class="card" x="18" y="20" width="510" height="390" rx="27"/>
+    <text class="heading" x="273" y="56" text-anchor="middle">AND · servono due sì</text>
+    <text class="small" x="273" y="81" text-anchor="middle">Wi-Fi: modalità aereo spenta E router raggiungibile</text>
+    <rect class="start" x="223" y="94" width="100" height="38" rx="19"/>
+    <text class="small" x="273" y="119" text-anchor="middle">inizio</text>
+    <path class="line" d="M273 132 V145" marker-end="url(#arrow)"/>
+    <path class="decision" d="M273 144 L362 180 L273 216 L184 180 Z"/>
+    <text class="small" x="273" y="176" text-anchor="middle">Aereo</text>
+    <text class="small" x="273" y="194" text-anchor="middle">spento?</text>
+    <path class="yes" d="M273 216 V235" marker-end="url(#arrowYes)"/>
+    <text class="small" x="284" y="231">sì</text>
+    <path class="decision" d="M273 234 L362 270 L273 306 L184 270 Z"/>
+    <text class="small" x="273" y="266" text-anchor="middle">Router</text>
+    <text class="small" x="273" y="284" text-anchor="middle">risponde?</text>
+    <path class="yes" d="M273 306 V342" marker-end="url(#arrowYes)"/>
+    <text class="small" x="285" y="329">sì</text>
+    <rect class="on" x="215" y="344" width="116" height="42" rx="18"/>
+    <text class="label" x="273" y="371" text-anchor="middle">Wi-Fi ON</text>
+    <path class="no" d="M184 180 H119 V238" marker-end="url(#arrowNo)"/>
+    <text class="small" x="145" y="168">no</text>
+    <rect class="off" x="65" y="239" width="108" height="42" rx="18"/>
+    <text class="small" x="119" y="266" text-anchor="middle">Wi-Fi OFF</text>
+    <path class="no" d="M362 270 H430 V322" marker-end="url(#arrowNo)"/>
+    <text class="small" x="382" y="258">no</text>
+    <rect class="off" x="376" y="324" width="108" height="42" rx="18"/>
+    <text class="small" x="430" y="351" text-anchor="middle">Wi-Fi OFF</text>
+  </g>
+  <g transform="rotate(0.25 810 215)">
+    <rect class="card" x="552" y="20" width="510" height="390" rx="27"/>
+    <text class="heading" x="807" y="56" text-anchor="middle">OR · basta un sì</text>
+    <text class="small" x="807" y="81" text-anchor="middle">Allarme: porta A aperta OPPURE porta B aperta</text>
+    <rect class="start" x="757" y="94" width="100" height="38" rx="19"/>
+    <text class="small" x="807" y="119" text-anchor="middle">inizio</text>
+    <path class="line" d="M807 132 V145" marker-end="url(#arrow)"/>
+    <path class="decision" d="M807 144 L896 180 L807 216 L718 180 Z"/>
+    <text class="small" x="807" y="176" text-anchor="middle">Porta A</text>
+    <text class="small" x="807" y="194" text-anchor="middle">aperta?</text>
+    <path class="yes" d="M718 180 H672 V222" marker-end="url(#arrowYes)"/>
+    <text class="small" x="684" y="168">sì</text>
+    <rect class="on" x="618" y="224" width="108" height="42" rx="18"/>
+    <text class="small" x="672" y="251" text-anchor="middle">Allarme ON</text>
+    <path class="no" d="M807 216 V235" marker-end="url(#arrowNo)"/>
+    <text class="small" x="819" y="231">no</text>
+    <path class="decision" d="M807 234 L896 270 L807 306 L718 270 Z"/>
+    <text class="small" x="807" y="266" text-anchor="middle">Porta B</text>
+    <text class="small" x="807" y="284" text-anchor="middle">aperta?</text>
+    <path class="yes" d="M718 270 H672 V312" marker-end="url(#arrowYes)"/>
+    <text class="small" x="684" y="258">sì</text>
+    <rect class="on" x="618" y="314" width="108" height="42" rx="18"/>
+    <text class="small" x="672" y="341" text-anchor="middle">Allarme ON</text>
+    <path class="no" d="M896 270 H945 V312" marker-end="url(#arrowNo)"/>
+    <text class="small" x="908" y="258">no</text>
+    <rect class="off" x="891" y="314" width="108" height="42" rx="18"/>
+    <text class="small" x="945" y="341" text-anchor="middle">Allarme OFF</text>
+  </g>
+</svg>

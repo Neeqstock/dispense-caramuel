@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" role="img" aria-labelledby="title desc">
+  <title id="title">Costruire NOT, AND e OR usando solo porte NAND</title>
+  <desc id="desc">Tre ricette a blocchi mostrano NOT con una NAND, AND con due NAND e OR con tre NAND.</desc>
+  <defs>
+    <style>
+      text { font-family: "Trebuchet MS", Arial, sans-serif; fill: #314155; }
+      .card { fill: #fffaf1; stroke: #53667c; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .gate { fill: #dceafb; stroke: #57799f; stroke-width: 3; stroke-linecap: round; }
+      .wire { fill: none; stroke: #53667c; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+      .a { stroke: #d68168; }
+      .b { stroke: #668eae; }
+      .out { stroke: #56866c; }
+      .bubble { fill: #fffaf1; stroke: #57799f; stroke-width: 3; }
+      .heading { font-size: 24px; font-weight: 700; }
+      .label { font-size: 18px; font-weight: 700; }
+      .small { font-size: 16px; }
+    </style>
+  </defs>
+  <rect width="1000" height="420" rx="28" fill="#f3f0e9"/>
+  <g transform="rotate(-0.4 170 205)">
+    <rect class="card" x="18" y="22" width="300" height="376" rx="26"/>
+    <text class="heading" x="168" y="64" text-anchor="middle">NOT · 1 NAND</text>
+    <text class="small" x="168" y="93" text-anchor="middle">collega A a entrambi gli ingressi</text>
+    <text class="label" x="43" y="190">A</text>
+    <path class="wire a" d="M66 184 H112 V158 H145 M112 184 V210 H145"/>
+    <rect class="gate" x="145" y="139" width="112" height="90" rx="24"/>
+    <text class="label" x="201" y="191" text-anchor="middle">NAND</text>
+    <circle class="bubble" cx="269" cy="184" r="9"/>
+    <path class="wire out" d="M278 184 H296"/>
+    <text class="label" x="194" y="286" text-anchor="middle">NAND(A,A) = NOT A</text>
+    <rect x="64" y="320" width="208" height="45" rx="17" fill="#f5e8bd" stroke="#ad8b3d" stroke-width="2"/>
+    <text class="small" x="168" y="349" text-anchor="middle">A e A → risultato invertito</text>
+  </g>
+  <g transform="rotate(0.35 500 205)">
+    <rect class="card" x="350" y="22" width="300" height="376" rx="26"/>
+    <text class="heading" x="500" y="64" text-anchor="middle">AND · 2 NAND</text>
+    <text class="small" x="500" y="93" text-anchor="middle">la seconda inverte il primo risultato</text>
+    <text class="small" x="362" y="158">A</text>
+    <text class="small" x="362" y="218">B</text>
+    <path class="wire a" d="M382 152 H405"/>
+    <path class="wire b" d="M382 212 H405"/>
+    <rect class="gate" x="405" y="128" width="76" height="108" rx="21"/>
+    <text class="small" x="443" y="188" text-anchor="middle">NAND</text>
+    <circle class="bubble" cx="493" cy="182" r="8"/>
+    <path class="wire out" d="M501 182 H514 V155 H528 M514 182 V209 H528"/>
+    <rect class="gate" x="528" y="132" width="76" height="104" rx="21"/>
+    <text class="small" x="566" y="189" text-anchor="middle">NAND</text>
+    <circle class="bubble" cx="616" cy="184" r="8"/>
+    <path class="wire out" d="M624 184 H636"/>
+    <text class="small" x="500" y="286" text-anchor="middle">X = NAND(A,B)</text>
+    <text class="label" x="500" y="316" text-anchor="middle">NAND(X,X) = A AND B</text>
+    <rect x="402" y="337" width="196" height="38" rx="15" fill="#e1f0e3" stroke="#548064" stroke-width="2"/>
+    <text class="small" x="500" y="362" text-anchor="middle">NAND(X,X) capovolge X</text>
+  </g>
+  <g transform="rotate(-0.25 830 205)">
+    <rect class="card" x="682" y="22" width="300" height="376" rx="26"/>
+    <text class="heading" x="832" y="64" text-anchor="middle">OR · 3 NAND</text>
+    <text class="small" x="832" y="93" text-anchor="middle">nega A e B, poi combina</text>
+    <text class="small" x="694" y="151">A</text>
+    <text class="small" x="694" y="244">B</text>
+    <path class="wire a" d="M713 145 H738 V130 H753 M738 145 V160 H753"/>
+    <path class="wire b" d="M713 238 H738 V223 H753 M738 238 V253 H753"/>
+    <rect class="gate" x="753" y="112" width="57" height="66" rx="17"/>
+    <text x="781" y="151" text-anchor="middle" font-size="12" font-weight="700">NAND</text>
+    <circle class="bubble" cx="819" cy="145" r="7"/>
+    <rect class="gate" x="753" y="205" width="57" height="66" rx="17"/>
+    <text x="781" y="244" text-anchor="middle" font-size="12" font-weight="700">NAND</text>
+    <circle class="bubble" cx="819" cy="238" r="7"/>
+    <path class="wire out" d="M826 145 H851 V172 H866 M826 238 H851 V211 H866"/>
+    <rect class="gate" x="866" y="159" width="77" height="70" rx="19"/>
+    <text class="small" x="904" y="201" text-anchor="middle">NAND</text>
+    <circle class="bubble" cx="952" cy="194" r="8"/>
+    <path class="wire out" d="M960 194 H970"/>
+    <text class="small" x="832" y="306" text-anchor="middle">NAND(NAND(A,A),</text>
+    <text class="small" x="832" y="330" text-anchor="middle">NAND(B,B)) = A OR B</text>
+    <rect x="731" y="348" width="202" height="30" rx="13" fill="#f5e8bd" stroke="#ad8b3d" stroke-width="2"/>
+    <text class="small" x="832" y="369" text-anchor="middle">NAND = mattone universale</text>
+  </g>
+</svg>

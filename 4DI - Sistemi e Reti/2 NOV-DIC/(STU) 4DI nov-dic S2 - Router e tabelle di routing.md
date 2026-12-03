@@ -181,6 +181,7 @@ Il **prossimo passo** (*next hop*) è il router vicino a cui consegnare il pacch
 | `172.20.2.0`         | `/24`    | — (collegata)  | server, `172.20.2.1`          |
 | `172.20.3.0`         | `/24`    | — (collegata)  | segreteria, `172.20.3.1`      |
 | `0.0.0.0`            | `/0`     | `203.0.113.1`  | verso provider, `203.0.113.2` |
+|                      |          |                |                               |
 
 🧠 In questo esempio la tabella di R ha quattro righe: il router non conosce le altre reti.
 
@@ -306,10 +307,10 @@ Quella con il prefisso più lungo, cioè la più stretta.
 
 ### ✅ Tre fraintendimenti da correggere
 
-| Idea sbagliata | Idea giusta |
-|---|---|
-| Il router conosce tutta la rete | conosce solo le righe della sua tabella |
-| Il prossimo passo è il sito finale | è il vicino a cui consegnare il pacchetto |
+| Idea sbagliata                        | Idea giusta                                                |
+| ------------------------------------- | ---------------------------------------------------------- |
+| Il router conosce tutta la rete       | conosce solo le righe della sua tabella                    |
+| Il prossimo passo è il sito finale    | è il vicino a cui consegnare il pacchetto                  |
 | La rotta predefinita è tutto Internet | è la riga di ultima istanza, per ciò che la tabella non sa |
 
 ✏️ **Spiega in una frase (2 min).** Perché il router R dell'esempio non deve sapere dove sta `8.8.8.8`? Scrivila come se la spiegassi a un compagno.

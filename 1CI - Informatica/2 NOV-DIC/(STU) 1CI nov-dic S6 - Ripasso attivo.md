@@ -5,7 +5,7 @@
 **1CI · Novembre-Dicembre · S6 · Ripasso**
 ⏱️ **Tempo di studio: circa 20 minuti in classe, più 15 minuti per l'assaggio di Flowgorithm** · a casa solo se vuoi: **3 giri da 10 minuti** in giorni diversi · nessun compito a casa obbligatorio.
 
->**Legenda:** ✅ da sapere · 🔍 per capire fino in fondo · 🤓 facoltativo, per curiosi · 🧠 da ricordare · 🧪 esempio · ✏️ da fare · ⚠️ errore comune · 🎮 gioco · 🛠️ strumento · 💭 da pensare · 🚪 uscita · 🃏 flashcard: rispondi a voce, poi apri per controllare
+>**Legenda:** ✅ da sapere · 🔍 per capire fino in fondo · 🤓 facoltativo, per curiosi · 🧠 da ricordare · 🧪 esempio · ✏️ da fare · ⚠️ errore comune · 🎮 gioco · 🛠️ strumento · 🎬 video · 💭 da pensare · 🚪 uscita · 🃏 flashcard: rispondi a voce, poi apri per controllare
 
 <img src="Allegati/1ci-nov-dic-s6-ripasso-attivo-mappa-html-1.svg" alt="Mappa mentale: Ripasso del bimestre" width="100%">
 
@@ -130,9 +130,13 @@ Poche forme, da conoscere:
 
 *Didascalia: il rombo è la forma che ci interessa, perché è una porta logica disegnata.*
 
-🧪 **Da frase a diagramma.** «Il Wi-Fi si accende se la modalità aereo non è attiva **e** il router risponde.» Si disegna con **due rombi in fila**: il primo chiede «la modalità aereo è attiva?»; se la risposta è no, passa al secondo, «il router risponde?»; solo se anche questa è sì, il diagramma arriva a «Wi-Fi acceso».
+🧪 **Da frase a diagramma.** Nel modello semplificato dell'esercizio, «il Wi-Fi si accende se la modalità aereo non è attiva **e** il router risponde». Si disegna con **due rombi in fila**: il primo chiede «la modalità aereo è spenta?»; se la risposta è sì, passa al secondo, «il router risponde?»; solo se anche questa è sì, il diagramma arriva a «Wi-Fi acceso». È un esempio inventato: i telefoni reali possono comportarsi diversamente.
 
 Due decisioni **in fila** lavorano come un **AND**: bisogna superarle tutte e due. Due strade diverse che portano allo stesso risultato lavorano come un **OR**.
+
+<img src="Allegati/flowgorithm-and-or.svg" alt="Due diagrammi di flusso: AND richiede due risposte sì in sequenza; OR raggiunge il risultato se almeno una strada ha risposta sì" width="100%">
+
+*Didascalia: in un diagramma di flusso le domande guidano il percorso; non sono porte fisiche, ma possono esprimere condizioni AND e OR. Schema originale per questa dispensa.*
 
 ✏️ **Disegna (5 min).** Su un foglio disegna il diagramma di flusso del Wi-Fi con due rombi. Poi disegnane un altro per «suona l'allarme se la porta **o** la finestra è aperta»: quanti rombi servono? Dove si incontrano le due strade?
 
@@ -171,6 +175,7 @@ Nella [S5](%28STU%29%201CI%20nov-dic%20S5%20-%20XOR%20e%20la%20somma.md) hai vis
 ## 📚 Fonti e risorse
 
 - [Diagramma di flusso (Wikipedia)](https://it.wikipedia.org/wiki/Diagramma_di_flusso): le forme dei diagrammi di flusso. Guarda soprattutto la tabella dei simboli.
+- [Flowgorithm - Condizione](https://www.youtube.com/watch?v=GtM0pz736LA) · schOOl's in!, **8 min 12 s**, in italiano: guarda come si rappresenta una condizione con il rombo.
 - [Flowgorithm (Wikipedia, in inglese)](https://en.wikipedia.org/wiki/Flowgorithm): che cos'è il programma e a che cosa serve. Leggi l'introduzione.
 - [Nandgame](https://nandgame.com/): per ripassare le porte giocando, a casa solo se vuoi.
 - **Crediti immagine:** «Flowgorithm Editor», schermata del programma Flowgorithm, licenza [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), da [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Flowgorithm_Editor.png).

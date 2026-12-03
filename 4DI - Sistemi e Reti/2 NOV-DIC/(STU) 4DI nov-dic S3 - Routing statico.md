@@ -50,6 +50,10 @@ Scena: un PC nella sede A vuole scrivere a un PC nella sede C. Il router A vede 
 Lo schema mostra tutto il nostro scenario (valori inventati). Il percorso da A a C passa dal router A, poi dal router B, poi dal router C.
 
 <img src="Allegati/nov-dic-s3-topologia-sedi-abc.svg" width="900" alt="Topologia di tre sedi in fila: sede A, B e C, ciascuna con il suo router, collegati da due reti /30; il router del provider porta a Internet dalla rete della sede A">
+Tabella di routing di A:
+rete: 192.168.80.32/28      next hop: esci dalla porta, e  manda all'indirizzo 192.168.80.58
+
+ICMP
 
 *Schema 1. Le sedi A, B e C. Ogni sede è una rete; ogni collegamento fra due router è un'altra rete, di tipo `/30`. Il router del provider sta nella rete della sede A e porta a Internet.*
 
@@ -75,6 +79,7 @@ Due: uno per ogni router. *Esempio: .57 per A e .58 per B; .56 e .59 non si asse
 </details>
 
 ### ✅ Che cosa vede ogni router
+#fatto👍 
 
 Un router ha più **interfacce**: ogni interfaccia è una presa del router con il suo indirizzo, collegata a una rete. Le reti a cui il router è collegato con una sua interfaccia sono **collegate direttamente**: per queste sa già consegnare i pacchetti, senza chiedere aiuto a nessuno. Tutte le altre reti le deve imparare: nel routing statico, ce le scrive una persona.
 
@@ -96,6 +101,7 @@ Tutte quelle a cui non è collegato direttamente. *Esempio: il router B deve scr
 ## Scrivere la tabella di un router
 
 ### ✅ Tre passi, con il router A
+#fatto👍 
 
 Per ogni router si fanno questi passi:
 
@@ -105,13 +111,16 @@ Per ogni router si fanno questi passi:
 
 🧪 **Esempio svolto: il router A.**
 
-| Rete di destinazione | Prefisso | Prossimo passo | Perché |
-|---|---|---|---|
-| 192.168.80.0 (sede A) | /27 | collegata direttamente | passo 1: interfaccia `.1` |
-| 192.168.80.56 (collegamento A-B) | /30 | collegata direttamente | passo 1: interfaccia `.57` |
-| 192.168.80.32 (sede B) | /28 | 192.168.80.58 | passo 2: il vicino è B, che sul collegamento A-B ha `.58` |
-| 192.168.80.48 (sede C) | /29 | 192.168.80.58 | passo 2: per arrivare a C si passa prima da B, quindi sempre `.58` |
-| 192.168.80.60 (collegamento B-C) | /30 | 192.168.80.58 | passo 2: anche questa rete sta dietro B |
+| Rete di destinazione             | Prefisso | Prossimo passo         | Perché                                                             |
+| -------------------------------- | -------- | ---------------------- | ------------------------------------------------------------------ |
+| 192.168.80.0 (sede A)            | /27      | collegata direttamente | passo 1: interfaccia `.1`                                          |
+| 192.168.80.56 (collegamento A-B) | /30      | collegata direttamente | passo 1: interfaccia `.57`                                         |
+| 192.168.80.32 (sede B)           | /28      | 192.168.80.58          | passo 2: il vicino è B, che sul collegamento A-B ha `.58`          |
+| 192.168.80.48 (sede C)           | /29      | 192.168.80.58          | passo 2: per arrivare a C si passa prima da B, quindi sempre `.58` |
+| 192.168.80.60 (collegamento B-C) | /30      | 192.168.80.58          | passo 2: anche questa rete sta dietro B                            |
+| 0.0.0.0                          | /0       | 192.168.80.2           |                                                                    |
+
+
 
 Nota: le ultime tre righe hanno lo **stesso** prossimo passo, perché A ha un solo vicino verso quelle reti. Il prossimo passo è il vicino, non il traguardo.
 

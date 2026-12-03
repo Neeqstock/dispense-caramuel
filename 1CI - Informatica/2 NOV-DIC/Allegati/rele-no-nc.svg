@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" role="img" aria-labelledby="title desc">
+  <title id="title">Contatti normalmente aperto e normalmente chiuso in un relè</title>
+  <desc id="desc">A bobina spenta il contatto comune tocca NC e NO resta aperto. Alimentando la bobina, la lamella si sposta: NC si apre e NO si chiude.</desc>
+  <defs>
+    <style>
+      text { font-family: "Trebuchet MS", Arial, sans-serif; fill: #314155; }
+      .card { fill: #fffaf1; stroke: #53667c; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .wire { fill: none; stroke: #53667c; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+      .motion { fill: none; stroke: #8d78a6; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 4 9; }
+      .coil { fill: #dceafb; stroke: #57799f; stroke-width: 3; stroke-linecap: round; }
+      .closed { fill: #d9eedf; stroke: #548064; stroke-width: 4; }
+      .open { fill: #f9ded8; stroke: #b65f57; stroke-width: 4; }
+      .title { font-size: 24px; font-weight: 700; }
+      .label { font-size: 18px; font-weight: 700; }
+      .small { font-size: 16px; }
+    </style>
+  </defs>
+  <rect width="1000" height="430" rx="28" fill="#f3f0e9"/>
+  <g transform="rotate(-0.4 250 210)">
+    <rect class="card" x="22" y="24" width="468" height="380" rx="26"/>
+    <text class="title" x="256" y="62" text-anchor="middle">A RIPOSO · BOBINA 0</text>
+    <text class="small" x="256" y="88" text-anchor="middle">senza corrente, la molla lascia la lamella a riposo</text>
+    <rect class="coil" x="55" y="124" width="140" height="62" rx="18"/>
+    <path d="M70 155 C78 132 86 178 94 155 C102 132 110 178 118 155 C126 132 134 178 142 155 C150 132 158 178 166 155 C174 132 182 178 190 155" fill="none" stroke="#57799f" stroke-width="3" stroke-linecap="round"/>
+    <text class="label" x="125" y="215" text-anchor="middle">bobina</text>
+    <path class="motion" d="M199 155 C226 155 226 179 245 190"/>
+    <circle cx="250" cy="232" r="13" fill="#f6d88c" stroke="#836828" stroke-width="3"/>
+    <text class="small" x="250" y="266" text-anchor="middle">COM</text>
+    <path class="wire" d="M250 232 L368 160"/>
+    <circle cx="375" cy="156" r="10" class="closed"/>
+    <path class="wire" d="M375 156 H431"/>
+    <circle cx="375" cy="296" r="10" class="open"/>
+    <path class="wire" d="M375 296 H431"/>
+    <text class="label" x="438" y="163">NC</text>
+    <text class="label" x="438" y="303">NO</text>
+    <text class="small" x="374" y="132" text-anchor="middle">contatto</text>
+    <rect x="49" y="324" width="185" height="48" rx="18" fill="#e1f0e3" stroke="#548064" stroke-width="2.5"/>
+    <text class="label" x="141" y="354" text-anchor="middle">NC chiuso</text>
+    <rect x="254" y="324" width="202" height="48" rx="18" fill="#f9e5e1" stroke="#b65f57" stroke-width="2.5"/>
+    <text class="label" x="355" y="354" text-anchor="middle">NO aperto</text>
+  </g>
+  <g transform="rotate(0.35 750 210)">
+    <rect class="card" x="510" y="24" width="468" height="380" rx="26"/>
+    <text class="title" x="744" y="62" text-anchor="middle">BOBINA ALIMENTATA · 1</text>
+    <text class="small" x="744" y="88" text-anchor="middle">l'elettromagnete tira la lamella</text>
+    <rect class="coil" x="545" y="124" width="140" height="62" rx="18"/>
+    <path d="M560 155 C568 132 576 178 584 155 C592 132 600 178 608 155 C616 132 624 178 632 155 C640 132 648 178 656 155 C664 132 672 178 680 155" fill="none" stroke="#57799f" stroke-width="3" stroke-linecap="round"/>
+    <text class="label" x="615" y="215" text-anchor="middle">bobina</text>
+    <path class="motion" d="M689 155 C716 155 716 179 735 190"/>
+    <circle cx="740" cy="232" r="13" fill="#f6d88c" stroke="#836828" stroke-width="3"/>
+    <text class="small" x="740" y="266" text-anchor="middle">COM</text>
+    <path class="wire" d="M740 232 L858 292"/>
+    <circle cx="865" cy="156" r="10" class="open"/>
+    <path class="wire" d="M865 156 H921"/>
+    <circle cx="865" cy="296" r="10" class="closed"/>
+    <path class="wire" d="M865 296 H921"/>
+    <text class="label" x="928" y="163">NC</text>
+    <text class="label" x="928" y="303">NO</text>
+    <text class="small" x="864" y="132" text-anchor="middle">contatto</text>
+    <rect x="537" y="324" width="185" height="48" rx="18" fill="#f9e5e1" stroke="#b65f57" stroke-width="2.5"/>
+    <text class="label" x="629" y="354" text-anchor="middle">NC aperto</text>
+    <rect x="742" y="324" width="202" height="48" rx="18" fill="#e1f0e3" stroke="#548064" stroke-width="2.5"/>
+    <text class="label" x="843" y="354" text-anchor="middle">NO chiuso</text>
+  </g>
+  <path d="M468 211 C483 199 497 199 512 211" fill="none" stroke="#d49755" stroke-width="4" stroke-linecap="round"/>
+  <path d="M497 201 L512 211 L497 221" fill="none" stroke="#d49755" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
