@@ -7,7 +7,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const url = new URL(link.getAttribute('href'), document.baseURI);
     if (url.origin === root.origin && url.pathname.startsWith(root.pathname) &&
         url.pathname.endsWith('.md')) {
-      url.pathname = url.pathname.slice(0, -3) + '.html';
+      url.pathname = url.pathname.endsWith('/README.md')
+        ? url.pathname.slice(0, -9)
+        : url.pathname.slice(0, -3) + '.html';
       link.href = url.href;
     }
   });
@@ -17,10 +19,10 @@ document.addEventListener('DOMContentLoaded', () => {
   nav.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px 18px;padding:12px 0;margin-bottom:20px;border-bottom:1px solid #ddd';
   const destinations = [
     ['Tutte le classi', ''],
-    ['1CI', '1CI - Informatica/README.html'],
-    ['3EI', '3EI - Sistemi e Reti/README.html'],
-    ['4CI', '4CI - Informatica/README.html'],
-    ['4DI', '4DI - Sistemi e Reti/README.html']
+    ['1CI', '1CI - Informatica/'],
+    ['3EI', '3EI - Sistemi e Reti/'],
+    ['4CI', '4CI - Informatica/'],
+    ['4DI', '4DI - Sistemi e Reti/']
   ];
   destinations.forEach(([label, path]) => {
     const link = document.createElement('a');
