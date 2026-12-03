@@ -158,7 +158,35 @@ Colonna per colonna, da destra: `0 + 1 = 1`; `1 + 1 = 10` (scrivo 0, riporto 1);
 
 ### 🔍 Il riporto che viaggia
 
-Il semisommatore va bene per la colonna di destra, che non riceve riporti. Le altre colonne ricevono **tre** bit: i due da sommare più il riporto della colonna precedente. Serve un **sommatore completo** (*full adder*): somma tre bit e dà due uscite, somma e riporto. Si può costruire con **due semisommatori e un OR**.
+Il semisommatore va bene per la colonna di destra, che non riceve riporti. Le altre colonne ricevono **tre** bit: i due da sommare più il riporto della colonna precedente. Serve un **sommatore completo** (*full adder*): somma tre bit e dà due uscite, somma e riporto.
+
+**Il problema:** sommare A, B e il riporto in ingresso, che chiamiamo **R**. Un semisommatore accetta solo due bit: facciamo quindi **due somme successive**.
+
+1. **Primo semisommatore:** somma A e B. Produce una cifra provvisoria **T = A XOR B** e un riporto **C₁ = A AND B**.
+2. **Secondo semisommatore:** somma T e R. Produce la cifra finale **S = T XOR R** e un altro possibile riporto **C₂ = T AND R**.
+3. **OR finale:** manda alla colonna a sinistra **C = C₁ OR C₂**. Basta che una delle due somme abbia generato un riporto.
+
+```text
+A ──┐
+    ├─[ semisommatore 1 ]── T ──┐
+B ──┘            │              ├─[ semisommatore 2 ]── S
+                 C₁        R ──┘            │
+                 │                          C₂
+                 └────────[ OR ]────────────┘
+                             │
+                             C → colonna a sinistra
+```
+
+🧪 **Due modi di generare un riporto:**
+
+| A + B + R | Prima somma: A + B | Seconda somma: T + R | C₁ OR C₂ | Risultato CS |
+| --- | --- | --- | --- | --- |
+| 1 + 1 + 0 | 1 + 1 → T = 0, C₁ = 1 | 0 + 0 → S = 0, C₂ = 0 | 1 OR 0 = 1 | **10** |
+| 1 + 0 + 1 | 1 + 0 → T = 1, C₁ = 0 | 1 + 1 → S = 0, C₂ = 1 | 0 OR 1 = 1 | **10** |
+
+**Perché proprio quelle porte?** Gli XOR calcolano la cifra che resta: quando sommi due 1 deve uscire **0**, non 1. Gli AND riconoscono quando nasce un riporto: solo sommando due 1. L'OR finale non somma bit: raccoglie i due segnali «è nato un riporto». Un AND al suo posto perderebbe il riporto in entrambi gli esempi; un OR al posto dello XOR sbaglierebbe già `1 + 1`.
+
+🔍 **E se entrambe le somme generassero un riporto?** Non può succedere: se C₁ = 1, A e B sono entrambi 1, quindi T = 0 e C₂ = 0. Per questo qui anche uno XOR al posto dell'OR finale funzionerebbe: <u>porte diverse possono essere equivalenti quando certi ingressi non si presentano mai</u>.
 
 Con quattro sommatori collegati in fila (il riporto di uno entra nel successivo) si sommano numeri a quattro bit. È lo stesso principio del sommatore a relè di Stibitz: pochi mattoni, ripetuti e collegati. Questa è l'idea dei computer: **la CPU somma con circuiti di questo tipo, ripetuti per quanti bit servono**.
 
@@ -168,7 +196,7 @@ Perché ricevono tre bit (due da sommare e il riporto della colonna precedente),
 </details>
 <details>
 <summary>🃏 <b>Come è fatto un sommatore completo?</b></summary>
-Con due semisommatori e un OR: somma tre bit e dà somma e riporto.
+Il primo semisommatore somma A e B; il secondo somma la cifra provvisoria con il riporto in ingresso. Un OR raccoglie i riporti delle due somme: basta che ne sia nato uno. Per esempio, con 1 + 0 + 1 il riporto nasce nella seconda somma.
 </details>
 
 ✏️ **Ripasso nascosto (3 min).** Somma `0110 + 0111` in colonna, scrivendo i riporti. Poi converti il risultato in decimale e in esadecimale, come a settembre-ottobre: i tre numeri devono essere coerenti.
