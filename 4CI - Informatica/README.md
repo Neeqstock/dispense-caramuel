@@ -1,4 +1,4 @@
-# Dove siamo arrivati, cosa abbiamo fatto
+# 4CI · Informatica
 
 ## Settembre-Ottobre
 
@@ -29,56 +29,7 @@ In questo bimestre usiamo Java, che già conosci, per costruire passo dopo passo
 
 Python è un linguaggio diverso da Java: si scrive con meno parentesi e meno dichiarazioni, e lo si può provare una riga alla volta. Il modo di ragionare che conosci resta lo stesso; cambia la grammatica. Settimana dopo settimana costruiamo un piccolo gioco da terminale, un **dungeon**: prima l'eroe, poi il combattimento, lo zaino e la mappa, la scheda dei mostri e infine il gioco intero, con i test che dicono quando funziona.
 
-<details open>
-<summary><b>🐍 Python: da Java a un piccolo gioco</b></summary>
-
-<details open>
-<summary>🖥️ <b>Ambiente e prime istruzioni</b></summary>
-
-- **REPL e script**: una finestra dove Python risponde subito a ogni riga, e un file che conserva il programma intero.
-- **Variabili e tipi**: nomi che puntano a valori; il tipo (numero, testo, vero/falso) sta nel valore, come un'etichetta sul pacco.
-- **Input e output**: chiedere qualcosa a chi usa il programma e mostrargli una risposta.
-- **Errori e traceback**: il rapporto che Python scrive quando qualcosa va storto; si legge dal basso, come un referto.
-
-</details>
-
-<details open>
-<summary>🎲 <b>Decisioni, cicli e funzioni</b></summary>
-
-- **Decisioni**: il programma sceglie una strada, come un navigatore al bivio.
-- **Cicli**: ripetere righe senza copiarle, come il turno di un gioco che ricomincia finché qualcuno vince.
-- **Funzioni e moduli**: dare un nome a un pezzo di programma e usare pezzi già pronti, come una ricetta che richiami quando serve.
-- **Debugger**: uno strumento che ferma il programma e lo fa avanzare una riga alla volta.
-
-</details>
-
-<details open>
-<summary>🎒 <b>Liste e matrici</b></summary>
-
-- **Liste**: una fila di caselle numerate, come la playlist del telefono.
-- **Copie e frecce**: quando due nomi indicano la stessa lista, cambiare l'una cambia l'altra.
-- **Matrici**: una tabella di righe e colonne, come la mappa di un videogioco o un foglio di calcolo.
-- **Notebook Jupyter**: un quaderno con celle di testo e di codice da eseguire.
-
-</details>
-
-<details open>
-<summary>📇 <b>Dizionari</b></summary>
-
-- **Chiave e valore**: trovare un dato dal suo nome, come un contatto nella rubrica del telefono.
-- **Dati annidati**: tabelle fatte di schede, come l'elenco dei personaggi di un gioco con le loro caratteristiche.
-
-</details>
-
-<details open>
-<summary>🏰 <b>Progettare un programma</b></summary>
-
-- **Scomporre un problema**: dividere un lavoro grande in pezzi piccoli, ognuno con un compito.
-- **Test**: poche righe che controllano in automatico se il programma dà i risultati giusti.
-
-</details>
-
-</details>
+Partiamo da **REPL e script**, variabili e tipi, input/output, operatori, errori e traceback. Con decisioni, cicli, funzioni e moduli organizziamo il codice e usiamo il **debugger** per seguirlo una riga alla volta. Liste, copie e riferimenti, matrici e notebook Jupyter ci aiutano a gestire i dati; i dizionari associano chiavi a valori e si combinano in strutture annidate. Infine scomponiamo il gioco in parti e ne controlliamo il comportamento con **test automatici**.
 
 ### 📅 Dispense Novembre-Dicembre
 

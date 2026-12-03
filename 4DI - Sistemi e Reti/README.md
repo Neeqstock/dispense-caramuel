@@ -1,10 +1,10 @@
-# Dove siamo arrivati, cosa abbiamo fatto
+# 4DI · Sistemi e Reti
 
 ## Settembre-Ottobre
 
 ### 🧭 Di che cosa parliamo
 
-**Che cos'è una rete**
+**Modelli e incapsulamento**; **Ethernet e IPv4**; **CIDR, FLSM e VLSM**; **Progettazione e troubleshooting**
 
 Gli esseri umani cooperano in milioni perché condividono accordi: lingue, leggi, denaro. Le macchine fanno lo stesso. Una rete è un insieme di accordi scritti così bene che i computer li rispettano senza discutere: chi fa che cosa, come ci si chiama, dove finisce un gruppo.
 
@@ -38,46 +38,7 @@ Lungo la strada incontreremo un primo messaggio che si ferma a «LO», un cavo c
 
 A settembre e ottobre abbiamo disegnato i confini delle reti IPv4 e scoperto che circa 4,3 miliardi di indirizzi non bastano più per un pianeta pieno di telefoni, computer e sensori. Ora facciamo due passi avanti: prima allarghiamo lo spazio degli indirizzi con **IPv6**, poi entriamo nella scatola che unisce reti diverse — il **router** — per capire come sceglie la strada giusta per ogni pacchetto, senza dover conoscere a memoria tutta Internet.
 
-<details open>
-<summary><b>🌐 Dallo spazio nuovo alle strade fra le reti</b></summary>
-
-<details open>
-<summary>🔢 <b>IPv6: lo spazio nuovo</b></summary>
-
-- **Indirizzi a 128 bit**: un numero di targa molto più lungo di IPv4, scritto in otto gruppi esadecimali, così grande da non finire più.
-- **Compressione con `::`**: una scorciatoia di scrittura per saltare una fila di zeri senza cambiare il significato dell'indirizzo, come scrivere «ecc.» una volta sola.
-- **Prefisso `/64` e tipi di indirizzo**: i primi bit dicono ancora in quale rete ti trovi, e dalle prime cifre capisci subito se un indirizzo vale su tutta Internet (`2000::/3`), solo sul cavo di casa (`fe80::/10`) o per un gruppo (`ff00::/8`).
-
-</details>
-
-<details open>
-<summary>🚪 <b>Router e tabelle di routing</b></summary>
-
-- **Router e gateway**: il router collega reti diverse; il gateway è l'indirizzo della sua interfaccia sulla rete del PC, usato come porta d'uscita.
-- **Tabella di instradamento**: un piccolo elenco di righe «confine → direzione», come i cartelli stradali a un incrocio che indicano solo la prossima svolta e non l'intero Paese.
-- **Scelta della riga più specifica**: se due cartelli vanno bene per la stessa destinazione, il router sceglie quello più preciso (il prefisso più lungo).
-
-</details>
-
-<details open>
-<summary>🛣️ <b>Routing statico</b></summary>
-
-- **Rotta statica e prossimo passo**: una riga scritta a mano dal tecnico che dice a quale router vicino consegnare il pacchetto per il tratto successivo.
-- **Rotta predefinita (`0.0.0.0/0` e `::/0`)**: la strada di ultima risorsa («tutto il resto mandalo lì»), usata solo quando nessun'altra riga della tabella corrisponde.
-- **`ping` e `traceroute`**: due strumenti di controllo per sapere se un messaggio riesce a fare andata e ritorno, oppure a quale incrocio si interrompe la strada.
-
-</details>
-
-<details open>
-<summary>🔄 <b>Routing dinamico</b></summary>
-
-- **Distance Vector (distanze dai vicini)**: ogni router usa i collegamenti diretti e le distanze comunicate dai vicini per scegliere un percorso.
-- **Link State (mappa dei collegamenti)**: i router si scambiano informazioni sui collegamenti della rete in esame, ricostruiscono la stessa mappa e calcolano ciascuno la propria tabella.
-- **Convergenza**: il processo che porta le tabelle ad aggiornarsi e stabilizzarsi dopo un cambiamento; non diventano tutte uguali.
-
-</details>
-
-</details>
+Leggiamo gli indirizzi **IPv6 a 128 bit**, la compressione `::`, il prefisso `/64` e i tipi global unicast, link-local e multicast. Con router e gateway impariamo a leggere una tabella e a scegliere il **prefisso più lungo**. Scriviamo rotte statiche con next hop e rotte predefinite (`0.0.0.0/0`, `::/0`), verificando andata e ritorno con `ping` e `traceroute`. Nel routing dinamico confrontiamo **Distance Vector** e **Link State** e osserviamo la convergenza dopo un cambiamento.
 
 ### 📅 Dispense Novembre-Dicembre
 

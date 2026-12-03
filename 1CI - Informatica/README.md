@@ -1,10 +1,10 @@
-# Dove siamo arrivati, cosa abbiamo fatto
+# 1CI · Informatica
 
 ## Settembre-Ottobre
 
 ### 🧭 Di che cosa parliamo
 
-**Bit e byte**; **Binario, ottale ed esadecimale**
+**Informatica e computer**; **Dati e informazioni**; **Bit e byte**; **Binario, ottale ed esadecimale**
 
 Dentro un computer non ci sono numeri, lettere o colori. Ci sono **interruttori** che possono essere accesi o spenti. Come può una macchina così semplice mostrare un film, un messaggio, un videogioco? In questi due mesi scopriamo l'idea che lo rende possibile: **con scelte fra due, messe in fila, si può dire quasi tutto**. 💡
 
@@ -28,56 +28,11 @@ Dentro un computer non ci sono numeri, lettere o colori. Ci sono **interruttori*
 
 ### 🧭 Di che cosa parliamo
 
-**Sistema operativo**; **Il boot**; **Logica: dall'interruttore alla somma**
+**Sistema operativo**; **Il boot**; **Logica: dall'interruttore alla somma**; **Laboratorio: presentazioni e fogli di calcolo**
 
 Dentro il computer c'è un regista: il sistema operativo, che tiene in ordine programmi, memoria e file. Prima scopriamo come lavora e come si sveglia quando accendi la macchina. Poi scendiamo le scale, sotto il regista, fino agli interruttori: come un interruttore può **decidere**, come bastano pochi mattoni per costruire tutto il resto e come un circuito riesce a **sommare**. 🎛️
 
-### 🗺️ Il programma in una mappa
-
-<details open>
-<summary><b>💻 Informatica · Novembre-Dicembre</b></summary>
-
-<details open>
-<summary><b>🎛️ Sistema operativo</b></summary>
-
-- **Software di base**: il programma che fa funzionare la macchina e gli altri programmi (per esempio Windows, Android, Linux).
-- **Processore**: decide quale programma usa la CPU e per quanto tempo.
-- **Memoria**: assegna lo spazio della RAM a ogni programma.
-- **Periferiche**: fa parlare il sistema con tastiera, schermo e stampante, tramite i driver.
-- **File system**: il modo in cui file e cartelle sono organizzati sul disco.
-- **Kernel**: il nucleo del sistema operativo, quello che parla direttamente con l'hardware.
-
-</details>
-
-<details open>
-<summary><b>⚡ Il boot</b></summary>
-
-- **Firmware**: il primo programma che parte all'accensione. È scritto nella scheda madre e controlla l'hardware.
-- **Bootloader**: il programma che trova il sistema operativo e lo carica in memoria.
-- **Avvio**: il kernel parte, poi partono i servizi, fino alla schermata di accesso.
-
-</details>
-
-<details open>
-<summary><b>🔀 Logica: dall'interruttore alla somma</b></summary>
-
-- **Relè**: un interruttore comandato da un altro interruttore. Con pochi relè si fanno i primi circuiti che decidono.
-- **Porte NOT, AND, OR**: circuiti che capovolgono una risposta, o la danno vera solo se tutte e due le condizioni sono vere, o se ne basta una.
-- **NAND**: una porta che da sola basta a costruire tutte le altre.
-- **XOR**: vera quando i due ingressi sono diversi.
-- **Somma binaria**: con una XOR e una AND si costruisce un circuito che somma due bit.
-
-</details>
-
-<details open>
-<summary><b>🔧 In laboratorio</b></summary>
-
-- **Presentazioni**: slide efficaci con PowerPoint o Impress.
-- **Fogli di calcolo**: celle, formule semplici e grafici con Excel o Calc.
-
-</details>
-
-</details>
+Seguiamo il **kernel** mentre gestisce CPU, RAM, periferiche (tramite i driver) e file system; poi la staffetta **firmware → bootloader → kernel e servizi**. Dai **relè** arriviamo a NOT, AND, OR e alle tabelle di verità, alla porta universale **NAND**, allo **XOR** e alla somma binaria con somma e riporto. Nel ripasso proviamo anche Flowgorithm per disegnare le decisioni. In laboratorio: slide con PowerPoint o Impress e celle, formule e grafici con Excel o Calc.
 
 ### 📅 Dispense Novembre-Dicembre
 

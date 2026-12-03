@@ -1,10 +1,10 @@
-# Dove siamo arrivati, cosa abbiamo fatto
+# 3EI · Sistemi e Reti
 
 ## Settembre-Ottobre
 
 ### 🧭 Di che cosa parliamo
 
-**Modello di Von Neumann**; **Istruzioni e attese del processore**
+**Modello di Von Neumann**; **Registri e ciclo macchina**; **Indirizzi e gerarchia delle memorie**; **Cache, località e clock**
 
 Come si passa da una macchina costruita per un solo compito a una macchina che cambia comportamento quando cambia il programma? Abbiamo già seguito la storia fino al modello di Von Neumann. Ora apriamo quella mappa: seguiamo un'istruzione per capire perché servono memoria, registri, calcolo, controllo e collegamenti. E scopriamo perché un processore velocissimo, a volte, resta ad aspettare. ⏳
 
@@ -35,45 +35,9 @@ Come si passa da una macchina costruita per un solo compito a una macchina che c
 
 Come rendiamo il computer capace di conservare i file da spento, di avviarsi da zero e di ospitare o eseguire più cose insieme? Seguiamo un filo pratico: *come si prepara un PC per installare un secondo sistema operativo come Linux, e come la CPU lavora su più compiti in parallelo*. 🧭
 
-<details>
-<summary><b>Novembre-Dicembre: una macchina efficiente e utilizzabile</b> — cosa vediamo in queste settimane</summary>
-<details>
-<summary><b>Memorie di massa</b> — dove restano i dati quando spegni il PC</summary>
-<ul>
-<li>Volatile e persistente: la RAM dimentica allo spegnimento, dischi e chiavette no.</li>
-<li>HDD e SSD: dischi meccanici con testina contro celle flash senza parti mobili.</li>
-<li>Formato e interfaccia: forma fisica (M.2, 2,5") contro collegamento (SATA, PCIe/NVMe, USB).</li>
-<li>Frammentazione, deframmentazione e TRIM: perché un HDD rallenta e perché su SSD non si deframmenta.</li>
-<li>Danneggiamento e SMART: settori danneggiati, settori riallocati e segnali prima di un guasto.</li>
-</ul>
-</details>
-<details>
-<summary><b>Dall'accensione al sistema operativo</b> — chi parte per primo e come si mappa il disco</summary>
-<ul>
-<li>Firmware (BIOS/UEFI), POST, bootloader e kernel: la staffetta dall'interruttore alla schermata di accesso.</li>
-<li>MBR e GPT: le due mappe del disco, il limite dei 2 TB e le partizioni EFI e di ripristino.</li>
-<li>Ordine di avvio UEFI: come far partire una chiavetta USB, Secure Boot e CSM.</li>
-<li>Installare Linux accanto a Windows: live USB, scelte del dual boot e menu di GRUB.</li>
-</ul>
-</details>
-<details>
-<summary><b>Virtualizzazione</b> — provare un secondo sistema operativo senza toccare il disco</summary>
-<ul>
-<li>Host, guest e hypervisor: un computer simulato dentro un computer vero.</li>
-<li>Condivisione, isolamento e limiti: CPU a turni, RAM a fette, disco virtuale come file.</li>
-<li>Linux in VM contro dual boot: sicurezza contro prestazioni piene.</li>
-</ul>
-</details>
-<details>
-<summary><b>Pipelining, parallelismo e set di istruzioni</b> — fare più cose nello stesso tempo</summary>
-<ul>
-<li>CISC e RISC: istruzioni potenti contro istruzioni semplici a lunghezza fissa, porta verso il parallelismo.</li>
-<li>Pipelining: catena a cinque stadi, latenza contro throughput e i tre hazard.</li>
-<li>Basi di parallelismo: concorrenza contro parallelismo, multi-core, thread e legge di Amdahl.</li>
-<li>Parallelismo in Python: il GIL, thread per le attese e processi separati per il calcolo.</li>
-</ul>
-</details>
-</details>
+Confrontiamo memorie volatili e persistenti, **HDD e SSD**, formati e collegamenti (M.2, SATA, PCIe/NVMe, USB), frammentazione, TRIM e segnali di guasto SMART. Seguiamo **BIOS/UEFI, POST, bootloader e kernel**, poi MBR/GPT, partizioni EFI e di ripristino, ordine di avvio, Secure Boot e CSM, live USB e dual boot con GRUB.
+
+Con **host, guest e hypervisor** vediamo come una macchina virtuale condivide CPU, RAM e disco e che cosa cambia rispetto al dual boot. Infine: CISC/RISC, **pipeline a cinque stadi**, latenza e throughput, hazard; concorrenza e parallelismo, core e thread, legge di Amdahl e uso di thread e processi in Python con i limiti del GIL.
 
 ### 📅 Dispense Novembre-Dicembre
 
