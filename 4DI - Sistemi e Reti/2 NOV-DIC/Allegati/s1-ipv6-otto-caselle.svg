@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" role="img" aria-labelledby="title desc">
+<title id="title">Otto caselle, una sola compressione</title>
+<desc id="desc">2001:0db8:0000:0000:0000:0000:0000:0042 diventa 2001:db8::42. Il doppio due punti sostituisce cinque gruppi; i primi quattro gruppi sono i bit di rete per un prefisso /64.</desc>
+<rect width="760" height="280" rx="16" fill="#fffdf8"/>
+<g stroke="#536076" stroke-width="2" stroke-linejoin="round" fill="#dfeafb">
+<path d="M17 53 L102 55 L101 109 L18 107 Z"/><path d="M111 55 L196 53 L197 107 L112 109 Z"/>
+<path d="M205 54 L290 56 L291 109 L204 107 Z"/><path d="M299 56 L384 54 L385 107 L300 109 Z"/>
+<path d="M393 54 L478 56 L479 109 L394 107 Z" fill="#e9ddf6"/><path d="M487 56 L572 54 L573 107 L488 109 Z" fill="#e9ddf6"/>
+<path d="M581 54 L666 56 L667 109 L580 107 Z" fill="#e9ddf6"/><path d="M675 56 L743 54 L744 107 L676 109 Z" fill="#e9ddf6"/>
+<path d="M211 120 Q439 181 659 120" fill="none" stroke="#54805e" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g font-family="system-ui,sans-serif" fill="#263345" text-anchor="middle">
+<text x="202" y="30" font-size="17">Primi 64 bit: rete nel caso /64</text>
+<text x="569" y="30" font-size="17">Ultimi 64 bit: interfaccia</text>
+<g font-family="monospace" font-size="22"><text x="59" y="89">2001</text><text x="153" y="89">0db8</text><text x="247" y="89">0000</text><text x="341" y="89">0000</text><text x="435" y="89">0000</text><text x="529" y="89">0000</text><text x="623" y="89">0000</text><text x="709" y="89">0042</text></g>
+<text x="435" y="182" font-size="18">Cinque gruppi tutti a zero → ::</text>
+<text x="380" y="226" font-size="30" font-family="monospace">2001:db8::42</text>
+<text x="380" y="260" font-size="16">3 gruppi scritti + 5 nascosti = 8. I bit non cambiano.</text>
+</g>
+</svg>

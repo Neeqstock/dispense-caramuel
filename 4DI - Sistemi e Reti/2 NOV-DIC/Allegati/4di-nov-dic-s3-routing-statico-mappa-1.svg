@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-652 -269 1343 537" width="1343" height="537" role="img" aria-label="🧭 Routing statico" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif, Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji" font-size="16">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-655 -269 1346 537" width="1346" height="537" role="img" aria-label="🧭 Routing statico" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif, Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji" font-size="16">
 <title>🧭 Routing statico</title>
-<rect x="-652" y="-269" width="1343" height="537" rx="14" fill="#ffffff"/>
+<rect x="-655" y="-269" width="1346" height="537" rx="14" fill="#ffffff"/>
 <path d="M393.20212577677694 -211.79999999999998 C420.20212577677694 -211.79999999999998 420.20212577677694 -211.79999999999998 447.20212577677694 -211.79999999999998" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round"/>
 <path d="M386.54612577677693 -97.4 C413.54612577677693 -97.4 413.54612577677693 -128.2 440.54612577677693 -128.2" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
 <path d="M386.54612577677693 -97.4 C413.54612577677693 -97.4 413.54612577677693 -66.60000000000001 440.54612577677693 -66.60000000000001" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
@@ -38,7 +38,7 @@
 <rect x="-368.24212577677696" y="-58.199999999999996" width="209.05600000000004" height="36.8" rx="18" fill="#efe8fe" stroke="#8b5cf6" stroke-width="2"/>
 <text text-anchor="middle" dominant-baseline="central" fill="#3f296f" font-weight="600"><tspan x="-263.71412577677694" y="-39.8">Verificare che funzioni</tspan></text>
 <text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-430.24212577677696" y="-111.8">✅ Ping: un messaggio di</tspan><tspan x="-430.24212577677696" y="-91.0">prova</tspan></text>
-<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-430.24212577677696" y="-50.2">🔍 Traceroute: dove si</tspan><tspan x="-430.24212577677696" y="-29.4">ferma la strada</tspan></text>
+<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-430.24212577677696" y="-50.2">🔍 Traceroute: indizi sul</tspan><tspan x="-430.24212577677696" y="-29.4">percorso</tspan></text>
 <text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-430.24212577677696" y="11.4">🔍 Andata e ritorno:</tspan><tspan x="-430.24212577677696" y="32.2">servono due strade</tspan></text>
 <rect x="-334.96212577677693" y="83" width="175.77599999999998" height="36.8" rx="18" fill="#def5f3" stroke="#14b8a6" stroke-width="2"/>
 <text text-anchor="middle" dominant-baseline="central" fill="#09534b" font-weight="600"><tspan x="-247.07412577677692" y="101.4">Statico o dinamico</tspan></text>

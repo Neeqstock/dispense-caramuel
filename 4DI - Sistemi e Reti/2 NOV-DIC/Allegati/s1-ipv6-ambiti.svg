@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" role="img" aria-labelledby="title desc">
+<title id="title">Locale e globale non sono sinonimi</title>
+<desc id="desc">Nella LAN un PC raggiunge il router e i vicini con link-local o multicast locale. Un router non inoltra fe80 o ff02 su un altro collegamento. Un indirizzo globale può comunicare fuori solo se ci sono rotte e i filtri lo permettono.</desc>
+<rect width="760" height="310" rx="16" fill="#fffdf8"/>
+<g stroke="#4c5a6e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<rect x="20" y="25" width="370" height="220" rx="22" fill="#e5f0dc"/>
+<rect x="486" y="25" width="250" height="220" rx="22" fill="#e4edfb"/>
+<rect x="55" y="90" width="76" height="52" rx="9" fill="#fffdf8"/><path d="M72 153 L114 153 M94 142 L94 153"/>
+<rect x="349" y="108" width="85" height="62" rx="15" fill="#eadff7" transform="rotate(-2 391 139)"/>
+<path d="M132 113 L322 113 M312 105 L322 113 L312 121" fill="none"/>
+<path d="M132 170 L322 170 M312 162 L322 170 L312 178" stroke="#a34548" fill="none"/>
+<path d="M325 157 L339 183 M339 157 L325 183" stroke="#a34548"/>
+<path d="M434 139 L632 139 M623 131 L632 139 L623 147" fill="none"/>
+</g>
+<g font-family="system-ui,sans-serif" fill="#263345" text-anchor="middle">
+<text x="188" y="57" font-size="20" font-weight="700">LAN del PC</text><text x="608" y="57" font-size="20" font-weight="700">Altra rete</text>
+<text x="94" y="85" font-size="16">PC</text><text x="391" y="145" font-size="18">Router</text>
+<text x="224" y="99" font-size="17">Globale unicast</text>
+<text x="222" y="199" font-size="17">fe80::… / ff02::…</text><text x="211" y="225" font-size="16">Restano sul collegamento</text>
+<text x="594" y="180" font-size="17">Servono rotte</text><text x="594" y="207" font-size="17">e filtri che consentano</text>
+<text x="380" y="282" font-size="18">Un indirizzo pubblico non apre automaticamente il firewall.</text>
+</g>
+</svg>

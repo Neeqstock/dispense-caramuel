@@ -6,7 +6,7 @@
 
 ⏱️ **Tempo di studio: circa 45 minuti.** ✅ essenziale: 30 min. 🔍 per il voto alto: 15 min. 🤓 si può saltare. Nessun compito obbligatorio a casa.
 
-> **Legenda:** ✅ da sapere · 🔍 per capire fino in fondo · 🤓 facoltativo · 📜 storia · 🧪 esempio · ⚠️ errore comune · 🧠 da ricordare · ✏️ da fare · 🃏 flashcard · 🔧 In laboratorio · 🗺️ mappa · 😄 umorismo
+> **Legenda:** ✅ da sapere · 🔍 per capire fino in fondo · 🤓 facoltativo · 📜 storia · 🧪 esempio · ⚠️ errore comune · 🧠 da ricordare · ✏️ da fare · 🎮 interazione · 🃏 flashcard · 🔧 In laboratorio · 🗺️ mappa · 😄 umorismo
 
 > Ti servono: i prefissi di [S5 sett-ott](../1%20SETT-OTT/%28STU%29%204DI%20sett-ott%20S5%20-%20CIDR%20e%20intervalli.md), la S1 (IPv6) e la [S2](./%28STU%29%204DI%20nov-dic%20S2%20-%20Router%20e%20tabelle%20di%20routing.md), di cui qui sotto trovi un ripasso di quattro righe.
 
@@ -32,7 +32,11 @@ Dove le incontri: sul router di casa non scrivi niente, perché di solito la rot
 
 <u>Una rotta statica è una riga scritta da una persona: il router non la calcola da solo.</u>
 
-⚙️ **Dove agisce.** Il routing statico vive sul router, fra due reti diverse. Dentro una sede non serve: lì i PC si trovano già grazie allo switch, come visto in S2.
+<img src="Allegati/router-cisco-2503.jpg" width="520" alt="Un router Cisco 2503 aperto: sono visibili la scheda elettronica, i moduli di memoria, l'alimentatore e i connettori.">
+
+*Un router è un elaboratore, non un semplice passacavo: software e memoria servono anche a conservare e consultare le rotte. Qui un modello storico, aperto; non è l'apparato delle sedi immaginarie.*
+
+⚙️ **Dove agisce.** Il routing statico decide come passare fra reti diverse. Nel nostro caso ogni sede ha una sola LAN: dentro quella LAN basta la consegna locale tramite switch. Anche un unico edificio può però contenere più reti e aver bisogno di routing.
 
 <details><summary>🃏 <b>Che cos'è una rotta statica?</b></summary>
 Una riga della tabella di routing scritta a mano, con rete di destinazione, prefisso e prossimo passo.
@@ -81,7 +85,7 @@ Due: uno per ogni router. *Esempio: .57 per A e .58 per B; .56 e .59 non si asse
 ### ✅ Che cosa vede ogni router
 #fatto👍 
 
-Un router ha più **interfacce**: ogni interfaccia è una presa del router con il suo indirizzo, collegata a una rete. Le reti a cui il router è collegato con una sua interfaccia sono **collegate direttamente**: per queste sa già consegnare i pacchetti, senza chiedere aiuto a nessuno. Tutte le altre reti le deve imparare: nel routing statico, ce le scrive una persona.
+Un router ha più **interfacce**, cioè punti di collegamento fisici o logici, ciascuno con i propri indirizzi. Le reti configurate sulle sue interfacce attive sono **collegate direttamente**: per queste ha già una rotta di consegna locale. Per le destinazioni remote che vuole raggiungere serve invece una rotta adatta: nel nostro esempio la aggiunge una persona.
 
 | Router | Reti collegate direttamente (con il suo indirizzo) | Reti da scrivere a mano |
 |---|---|---|
@@ -89,13 +93,13 @@ Un router ha più **interfacce**: ogni interfaccia è una presa del router con i
 | B | sede B (`.33`) · collegamento A-B (`.58`) · collegamento B-C (`.61`) | sede A · sede C |
 | C | sede C (`.49`) · collegamento B-C (`.62`) | sede A · sede B · collegamento A-B |
 
-🧠 Totale: **8 rotte statiche** da scrivere per far parlare fra loro tre sedi, e questo senza contare l'uscita verso Internet.
+🧠 Nella soluzione che useremo scriviamo **una rotta specifica per ogni rete remota, compresi i collegamenti fra router**: `3 + 2 + 3 = 8` rotte statiche, senza l'uscita verso Internet. **Non è il minimo necessario per far parlare i PC delle tre LAN**: rotte predefinite o riepiloghi possono ridurre il numero di righe. Qui le teniamo separate per poterle controllare una per una.
 
 <details><summary>🃏 <b>Che cosa vuol dire «rete collegata direttamente»?</b></summary>
 Che il router ha un'interfaccia in quella rete: sa consegnare i pacchetti da solo, senza un altro router. *Esempio: il router A è collegato direttamente alla sede A e al collegamento A-B.*
 </details>
 <details><summary>🃏 <b>Che reti deve scrivere a mano un router?</b></summary>
-Tutte quelle a cui non è collegato direttamente. *Esempio: il router B deve scrivere la sede A e la sede C.*
+Deve prevedere una rotta per le destinazioni remote che vuole raggiungere: può essere specifica, riassunta o predefinita. <i>Nella nostra soluzione B ha rotte specifiche verso le sedi A e C.</i>
 </details>
 
 ## Scrivere la tabella di un router
@@ -118,11 +122,11 @@ Per ogni router si fanno questi passi:
 | 192.168.80.32 (sede B)           | /28      | 192.168.80.58          | passo 2: il vicino è B, che sul collegamento A-B ha `.58`          |
 | 192.168.80.48 (sede C)           | /29      | 192.168.80.58          | passo 2: per arrivare a C si passa prima da B, quindi sempre `.58` |
 | 192.168.80.60 (collegamento B-C) | /30      | 192.168.80.58          | passo 2: anche questa rete sta dietro B                            |
-| 0.0.0.0                          | /0       | 192.168.80.2           |                                                                    |
+| 0.0.0.0                          | /0       | 192.168.80.2           | passo 3: il provider è sulla LAN di A, all'indirizzo `.2`            |
 
 
 
-Nota: le ultime tre righe hanno lo **stesso** prossimo passo, perché A ha un solo vicino verso quelle reti. Il prossimo passo è il vicino, non il traguardo.
+Nota: le tre rotte verso **sede B, sede C e collegamento B–C** hanno lo stesso prossimo passo `.58`, perché quelle reti stanno tutte dalla parte di B. La predefinita ha invece `.2`, il provider. Il prossimo passo è il vicino, non il traguardo.
 
 <u>Per ogni rete lontana, scrivi il vicino da cui passare, preso dal collegamento che hai in comune con lui.</u>
 
@@ -161,19 +165,24 @@ Tre righe hanno lo stesso prossimo passo, perché tutto ciò che sta oltre B pas
 
 ### ✅ Il prossimo passo deve stare su un collegamento diretto
 
-Il prossimo passo dev'essere un vicino che il router raggiunge direttamente. Quando le rotte si scrivono a mano nessuno controlla al posto tuo, quindi il controllo lo fai tu, a ogni riga: l'indirizzo che scrivi sta in una rete a cui il router è collegato direttamente?
+**Nel modello di questa dispensa usiamo next hop direttamente raggiungibili.** Verifica tre cose: l'indirizzo appartiene al collegamento corretto, è assegnato **all'altro router** (non a te, né a un PC) e quel collegamento è attivo. Stare nel prefisso giusto è necessario, ma da solo non basta.
 
 🧪 **Esempio.** Il router A è collegato direttamente alla sede A (`192.168.80.0/27`) e al collegamento A-B (`192.168.80.56/30`).
-- `192.168.80.58` sta nel collegamento A-B: il controllo passa, quindi A può usarlo come prossimo passo.
+- `192.168.80.58` sta nel collegamento A-B **ed è l'indirizzo di B**: A può usarlo come prossimo passo.
+- `192.168.80.57` è nella stessa rete, ma appartiene ad A stesso: non è un vicino.
 - `192.168.80.62` sta nel collegamento B-C: A non è collegato a quella rete, quindi non può usarlo.
 
-⚠️ **Errore comune.** Scrivere come prossimo passo l'indirizzo del proprio router (per A, `.57`) oppure un indirizzo di un router lontano. Il prossimo passo è sempre il vicino dall'altra parte del collegamento.
+<img src="Allegati/s3-vicino-e-ritorno.svg" width="740" alt="Per andare da A alla sede C il next hop è B, 192.168.80.58: non l'indirizzo di A stesso né quello remoto di C. La risposta deve seguire un percorso di ritorno C-B-A.">
+
+*La destinazione resta il PC remoto; il next hop cambia a ogni router. La risposta riparte con un'altra destinazione e richiede le proprie rotte.*
+
+⚠️ Apparati reali possono anche risolvere next hop attraverso altre rotte: è un caso più avanzato, che qui non usiamo. Il nostro controllo non è un divieto universale del protocollo IP.
 
 <details><summary>🃏 <b>Quando un prossimo passo è valido?</b></summary>
-Quando sta in una rete a cui il router è collegato direttamente. *Esempio: A è collegato al collegamento .56/30, quindi può usare .58.*
+Nel nostro modello, quando è l'indirizzo dell'altro router su un collegamento diretto attivo. <i>Per A è .58, non .57 (sé stesso) né .62 (C remoto).</i>
 </details>
 <details><summary>🃏 <b>Che cosa succede se il prossimo passo sta in una rete che il router non vede?</b></summary>
-Il router non può usare quella rotta, perché il vicino indicato non è raggiungibile direttamente. *Esempio: A non può usare .62 come vicino.*
+Nel modello non è una prima consegna valida: manca un vicino direttamente raggiungibile con quell'indirizzo. <i>Per A, .62 non appartiene al collegamento A–B.</i>
 </details>
 
 ✏️ **Trova l'errore (3 min).** Sul router A c'è questa riga: rete `192.168.80.48`, prefisso `/29`, prossimo passo `192.168.80.62`. Spiega in una frase quale controllo fallisce e perché, poi scrivi la riga corretta.
@@ -187,7 +196,7 @@ Il controllo fallisce perché <code>192.168.80.62</code> appartiene al collegame
 
 ### ✅ Rotta predefinita: gateway del PC e router A
 
-Finora le tabelle conoscono solo le tre sedi. Ma un PC può scrivere a `8.8.8.8` (un indirizzo pubblico reale), e in Internet le reti sono milioni: nessuno può scrivere una riga per ognuna. Basta una riga di riserva, la **rotta predefinita** `0.0.0.0/0`: il prefisso zero non fissa nessun bit, quindi contiene tutti gli indirizzi IPv4. In IPv6 la stessa riga si scrive `::/0`.
+Finora le tabelle conoscono solo le tre sedi. Ma un PC può voler raggiungere `8.8.8.8` (un indirizzo pubblico reale). Se tutte le destinazioni esterne si raggiungono dallo stesso vicino, non conviene scrivere una rotta per ciascuna: basta una **rotta predefinita** `0.0.0.0/0`. Il prefisso zero non fissa nessun bit, quindi contiene tutti gli indirizzi IPv4. In IPv6 la predefinita si scrive `::/0`.
 
 Anche il tuo PC ha la sua versione: il **gateway predefinito**, cioè il router a cui consegna tutto ciò che sta fuori dalla propria rete. Puoi vederlo sul tuo dispositivo:
 - **Windows:** `ipconfig` nel terminale, voce «Gateway predefinito» (oppure Impostazioni → Rete e Internet → Wi-Fi o Ethernet → Proprietà).
@@ -235,7 +244,7 @@ Per le prime tre c'è anche la riga <code>/0</code>, ma vince la più specifica;
 
 ### 🔍 Anche B e C hanno bisogno di un'uscita
 
-Nella tabella di A c'è la rotta predefinita perché A sta vicino al provider. Il router B invece non conosce nessuna strada verso Internet: un PC della sede B non potrebbe raggiungere `8.8.8.8`. Il router B deve sapere da quale vicino passare per uscire. Così la sua rotta predefinita punta al router A, che a sua volta conosce l'uscita.
+Nella tabella di A c'è la rotta predefinita perché A sta vicino al provider. B e C hanno bisogno a loro volta di una direzione per le destinazioni esterne. La predefinita di B può puntare ad A, quella di C a B. Questo risolve **la scelta della strada di andata verso il provider**, non tutta la connessione: per ricevere risposte servono anche il ritorno e, per i nostri indirizzi privati verso Internet, una traduzione NAT al confine e filtri adeguati. Qui non la configuriamo.
 
 ✏️ **Uscita da B e da C (3 min).** Scrivi la rotta predefinita che serve al router B e quella che serve al router C perché i loro PC escano verso il provider. Per ciascuna scrivi il prossimo passo e perché.
 
@@ -254,7 +263,7 @@ In entrambi i casi il prossimo passo è il vicino verso l'uscita, mai il provide
 
 Il **ping** manda un piccolo messaggio di prova a un indirizzo e aspetta la risposta. Se la risposta torna, la strada esiste nei due sensi. Se non torna, la strada può essere interrotta, ma il ping non dice dove.
 
-🧠 Il ping risponde solo «sì, torna» oppure «nessuna risposta». Per sapere dove si ferma la strada serve il traceroute.
+🧠 Il ping riuscito prova il viaggio di quel messaggio e della sua risposta, in quel momento: **non prova che un sito o un altro servizio funzioni**. Se fallisce, un traceroute può dare indizi su dove indagare, non una diagnosi certa.
 
 ⚠️ **Errore comune.** Il silenzio non sempre vuol dire guasto. Un **firewall** (un filtro che blocca alcuni messaggi) può bloccare il ping anche quando la rete funziona.
 
@@ -262,19 +271,19 @@ Il **ping** manda un piccolo messaggio di prova a un indirizzo e aspetta la risp
 Solo se la risposta torna o no. Non dice in quale punto la strada si interrompe.
 </details>
 
-### 🔍 Traceroute: dove si ferma la strada
+### 🔍 Traceroute: indizi sul percorso
 
-Il **traceroute** elenca i router attraversati, uno dopo l'altro, fino al destinatario. Funziona così: manda messaggi con un **TTL** (*Time To Live*, «tempo di vita»), un numero che ogni router attraversato diminuisce di uno. Il primo messaggio parte con TTL 1: il primo router lo azzera, lo scarta e risponde «tempo scaduto», rivelando il proprio indirizzo. Il secondo parte con TTL 2: risponde il secondo router, e così via. Ogni riga della lista è una risposta.
+Il **traceroute** raccoglie risposte da diversi punti del percorso. In IPv4 invia sonde con un **TTL** (*Time To Live*, «tempo di vita») crescente: ogni router lo riduce di uno. Una sonda con TTL 1 si ferma al primo router, che può rispondere «tempo scaduto»; con TTL 2 può rispondere il secondo, e così via. Ogni risposta deve **anche tornare** al mittente.
 
 Il nome del comando dipende dal sistema: Windows usa `tracert`, Linux e macOS usano `traceroute`.
 
 🧪 **Esempio.** Un PC in sede A (`192.168.80.10`) fa traceroute verso un PC in sede C (`192.168.80.50`). Se tutto funziona, la lista è:
 1. `192.168.80.1`: router A
-2. `192.168.80.58`: router B (l'interfaccia dalla quale ha ricevuto il messaggio)
+2. `192.168.80.58`: router B
 3. `192.168.80.62`: router C
 4. `192.168.80.50`: il PC in sede C
 
-Se la lista si ferma dopo la riga 2, il messaggio con TTL 3 non ha ottenuto risposta: da B in poi qualcosa non va, e nella prossima sezione vediamo che cosa.
+Questi indirizzi sono **una possibile uscita semplificata**, non un obbligo sull'interfaccia usata per rispondere. Un asterisco o il silenzio dopo la riga 2 significa soltanto «non è arrivata una risposta entro il tempo previsto»: la sonda potrebbe essersi fermata, oppure essere arrivata senza che la risposta tornasse, o la risposta potrebbe essere filtrata. Talvolta compaiono asterischi intermedi e poi risposte successive: non significa che il percorso si interrompa lì.
 
 ### 🔍 Andata e ritorno: servono due strade
 
@@ -286,7 +295,7 @@ Un messaggio e la sua risposta fanno due viaggi: l'**andata** (da A verso C) e i
 | B | `192.168.80.48/29` via `.62` | `192.168.80.0/27` via `.57` |
 | C | collegata direttamente | `192.168.80.0/27` via `.61` |
 
-Se manca **una sola** di queste righe, il ping non torna, anche se tutte le altre sono giuste.
+Se manca una di queste rotte **e non c'è una rotta alternativa o predefinita adatta**, il ping non torna, anche se tutte le altre sono giuste. Nell'esempio i due percorsi usano gli stessi router; in generale andata e ritorno possono seguire strade diverse.
 
 ⚠️ **Errore comune.** Controllare solo la strada di andata e dimenticare il ritorno.
 
@@ -294,13 +303,19 @@ Se manca **una sola** di queste righe, il ping non torna, anche se tutte le altr
 Perché il messaggio va a destinazione e la risposta deve tornare indietro. Ogni router lungo il percorso deve avere una riga per l'andata e una per il ritorno.
 </details>
 
-✏️ **Trova il buco (4 min).** Un PC in sede A fa traceroute verso `192.168.80.50`. La lista mostra solo `192.168.80.1` e `192.168.80.58`, poi più nulla. Nello scenario semplificato di questa dispensa, una sola riga manca in una sola tabella. Indica due righe mancanti che spiegherebbero il sintomo (una di andata e una di ritorno): scrivi per ciascuna il router, la rete, il prefisso e il prossimo passo. Poi spiega come capire quale delle due è davvero mancante.
+🎮 **Il gestionale non risponde:** la richiesta arriva al server, ma la risposta torna? Segui separatamente andata e ritorno e correggi le righe nelle tabelle; non basta che un indirizzo sembri quello giusto.
+
+<iframe src="Allegati/s3-andata-ritorno.html" title="Diagnosi di una rotta di ritorno mancante fra le tre sedi" width="100%" height="1600" style="border:0;max-width:760px" loading="lazy"></iframe>
+
+🎮 [Apri il gestionale non risponde](https://neeqstock.github.io/dispense-caramuel/4DI%20-%20Sistemi%20e%20Reti/2%20NOV-DIC/Allegati/s3-andata-ritorno.html) — osserva prima il guasto, poi prova anche un next hop proprio, remoto o che rimanda indietro.
+
+✏️ **Trova il buco (4 min).** Un PC in sede A fa traceroute verso `192.168.80.50`. Delle risposte «tempo scaduto» vede solo `192.168.80.1` e `192.168.80.58`; dalle tappe successive non riceve risposte utili. Nel modello manca una sola rotta e non ci sono alternative: considera un problema di andata e uno di ritorno compatibili con questa traccia incompleta. Scrivi router, rete, prefisso e prossimo passo delle due rotte da controllare. Non assumere che ogni apparato produca gli stessi messaggi d'errore.
 
 <details>
 <summary>🃏 <b>Soluzione</b></summary>
 Andata: sul router B manca <code>192.168.80.48/29</code> con prossimo passo <code>192.168.80.62</code>. Il messaggio arriva a B ma non può proseguire verso C.<br>
 Ritorno: sul router C manca <code>192.168.80.0/27</code> con prossimo passo <code>192.168.80.61</code>. Il messaggio arriva a C, ma la risposta non sa tornare, quindi la lista si ferma.<br>
-Il sintomo è lo stesso, quindi dal solo traceroute non si distingue. Si guardano le tabelle di B e di C, o si prova un traceroute dalla sede C verso la sede A.<br>
+Il sintomo non distingue le due ipotesi: si controllano le tabelle di B e di C. Una prova nel verso opposto può aggiungere indizi, ma non sostituisce il controllo: anche le sue risposte richiedono rotte di ritorno.<br>
 In una rete reale anche i firewall possono bloccare le risposte: il traceroute indica dove cercare, non prova da solo quale riga manchi.
 </details>
 
@@ -315,12 +330,12 @@ Il **routing dinamico** è l'alternativa allo statico: i router si scambiano da 
 | Caratteristica | Routing statico | Routing dinamico |
 |---|---|---|
 | Chi scrive la tabella | una persona, riga per riga | il router, con le informazioni dei vicini |
-| Aggiungere una sede | si modificano le tabelle di tutti i router | i router lo imparano da soli |
-| Se un collegamento cade | serve l'intervento di una persona | i router aggiornano le tabelle da soli |
+| Aggiungere una sede | si aggiornano le rotte necessarie, se non già coperte da riepiloghi o default | il protocollo può propagare le nuove informazioni |
+| Se un collegamento cade | può rilevare il guasto locale, ma senza riserve non calcola una nuova strada | dopo rilevamento e scambi, può scegliere un'alternativa se esiste |
 | Traffico sulla rete | nessun messaggio in più | messaggi di aggiornamento fra router |
 | Dove conviene | reti piccole e stabili | reti grandi o che cambiano spesso |
 
-🧠 Il routing statico non è «sbagliato»: con le nostre tre sedi bastano 8 righe, più le rotte predefinite, e i percorsi sono prevedibili. Diventa un problema quando la rete cresce o cambia spesso, perché ogni cambiamento richiede di modificare a mano molte tabelle e un errore passa inosservato: è il motivo per cui esiste il routing dinamico.
+🧠 Il routing statico non è «sbagliato»: la nostra soluzione esplicita usa 8 rotte specifiche, più le eventuali predefinite. Il lavoro manuale può diventare fragile quando la rete cresce o cambia spesso: è uno dei motivi per cui esiste il routing dinamico. Esistono anche configurazioni statiche con riserve e controlli, escluse da questo esempio.
 
 <u>Statico: poche rotte stabili, scritte a mano. Dinamico: rete grande o che cambia, tabelle aggiornate dai router.</u>
 
@@ -334,6 +349,12 @@ In reti piccole e stabili: poche rotte, pochi cambiamenti, nessun traffico in pi
 Un insieme di regole con cui i router si scambiano informazioni sulle strade, per costruire da soli le tabelle.
 </details>
 
+## 🎮 Mettiti alla prova
+
+[**Operazione Next Hop**](./Operazione%20Next%20Hop.html) · [Apri su GitHub Pages](https://neeqstock.github.io/dispense-caramuel/4DI%20-%20Sistemi%20e%20Reti/2%20NOV-DIC/Operazione%20Next%20Hop.html)
+
+Per consolidare la lezione bastano i primi tre scenari: una risposta che non torna, tre router da collegare e rotte da correggere. I livelli successivi sono facoltativi.
+
 ## 📚 Fonti e risorse
 
 - **RFC** (*Request for Comments*): documenti tecnici che descrivono protocolli e standard di Internet.
@@ -344,5 +365,7 @@ Un insieme di regole con cui i router si scambiano informazioni sulle strade, pe
 - RFC 4291, indirizzamento IPv6: <https://www.rfc-editor.org/rfc/rfc4291>
 - Libro di testo: Baldino, Rondano, Spano, Iacobelli, *Internetworking Sistemi e Reti*, Juvenilia Scuola, Unità 5, lezione 1.
 - Schema 1 (topologia e tabelle): opera propria, in SVG, con valori inventati.
+- Schema del vicino e del ritorno e simulazione del gestionale: originali per questa dispensa; il guasto simulato riguarda le rotte, non un server reale.
+- Foto [Cisco 2503 con coperchio rimosso](https://commons.wikimedia.org/wiki/File:Cisco-2503-router-hdr-0a.jpg), **Adamantios**, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), ridimensionata.
 
 ⬅️ [S2](./%28STU%29%204DI%20nov-dic%20S2%20-%20Router%20e%20tabelle%20di%20routing.md) · 🏠 [Indice](../README.md) · [S4](./%28STU%29%204DI%20nov-dic%20S4%20-%20Introduzione%20al%20routing%20dinamico.md) ➡️

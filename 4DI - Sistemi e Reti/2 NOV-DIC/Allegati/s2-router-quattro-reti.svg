@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" role="img" aria-labelledby="title desc">
+<title id="title">Quattro reti, un router</title><desc id="desc">R ha 172.20.1.1 in aula, 172.20.2.1 nella rete server, 172.20.3.1 in segreteria e 203.0.113.2 sul collegamento al provider P, che ha 203.0.113.1.</desc>
+<rect width="760" height="420" rx="16" fill="#fffdf8"/>
+<g stroke="#536076" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M288 195 L194 105 M380 162 L380 105 M472 195 L566 105 M380 238 L380 302" fill="none"/>
+<rect x="26" y="25" width="240" height="83" rx="15" fill="#dcecfb" transform="rotate(-1 146 66)"/>
+<rect x="280" y="25" width="200" height="83" rx="15" fill="#e2eed5"/>
+<rect x="494" y="25" width="240" height="83" rx="15" fill="#f3e5cf" transform="rotate(1 614 66)"/>
+<rect x="278" y="162" width="204" height="76" rx="19" fill="#e8ddf5"/>
+<rect x="188" y="302" width="385" height="95" rx="17" fill="#e5f1ed"/>
+</g>
+<g font-family="system-ui,sans-serif" fill="#263345" text-anchor="middle">
+<g font-size="19" font-weight="700"><text x="146" y="56">Aula</text><text x="380" y="56">Server</text><text x="614" y="56">Segreteria</text><text x="380" y="193">Router R</text></g>
+<g font-size="17"><text x="146" y="85">172.20.1.0/24</text><text x="380" y="85">172.20.2.0/24</text><text x="614" y="85">172.20.3.0/24</text></g>
+<g font-size="16"><text x="186" y="151">172.20.1.1</text><text x="438" y="139">172.20.2.1</text><text x="578" y="151">172.20.3.1</text><text x="380" y="219">Un indirizzo per rete</text><text x="456" y="281">203.0.113.2</text></g>
+<text x="380" y="331" font-size="18">Collegamento provider 203.0.113.0/30</text>
+<text x="380" y="360" font-size="18">Vicino P: 203.0.113.1 → altre reti</text>
+<text x="380" y="385" font-size="15">R consegna a P; poi P consulta la propria tabella.</text>
+</g>
+</svg>

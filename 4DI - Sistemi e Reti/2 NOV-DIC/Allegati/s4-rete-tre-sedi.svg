@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" role="img" aria-labelledby="title desc">
+  <title id="title">Tre sedi, due percorsi verso i server</title>
+  <desc id="desc">A Vigevano, B Mortara, C Pavia. A-B costa 1, B-C costa 2, A-C costa 5. La LAN 192.168.30.0/24 è collegata a C a costo 0 nel modello.</desc>
+  <rect width="760" height="370" rx="18" fill="#fffdf8"/>
+  <g stroke="#394454" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M119 130 Q220 83 309 130 M383 130 Q482 87 574 130" stroke="#34715d"/>
+    <path d="M113 164 Q337 321 585 164" stroke="#95642c" stroke-dasharray="9 7"/>
+    <path d="M653 145 L685 145 L685 230"/>
+    <rect x="52" y="115" width="76" height="61" rx="17" fill="#dcecfb" transform="rotate(-2 90 145)"/>
+    <rect x="309" y="115" width="76" height="61" rx="17" fill="#e1edce" transform="rotate(2 347 145)"/>
+    <rect x="576" y="115" width="76" height="61" rx="17" fill="#eadff7" transform="rotate(-2 614 145)"/>
+    <rect x="620" y="230" width="125" height="74" rx="10" fill="#f3e7d0"/>
+    <path d="M635 246 L728 246 M635 260 L728 260"/>
+  </g>
+  <g font-family="system-ui, sans-serif" fill="#253242" text-anchor="middle">
+    <text x="90" y="65" font-size="18" font-weight="600">Vigevano · uffici</text>
+    <text x="347" y="65" font-size="18" font-weight="600">Mortara · magazzino</text>
+    <text x="614" y="65" font-size="18" font-weight="600">Pavia · server</text>
+    <g font-size="26" font-weight="700"><text x="90" y="155">A</text><text x="347" y="155">B</text><text x="614" y="155">C</text></g>
+    <text x="218" y="100" font-size="18">costo 1</text>
+    <text x="482" y="100" font-size="18">costo 2</text>
+    <text x="347" y="280" font-size="18">costo 5 · percorso alternativo</text>
+    <text x="686" y="204" font-size="15">costo 0*</text>
+    <text x="682" y="287" font-size="16">LAN server</text>
+    <text x="614" y="330" font-size="17">192.168.30.0/24</text>
+    <text x="277" y="345" font-size="15">* Il tratto locale non pesa nel confronto.</text>
+  </g>
+</svg>

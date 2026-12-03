@@ -1,38 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-691 -175 1424 349" width="1424" height="349" role="img" aria-label="Introduzione al routing dinamico" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif, Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji" font-size="16">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-723 -175 1469 349" width="1469" height="349" role="img" aria-label="Introduzione al routing dinamico" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif, Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji" font-size="16">
 <title>Introduzione al routing dinamico</title>
-<rect x="-691" y="-175" width="1424" height="349" rx="14" fill="#ffffff"/>
-<path d="M415.5212737943805 -80.6 C442.5212737943805 -80.6 442.5212737943805 -121.8 469.5212737943805 -121.8" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M415.5212737943805 -80.6 C442.5212737943805 -80.6 442.5212737943805 -49.8 469.5212737943805 -49.8" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M437.1532737943805 81 C464.1532737943805 81 464.1532737943805 29.800000000000004 491.1532737943805 29.800000000000004" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M437.1532737943805 81 C464.1532737943805 81 464.1532737943805 70.60000000000001 491.1532737943805 70.60000000000001" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M437.1532737943805 81 C464.1532737943805 81 464.1532737943805 121.8 491.1532737943805 121.8" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M-405.53727379438055 -49.8 C-432.53727379438055 -49.8 -432.53727379438055 -100.99999999999999 -459.53727379438055 -100.99999999999999" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M-405.53727379438055 -49.8 C-432.53727379438055 -49.8 -432.53727379438055 -49.8 -459.53727379438055 -49.8" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M-405.53727379438055 -49.8 C-432.53727379438055 -49.8 -432.53727379438055 1.4000000000000075 -459.53727379438055 1.4000000000000075" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M-405.53727379438044 80.6 C-432.53727379438044 80.6 -432.53727379438044 60.199999999999996 -459.53727379438044 60.199999999999996" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M-405.53727379438044 80.6 C-432.53727379438044 80.6 -432.53727379438044 101 -459.53727379438044 101" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M127.1 -49.6 C166.7936952436442 -49.6 166.7936952436442 -80.6 206.4652737943805 -80.6" fill="none" stroke="#3b82f6" stroke-width="3.5" stroke-linecap="round"/>
-<path d="M127.0 49.8 C166.75191816878763 49.8 166.75191816878763 81 206.4652737943805 81" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
-<path d="M-132.7 -32.0 C-169.56303898005103 -32.0 -169.56303898005103 -49.8 -206.4652737943805 -49.8" fill="none" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round"/>
-<path d="M-127.1 49.6 C-166.7936952436442 49.6 -166.7936952436442 80.6 -206.4652737943805 80.6" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="-723" y="-175" width="1469" height="349" rx="14" fill="#ffffff"/>
+<path d="M415.5212737943805 -91 C442.5212737943805 -91 442.5212737943805 -121.8 469.5212737943805 -121.8" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M415.5212737943805 -91 C442.5212737943805 -91 442.5212737943805 -60.2 469.5212737943805 -60.2" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M437.1532737943805 70.6 C464.1532737943805 70.6 464.1532737943805 8.999999999999995 491.1532737943805 8.999999999999995" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M437.1532737943805 70.6 C464.1532737943805 70.6 464.1532737943805 60.19999999999999 491.1532737943805 60.19999999999999" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M437.1532737943805 70.6 C464.1532737943805 70.6 464.1532737943805 121.8 491.1532737943805 121.8" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M-405.53727379438055 -70.60000000000001 C-432.53727379438055 -70.60000000000001 -432.53727379438055 -111.4 -459.53727379438055 -111.4" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M-405.53727379438055 -70.60000000000001 C-432.53727379438055 -70.60000000000001 -432.53727379438055 -70.60000000000001 -459.53727379438055 -70.60000000000001" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M-405.53727379438055 -70.60000000000001 C-432.53727379438055 -70.60000000000001 -432.53727379438055 -29.80000000000002 -459.53727379438055 -29.80000000000002" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M-402.20927379438047 70.19999999999999 C-429.20927379438047 70.19999999999999 -429.20927379438047 39.39999999999999 -456.20927379438047 39.39999999999999" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M-402.20927379438047 70.19999999999999 C-429.20927379438047 70.19999999999999 -429.20927379438047 100.99999999999999 -456.20927379438047 100.99999999999999" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M124.9 -55.0 C165.66967251019156 -55.0 165.66967251019156 -91 206.4652737943805 -91" fill="none" stroke="#3b82f6" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M129.1 44.2 C167.79504654018558 44.2 167.79504654018558 70.6 206.4652737943805 70.6" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M-129.1 -44.2 C-167.79504654018558 -44.2 -167.79504654018558 -70.60000000000001 -206.4652737943805 -70.60000000000001" fill="none" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M-129.2 43.9 C-167.83326551213452 43.9 -167.83326551213452 70.19999999999999 -206.4652737943805 70.19999999999999" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
 <circle cx="0" cy="0" r="136.5" fill="#ffffff" stroke="#9ca3af" stroke-width="2"/>
 <text text-anchor="middle" dominant-baseline="central" fill="#111827" font-weight="600"><tspan x="0" y="0.0">Introduzione al routing dinamico</tspan></text>
-<rect x="206.4652737943805" y="-109.39999999999999" width="209.056" height="57.6" rx="18" fill="#e4eefe" stroke="#3b82f6" stroke-width="2"/>
-<text text-anchor="middle" dominant-baseline="central" fill="#1b3b6f" font-weight="600"><tspan x="310.99327379438046" y="-91.0">Perché serve il routing</tspan><tspan x="310.99327379438046" y="-70.2">dinamico</tspan></text>
-<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="477.5212737943805" y="-132.2">✅ Una tabella statica non si</tspan><tspan x="477.5212737943805" y="-111.4">aggiorna da sola</tspan></text>
-<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="477.5212737943805" y="-70.6">✅ Routing dinamico: i</tspan><tspan x="477.5212737943805" y="-49.8">router si scambiano</tspan><tspan x="477.5212737943805" y="-29.0">aggiornamenti</tspan></text>
-<rect x="206.4652737943805" y="52.2" width="230.688" height="57.6" rx="18" fill="#fef1dd" stroke="#f59e0b" stroke-width="2"/>
-<text text-anchor="middle" dominant-baseline="central" fill="#6e4705" font-weight="600"><tspan x="321.8092737943805" y="70.6">Distance Vector: distanze</tspan><tspan x="321.8092737943805" y="91.4">dai vicini</tspan></text>
-<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="499.1532737943805" y="29.8">✅ Il principio</tspan></text>
-<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="499.1532737943805" y="70.6">🔍 Notizie vecchie</tspan></text>
-<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="499.1532737943805" y="111.4">🤓 Il primo routing di</tspan><tspan x="499.1532737943805" y="132.2">ARPANET</tspan></text>
-<rect x="-405.53727379438055" y="-78.6" width="199.07200000000003" height="57.6" rx="18" fill="#e0f7e8" stroke="#22c55e" stroke-width="2"/>
-<text text-anchor="middle" dominant-baseline="central" fill="#0f592a" font-weight="600"><tspan x="-306.0012737943805" y="-60.2">Link State: mappa dei</tspan><tspan x="-306.0012737943805" y="-39.4">collegamenti</tspan></text>
-<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-467.53727379438055" y="-101.0">✅ Il principio</tspan></text>
-<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-467.53727379438055" y="-60.2">🔍 Aggiornamenti e</tspan><tspan x="-467.53727379438055" y="-39.4">convergenza</tspan></text>
-<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-467.53727379438055" y="1.4">🤓 OSPF, in una riga</tspan></text>
-<rect x="-405.53727379438044" y="51.8" width="199.07199999999997" height="57.6" rx="18" fill="#fde5e5" stroke="#ef4444" stroke-width="2"/>
-<text text-anchor="middle" dominant-baseline="central" fill="#6c1f1f" font-weight="600"><tspan x="-306.0012737943805" y="70.2">Confrontare Distance</tspan><tspan x="-306.0012737943805" y="91.0">Vector e Link State</tspan></text>
-<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-467.53727379438044" y="60.2">✅ Due modi a confronto</tspan></text>
-<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-467.53727379438044" y="101.0">🔍 Triangolo A-B-C</tspan></text>
+<rect x="206.4652737943805" y="-119.8" width="209.056" height="57.6" rx="18" fill="#e4eefe" stroke="#3b82f6" stroke-width="2"/>
+<text text-anchor="middle" dominant-baseline="central" fill="#1b3b6f" font-weight="600"><tspan x="310.99327379438046" y="-101.4">Perché serve il routing</tspan><tspan x="310.99327379438046" y="-80.6">dinamico</tspan></text>
+<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="477.5212737943805" y="-132.2">✅ Tre sedi e un</tspan><tspan x="477.5212737943805" y="-111.4">collegamento guasto</tspan></text>
+<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="477.5212737943805" y="-70.6">✅ Che cosa manca alle</tspan><tspan x="477.5212737943805" y="-49.8">rotte statiche</tspan></text>
+<rect x="206.4652737943805" y="41.8" width="230.688" height="57.6" rx="18" fill="#fef1dd" stroke="#f59e0b" stroke-width="2"/>
+<text text-anchor="middle" dominant-baseline="central" fill="#6e4705" font-weight="600"><tspan x="321.8092737943805" y="60.2">Distance Vector: distanze</tspan><tspan x="321.8092737943805" y="81.0">dai vicini</tspan></text>
+<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="499.1532737943805" y="9.0">✅ Dal messaggio alla rotta</tspan></text>
+<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="499.1532737943805" y="49.8">🔍 Il guasto e le notizie</tspan><tspan x="499.1532737943805" y="70.6">vecchie</tspan></text>
+<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="499.1532737943805" y="111.4">🤓 RIP e la protezione dal</tspan><tspan x="499.1532737943805" y="132.2">passaparola circolare</tspan></text>
+<rect x="-405.53727379438055" y="-99.4" width="199.07200000000003" height="57.6" rx="18" fill="#e0f7e8" stroke="#22c55e" stroke-width="2"/>
+<text text-anchor="middle" dominant-baseline="central" fill="#0f592a" font-weight="600"><tspan x="-306.0012737943805" y="-81.0">Link State: mappa dei</tspan><tspan x="-306.0012737943805" y="-60.2">collegamenti</tspan></text>
+<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-467.53727379438055" y="-111.4">✅ Dagli annunci alla mappa</tspan></text>
+<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-467.53727379438055" y="-70.6">🔍 Il guasto cambia la mappa</tspan></text>
+<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-467.53727379438055" y="-29.8">🤓 OSPF nella pratica</tspan></text>
+<rect x="-402.20927379438047" y="41.39999999999999" width="195.744" height="57.6" rx="18" fill="#fde5e5" stroke="#ef4444" stroke-width="2"/>
+<text text-anchor="middle" dominant-baseline="central" fill="#6c1f1f" font-weight="600"><tspan x="-304.3372737943805" y="59.8">Confrontare i metodi</tspan><tspan x="-304.3372737943805" y="80.6">durante un guasto</tspan></text>
+<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-464.20927379438047" y="29.0">✅ Informazioni diverse,</tspan><tspan x="-464.20927379438047" y="49.8">stessa destinazione</tspan></text>
+<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-464.20927379438047" y="90.6">🔍 Convergenza e prova</tspan><tspan x="-464.20927379438047" y="111.4">interattiva</tspan></text>
 </svg>

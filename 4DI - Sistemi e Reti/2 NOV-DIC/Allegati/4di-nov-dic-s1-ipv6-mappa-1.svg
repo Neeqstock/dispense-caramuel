@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-659 -236 1340 472" width="1340" height="472" role="img" aria-label="🌐 IPv6" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif, Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji" font-size="16">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-658 -236 1339 472" width="1339" height="472" role="img" aria-label="🌐 IPv6" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif, Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji" font-size="16">
 <title>🌐 IPv6</title>
-<rect x="-659" y="-236" width="1340" height="472" rx="14" fill="#ffffff"/>
+<rect x="-658" y="-236" width="1339" height="472" rx="14" fill="#ffffff"/>
 <path d="M377.168 -111.40000000000002 C404.168 -111.40000000000002 404.168 -152.20000000000002 431.168 -152.20000000000002" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round"/>
 <path d="M377.168 -111.40000000000002 C404.168 -111.40000000000002 404.168 -111.40000000000002 431.168 -111.40000000000002" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round"/>
 <path d="M377.168 -111.40000000000002 C404.168 -111.40000000000002 404.168 -70.60000000000002 431.168 -70.60000000000002" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round"/>
@@ -30,17 +30,17 @@
 <text text-anchor="middle" dominant-baseline="central" fill="#6e4705" font-weight="600"><tspan x="243.10399999999998" y="59.8">🔢 Scrivere un indirizzo</tspan><tspan x="243.10399999999998" y="80.6">IPv6</tspan></text>
 <text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="414.20799999999997" y="-11.8">✅ 128 bit in otto gruppi</tspan></text>
 <text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="414.20799999999997" y="29.0">✅ Compressione con ::</tspan></text>
-<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="414.20799999999997" y="69.8">🔍 Perché :: si usa una volta</tspan><tspan x="414.20799999999997" y="90.6">sola</tspan></text>
+<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="414.20799999999997" y="69.8">🔍 Perché :: si usa una sola</tspan><tspan x="414.20799999999997" y="90.6">volta</tspan></text>
 <text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="414.20799999999997" y="131.4">🔍 Verifica l'IPv6 del tuo</tspan><tspan x="414.20799999999997" y="152.2">dispositivo</tspan></text>
 <rect x="-312.272" y="-140.20000000000002" width="178.272" height="36.8" rx="18" fill="#e0f7e8" stroke="#22c55e" stroke-width="2"/>
 <text text-anchor="middle" dominant-baseline="central" fill="#0f592a" font-weight="600"><tspan x="-223.136" y="-121.8">📐 Prefisso e rete</tspan></text>
 <text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-374.272" y="-193.8">✅ Il prefisso separa rete e</tspan><tspan x="-374.272" y="-173.0">host</tspan></text>
 <text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-374.272" y="-132.2">🔍 Perché /64 per la rete</tspan><tspan x="-374.272" y="-111.4">locale</tspan></text>
-<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-374.272" y="-70.6">🤓 Finire gli indirizzi IPv6:</tspan><tspan x="-374.272" y="-49.8">un limite umano, non fisico</tspan></text>
+<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-374.272" y="-70.6">🤓 Quanto spazio aggiunge</tspan><tspan x="-374.272" y="-49.8">IPv6</tspan></text>
 <rect x="-342.224" y="83" width="208.224" height="36.8" rx="18" fill="#fde5e5" stroke="#ef4444" stroke-width="2"/>
 <text text-anchor="middle" dominant-baseline="central" fill="#6c1f1f" font-weight="600"><tspan x="-238.112" y="101.4">🧭 Tre tipi di indirizzo</tspan></text>
 <text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-404.224" y="9.0">✅ Globale unicast:</tspan><tspan x="-404.224" y="29.8">l'indirizzo pubblico</tspan></text>
 <text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-404.224" y="70.6">✅ Link-local fe80::/10: solo</tspan><tspan x="-404.224" y="91.4">sul cavo</tspan></text>
-<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-404.224" y="132.2">🔍 Multicast ff02::1: parla a</tspan><tspan x="-404.224" y="153.0">tutti</tspan></text>
+<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-404.224" y="132.2">🔍 Multicast: un gruppo, non</tspan><tspan x="-404.224" y="153.0">tutta Internet</tspan></text>
 <text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-404.224" y="193.8">🤓 Loopback e unique local</tspan></text>
 </svg>

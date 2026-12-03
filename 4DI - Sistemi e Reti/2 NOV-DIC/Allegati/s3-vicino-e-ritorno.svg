@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-labelledby="title desc">
+<title id="title">Il vicino giusto e la strada di ritorno</title><desc id="desc">A inoltra la richiesta per 192.168.80.50 al vicino B, 192.168.80.58. Non sceglie sé stesso .57 né il router C remoto .62. La risposta per 192.168.80.10 richiede rotte distinte da C verso B verso A.</desc>
+<rect width="760" height="330" rx="16" fill="#fffdf8"/>
+<g stroke="#4c5a6e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<rect x="65" y="92" width="100" height="60" rx="15" fill="#dcecfb" transform="rotate(-2 115 122)"/>
+<rect x="330" y="92" width="100" height="60" rx="15" fill="#e3efd9"/><rect x="594" y="92" width="100" height="60" rx="15" fill="#eadff6" transform="rotate(2 644 122)"/>
+<path d="M166 115 L329 115 M431 115 L593 115" fill="none"/>
+<path d="M115 60 Q380 12 644 60 M634 50 L644 60 L631 66" fill="none" stroke="#39745c"/>
+<path d="M644 224 Q380 275 115 224 M126 217 L115 224 L125 234" fill="none" stroke="#665094"/>
+</g>
+<g fill="#263345" font-family="system-ui,sans-serif" text-anchor="middle">
+<g font-size="23" font-weight="700"><text x="115" y="131">A</text><text x="380" y="131">B</text><text x="644" y="131">C</text></g>
+<text x="380" y="27" font-size="18">Richiesta verso il PC 192.168.80.50</text>
+<text x="247" y="98" font-size="17">192.168.80.56/30</text><text x="512" y="98" font-size="17">192.168.80.60/30</text>
+<text x="185" y="181" font-size="17">A: .57</text><text x="305" y="181" font-size="17" font-weight="700">B: .58 ✓</text>
+<text x="453" y="181" font-size="17">B: .61</text><text x="570" y="181" font-size="17">C: .62</text>
+<text x="380" y="295" font-size="18">Risposta verso 192.168.80.10: servono altre rotte.</text>
+<text x="380" y="319" font-size="15">Tutti gli indirizzi abbreviati iniziano con 192.168.80.</text>
+</g>
+</svg>

@@ -4,196 +4,254 @@
 
 **4DI · Novembre-Dicembre · S4 · Teoria**
 
-⏱️ **Tempo di studio: circa 35 minuti.** ✅ essenziale: 20 min. 🔍 per il voto alto: 10 min. 🤓 si può saltare. Nessun compito a casa obbligatorio.
+⏱️ **Tempo di studio: circa 40 minuti**, comprese le attività brevi. ✅ essenziale: 25 min. 🔍 per capire fino in fondo: 15 min. 🤓 facoltativo. Nessun compito a casa obbligatorio.
 
-> **Legenda:** ✅ da sapere · 🔍 per capire fino in fondo · 🤓 facoltativo · 📜 storia · 🧪 esempio · ⚠️ errore comune · 🧠 da ricordare · ✏️ da fare · 🃏 flashcard · 🔧 In laboratorio · 🗺️ mappa
+> **Legenda:** ✅ da sapere · 🔍 per capire fino in fondo · 🤓 facoltativo · 🧪 esempio · ⚠️ errore comune · 🧠 da ricordare · ✏️ da fare · 🃏 flashcard · 🎮 interazione · 🗺️ mappa
 
 ## 🗺️ Mappa
 
-<img src="Allegati/4di-nov-dic-s4-introduzione-al-routing-dinamico-mappa-1.svg" alt="Mappa mentale: 🗺️ Routing dinamico" width="100%">
+<img src="Allegati/4di-nov-dic-s4-introduzione-al-routing-dinamico-mappa-1.svg" alt="Mappa degli argomenti: routing dinamico" width="100%">
 
 ## Perché serve il routing dinamico
 
-In S2 e S3 hai visto una tabella con le destinazioni e le direzioni da seguire. Un **collegamento** è il tratto diretto fra due router, per esempio un cavo. Se un collegamento lungo il percorso si rompe, una rotta scritta a mano non trova da sola una strada alternativa. In una rete con molti router, mantenere tutte le tabelle a mano diventa lento e facile da sbagliare.
+### ✅ Tre sedi e un collegamento guasto
 
-Il **routing dinamico** permette ai router di scambiarsi informazioni e aggiornare le proprie tabelle. Un **protocollo** è un insieme di regole che stabilisce come comunicano due apparati, come le regole di una telefonata. La domanda è: <u>che informazioni si scambiano?</u> Ci sono due idee: *Distance Vector* (distanze e direzioni comunicate dai vicini) e *Link State* (informazioni sui collegamenti usate per ricostruire una mappa).
+🧪 Un'azienda ha uffici a **Vigevano (A)**, un magazzino a **Mortara (B)** e i server a **Pavia (C)**. Un PC degli uffici deve raggiungere un server della rete `192.168.30.0/24`, collegata a C. Fra le sedi ci sono tre collegamenti: uno offre un percorso alternativo se un altro si interrompe.
 
-I protocolli dinamici possono aiutare una rete a reagire ai guasti, ma non lo fanno all'istante: rilevare il guasto e aggiornare le tabelle richiede tempo.
+<img src="Allegati/s4-rete-tre-sedi.svg" alt="A, uffici di Vigevano, è collegato a B, magazzino di Mortara, con costo 1 e a C, server di Pavia, con costo 5. B e C sono collegati con costo 2. La rete 192.168.30.0/24 è dietro C." width="740">
 
-### ✅ Una tabella statica non si aggiorna da sola
+*Scenario e costi inventati. Le linee rappresentano collegamenti fra router, non necessariamente singoli cavi stesi fra le città.*
 
-Nel routing statico la tabella è scritta a mano: rete di destinazione, prefisso, prossimo passo (S2 e S3). Se un collegamento lungo il percorso cade, la tabella non calcola da sola una strada alternativa.
+Il **costo** è un numero con cui il sistema confronta i percorsi: qui si sommano i costi dei collegamenti e si preferisce il totale minore. Non sono chilometri né secondi; un costo basso non garantisce maggiore velocità. Per concentrarci sui collegamenti fra sedi, contiamo **0** per il tratto da C alla sua LAN (*Local Area Network*, rete locale).
 
-🧪 *Come una cartina di carta: se un ponte crolla, la cartina continua a indicarlo.*
+Da A ci sono due possibilità:
 
-⚠️ Un errore comune: pensare che il router «si accorga» da solo. Con la tabella statica no: nessuno aggiorna la riga.
+| Percorso verso `192.168.30.0/24` | Calcolo | Costo |
+|---|---|---|
+| A → C → LAN | 5 + 0 | **5** |
+| A → B → C → LAN | 1 + 2 + 0 | **3**, preferito |
+
+Nella tabella di A basta registrare il **prossimo passo** (*next hop*), cioè il vicino a cui consegnare il pacchetto: **B**, non l'intero itinerario. B farà a sua volta la propria scelta.
+
+Alle 10:15 cade B–C. A–B e A–C funzionano ancora. La strada alternativa esiste, ma **chi dice ad A di usarla?**
+
+<img src="Allegati/router-cisco-1900.jpg" alt="Un router Cisco 1900 Series montato in un armadio per apparati di rete; sopra si trova un altro dispositivo." width="560">
+
+*Un router reale in un armadio di rete: il Cisco è l'apparato largo in basso. Nello schema ogni cerchio sostituisce un apparato di questo tipo, non un'intera città. La foto non rappresenta le sedi del caso inventato.*
 
 <details>
-<summary>🃏 <b>Che cosa fa una tabella statica quando un collegamento cade?</b></summary>
-Continua a indicare la strada rotta, e i pacchetti non arrivano a destinazione.
+<summary>🃏 <b>Perché A preferisce passare da B, pur avendo un collegamento diretto con C?</b></summary>
+Perché confronta i costi totali: via B costa 3, mentre direttamente costa 5; meno collegamenti non significa sempre costo minore.
 </details>
 
-### ✅ Routing dinamico: i router si scambiano aggiornamenti
+### ✅ Che cosa manca alle rotte statiche
 
-I router usano un protocollo per scambiarsi informazioni e aggiornare le proprie tabelle.
+Supponiamo di avere **solo rotte statiche scritte a mano**, senza rotte di riserva né sistemi automatici di controllo. A contiene «`192.168.30.0/24` → B»; B contiene «`192.168.30.0/24` → C».
 
-🧪 *Anna chiede a Luca: «Come si va a Torino?». Luca risponde: «Io ci vado in due ore». Anna non ha la carta, ma ha una notizia. Il routing dinamico funziona così.*
+1. **B rileva il proprio collegamento guasto** e non può più usarlo.
+2. **A vede ancora funzionare A–B**: questo non gli dice nulla sul collegamento remoto B–C.
+3. A continua a consegnare i pacchetti a B. B non ha una rotta utilizzabile verso la LAN: **li scarta**, pur esistendo il collegamento A–C.
 
-<details>
-<summary>🃏 <b>Che cos'è un protocollo di routing?</b></summary>
-Un insieme di regole con cui i router si scambiano informazioni per aggiornare le tabelle.
-</details>
+⚠️ Non è vero che «un router statico non si accorge dei guasti»: può rilevare quelli locali. Il limite è che <u>le sole rotte statiche non gli insegnano nuovi percorsi quando cambia la rete</u>. Esistono configurazioni statiche con riserve e controlli: qui le abbiamo escluse per isolare il problema.
 
-✏️ **Prevedi (2 min).** Tre router in fila: A, B, C. Il collegamento fra B e C cade. Con una tabella statica che porta da A a C passando da B, che cosa succede ai pacchetti? Scrivi una frase prima di continuare.
+Il **routing dinamico** aggiunge uno scambio di informazioni fra router. Un **protocollo di routing** stabilisce quali messaggi scambiare e come usarli per aggiornare le rotte. Vedremo due idee: **Distance Vector**, che scambia distanze verso destinazioni, e **Link State**, che diffonde lo stato dei collegamenti.
+
+✏️ **Trova l'errore (2 min).** «A sa subito che B–C è rotto perché è vicino a B». Correggi la frase distinguendo ciò che A osserva da ciò che deve apprendere.
 
 <details>
 <summary>🃏 <b>Soluzione</b></summary>
-Una possibile frase: «A continua a consegnare i pacchetti a B, ma B non può inoltrarli a C perché il collegamento B–C è interrotto». Controlla che la risposta dica che C non viene raggiunto: in questa rete in fila non esiste un percorso alternativo.
+A osserva che A–B funziona; per conoscere il guasto B–C deve ricevere un'informazione che lo riguardi. Essere vicino a B non significa vedere tutti i suoi collegamenti.
+</details>
+
+<details>
+<summary>🃏 <b>Perché una strada alternativa fisica può non bastare?</b></summary>
+Perché i router devono anche avere rotte che la usino: nel caso statico A continua a scegliere B e B non ha un'alternativa configurata.
 </details>
 
 ## Distance Vector: distanze dai vicini
 
-**Costo**: un numero usato per confrontare percorsi; in questo esempio i valori sono inventati. Un costo più basso è preferibile, ma non significa per forza una velocità maggiore.
+### ✅ Dal messaggio alla rotta
 
-**Distance Vector** (vettore di distanze): ogni router conosce i collegamenti diretti e scambia con i **vicini** (i router collegati direttamente) informazioni sulle destinazioni raggiungibili, sul costo e sul vicino da usare. Il ragionamento unisce **distanza e direzione**: quanto costa il percorso, e da quale vicino passare.
+Un **vicino** è un router raggiungibile direttamente su un collegamento. Nel **Distance Vector** ogni router comunica ai vicini una lista di **destinazioni e costi stimati**. Non manda una mappa completa: per la nostra LAN, B può dire ad A «raggiungo `192.168.30.0/24` con costo 2».
 
-🧪 **Esempio.** A è collegato a B con costo 1. B comunica che per arrivare a C il costo è 2. A calcola il costo del percorso via B: `1 + 2 = 3`. Non ha ricevuto una mappa: ha ricevuto da B una distanza e un'indicazione di direzione.
+Ecco come A costruisce una rotta **prima del guasto**:
 
-### ✅ Il principio
+| Informazione disponibile ad A | Che cosa ne ricava A |
+|---|---|
+| C annuncia: «LAN, costo 0»; A–C costa 5 | Passando da C: **5 + 0 = 5** |
+| B annuncia: «LAN, costo 2»; A–B costa 1 | Passando da B: **1 + 2 = 3** |
+| Fra 5 e 3, preferisce 3 | Installa **LAN → B, costo 3** |
 
-- Ogni router comunica ai vicini le destinazioni che conosce, il costo stimato e il vicino da usare.
-- Per valutare una strada annunciata da un vicino, il router aggiunge il costo del collegamento che lo raggiunge.
-- Fra le strade disponibili sceglie quella con il costo minore; gli scambi si ripetono quando cambiano le informazioni.
+<u>Costo via un vicino = costo per raggiungere il vicino + distanza che quel vicino annuncia.</u>
 
-<u>Distance Vector: ogni router sceglie usando le distanze che apprende dai vicini.</u>
+Il **next hop è il mittente dell'annuncio scelto**: A sceglie B perché è B a offrirgli quel costo. Non serve che B gli invii anche «passa dal mio vicino C»: A non può saltare B e raggiungere C attraverso il collegamento B–C.
 
-<details>
-<summary>🃏 <b>Che cosa si scambiano due router Distance Vector?</b></summary>
-Le proprie tabelle di distanze, con la direzione da seguire. *Esempio: «verso C, distanza 3, passo da B».*
-</details>
+<img src="Allegati/s4-messaggi-routing.svg" alt="Confronto: nel Distance Vector B comunica ad A la distanza 2 dalla LAN e A aggiunge il costo 1 per arrivare a B; nel Link State B annuncia i propri collegamenti A costo 1 e C costo 2, da diffondere per costruire la mappa." width="740">
 
-### 🔍 Notizie vecchie
+*Il contenuto dei messaggi cambia: «quanto dista la destinazione» oppure «quali collegamenti ho». I pacchetti degli utenti sono un'altra cosa.*
 
-La notizia viaggia di vicino in vicino e ci mette tempo. Un router può continuare a usare una strada che non esiste più finché non riceve un aggiornamento. Per questo il Distance Vector può basarsi temporaneamente su informazioni vecchie.
-
-<details>
-<summary>🃏 <b>Perché un router Distance Vector può avere notizie vecchie?</b></summary>
-Perché ogni informazione passa di vicino in vicino, e ci mette tempo ad arrivare.
-</details>
-
-✏️ **Spiega in una frase (2 min).** Perché, con il passaparola, una strada caduta può restare nelle tabelle anche dopo che è caduta?
+✏️ **Completa il calcolo (2 min).** Un vicino D annuncia la stessa LAN con costo 4; A–D costa 2. Completa «via D costa …». A dovrebbe sostituire la rotta di costo 3 via B?
 
 <details>
 <summary>🃏 <b>Soluzione</b></summary>
-Una possibile frase: «L'aggiornamento passa da un vicino all'altro e richiede tempo: finché non lo riceve, un router può continuare a usare la vecchia informazione». Controlla che la risposta distingua il momento del guasto dal momento in cui il router ne viene informato.
+Via D costa 2 + 4 = 6. No: con collegamenti tutti funzionanti, 3 via B è minore di 6 via D. Confrontare soltanto il 4 annunciato con il 3 della tabella mescolerebbe due distanze misurate da punti diversi.
 </details>
 
-### 🤓 Il primo routing di ARPANET
+<details>
+<summary>🃏 <b>Quali dati minimi annuncia B e come trova A il next hop?</b></summary>
+B annuncia destinazione e distanza; se l'offerta conviene, A aggiunge il costo A–B e sceglie B, il mittente, come next hop.
+</details>
 
-📜 **ARPANET** è una delle prime reti di computer, avviata nel 1969. All'inizio usava un metodo di instradamento basato sulle distanze; nel 1979 passò a un metodo che permetteva ai router di calcolare i percorsi usando la mappa dei collegamenti.
+### 🔍 Il guasto e le notizie vecchie
 
-**RIP** (*Routing Information Protocol*) è un esempio di protocollo Distance Vector. La **RFC 1058** (*Request for Comments*, documento tecnico che descrive RIP) ne specifica il funzionamento. Lo nominiamo soltanto: non lo configuriamo.
+Dopo il guasto B–C, A può conservare per un po' **LAN → B, costo 3**. Non è diventato stupido: sta decidendo con una notizia vecchia. Per capire una possibile sequenza, supponiamo che B non consideri valida una strada che A aveva imparato proprio da B.
+
+| Passo | Informazione nuova | Effetto |
+|---|---|---|
+| 1. B rileva il guasto | Non può più usare C | B non ha temporaneamente una rotta verso la LAN |
+| 2. B aggiorna A | «LAN non raggiungibile da me» | A elimina l'offerta di B e sceglie C: **5 + 0 = 5** |
+| 3. A aggiorna B | «Ora raggiungo la LAN con costo 5» | B sceglie A: **1 + 5 = 6** |
+
+Ora i pacchetti partiti da B seguono **B → A → C → LAN**. A non passa più da B, quindi non c'è un giro senza uscita.
+
+⚠️ **Perché la precisazione iniziale?** Senza cautele B potrebbe credere alla vecchia offerta di A, anche se A stava passando proprio da B: i pacchetti rimbalzerebbero fra i due. I protocolli reali hanno meccanismi per limitare questi problemi; non basta dire «si avvisano» per garantire un aggiornamento corretto.
+
+<details>
+<summary>🃏 <b>Perché B non può fidarsi della vecchia distanza 3 annunciata da A?</b></summary>
+Perché quella strada passava da B stesso: scegliere A riporterebbe i pacchetti a B, formando un ciclo.
+</details>
+
+### 🤓 RIP e la protezione dal passaparola circolare
+
+**RIP**, *Routing Information Protocol*, è un protocollo Distance Vector descritto nella **RFC 1058**, un documento tecnico della IETF (*Internet Engineering Task Force*, comunità che sviluppa gli standard di Internet). RIP usa il numero di salti fra router come metrica: **i nostri costi 1, 2 e 5 non sono una simulazione fedele di RIP**.
+
+Una protezione si chiama **poison reverse**: se A raggiunge una destinazione passando da B, ad A conviene annunciarla a B come irraggiungibile, non offrirgliela come alternativa. La simulazione sotto usa questa regola. Blocca il ciclo fra due router descritto qui, **non tutti i cicli possibili in reti più grandi**. Non occorre imparare configurazioni.
+
+<details>
+<summary>🃏 <b>Quale falsa alternativa cerca di impedire il poison reverse?</b></summary>
+Impedisce che B scelga A per una destinazione che A raggiungeva passando proprio da B: «non usare me per tornare da te».
+</details>
 
 ## Link State: mappa dei collegamenti
 
-**Link State** (stato dei collegamenti): i router si scambiano informazioni sui collegamenti direttamente connessi e sul loro **costo**. Con queste informazioni, ogni router ricostruisce la mappa della rete e calcola il proprio percorso.
+### ✅ Dagli annunci alla mappa
 
-🧪 *È come avere la stessa mappa stradale: ciascuno la consulta per calcolare il proprio percorso.*
+Nel **Link State**, ogni router descrive i propri collegamenti e i loro costi. Gli annunci vengono **diffusi**: un router li riceve e li inoltra agli altri vicini, finché raggiungono il dominio considerato, cioè la parte di rete gestita insieme. Non è la mappa di tutta Internet.
 
-### ✅ Il principio
+Prima del guasto, gli annunci del nostro esempio sono:
 
-- Ogni router annuncia ai vicini i propri collegamenti e i relativi costi; gli annunci vengono diffusi nella rete.
-- Ogni router usa gli annunci ricevuti per ricostruire la mappa dei collegamenti.
-- Ogni router calcola da sé il percorso migliore sulla mappa e aggiorna la propria tabella.
+| Chi origina l'annuncio | Contenuto sui collegamenti fra router |
+|---|---|
+| A | «Sono collegato a B, costo 1, e a C, costo 5» |
+| B | «Sono collegato ad A, costo 1, e a C, costo 2» |
+| C | «Sono collegato ad A, costo 5, e a B, costo 2» |
 
-<u>I router ricostruiscono la stessa mappa, ma calcolano ciascuno la propria tabella.</u>
+Per raggiungere la LAN serve anche sapere **dove si trova la rete**: nel modello C ne annuncia il collegamento locale, contato a costo 0.
 
-<details>
-<summary>🃏 <b>Che cosa conosce un router Link State che un Distance Vector non conosce?</b></summary>
-La mappa dei collegamenti della rete in esame; poi calcola la propria tabella usando quella mappa.
-</details>
+Ogni router esegue quindi tre operazioni:
 
-### 🔍 Aggiornamenti e convergenza
+1. **Raccoglie gli annunci** e ricostruisce router, collegamenti e reti.
+2. **Calcola i percorsi dalla propria posizione**. A confronta A–C, costo 5, e A–B–C, costo 3.
+3. **Ricava il primo passo** e aggiorna la propria tabella: per A, LAN → B.
 
-Quando un collegamento cambia, il router che lo rileva invia un aggiornamento. Gli altri aggiornano la mappa e ricalcolano i propri percorsi. L'aggiornamento non arriva a tutti nello stesso istante.
+<u>A sincronizzazione avvenuta, i router hanno la stessa mappa del dominio, non la stessa tabella.</u> A parte da A, B parte da B: è normale che i loro next hop siano diversi.
 
-**Convergenza**: il processo — e il tempo necessario — perché gli aggiornamenti arrivino e le tabelle di routing si stabilizzino dopo un cambiamento. Le tabelle dei router non diventano uguali: ciascuna indica le direzioni utili da quel router.
-
-🧠 <u>Distance Vector: imparo le distanze dai vicini. Link State: ricostruisco la mappa e calcolo il percorso.</u>
-
-<details>
-<summary>🃏 <b>Che cos'è la convergenza?</b></summary>
-Il periodo necessario perché gli aggiornamenti arrivino e le tabelle di routing si stabilizzino dopo un cambiamento.
-</details>
-
-La mappa descrive solo i router e i collegamenti della rete in esame, non tutta Internet.
-
-### 🤓 OSPF, in una riga
-
-**OSPF** (*Open Shortest Path First*) è un esempio di protocollo Link State, usato anche nelle reti aziendali. La **RFC 2328** (documento tecnico che descrive OSPF) ne specifica il funzionamento. Lo nominiamo soltanto: non lo configuriamo.
-
-<details>
-<summary>🃏 <b>Quale protocollo Link State compare in 🤓?</b></summary>
-OSPF, descritto nella RFC 2328.
-</details>
-
-✏️ **Disegna la mappa (5 min).** Disegna i router A, B e C collegati in fila (A–B costo 1, B–C costo 2). Scrivi gli annunci dei collegamenti e poi traccia il percorso da A a C. La mappa dei collegamenti è la stessa; le tabelle di A, B e C indicano direzioni diverse.
+✏️ **Correggi il messaggio (2 min).** Uno studente scrive: «Con Link State B invia a tutti la riga della sua tabella: LAN → C». Riscrivi un annuncio coerente con questo metodo.
 
 <details>
 <summary>🃏 <b>Soluzione</b></summary>
-Il disegno è <code>A —(1)— B —(2)— C</code>. A annuncia il collegamento con B, costo 1; B annuncia quelli con A, costo 1, e con C, costo 2; C annuncia quello con B, costo 2. Dopo la diffusione degli annunci, tutti ricostruiscono questi due collegamenti. Il percorso da A a C è <code>A → B → C</code>, costo <code>1 + 2 = 3</code>. Controlla che non compaia un collegamento diretto A–C: A sceglie B come prossimo passo verso C, mentre B raggiunge direttamente C.
+«B è collegato ad A con costo 1 e a C con costo 2». L'annuncio descrive collegamenti, non una scelta di next hop verso la LAN. Gli altri lo diffondono e lo usano per costruire la mappa.
 </details>
 
-## Confrontare Distance Vector e Link State
+<details>
+<summary>🃏 <b>Perché una mappa comune non produce tabelle identiche?</b></summary>
+Perché ogni router calcola partendo da sé: prima del guasto A sceglie B verso la LAN, mentre B sceglie C.
+</details>
 
-### ✅ Due modi a confronto
+### 🔍 Il guasto cambia la mappa
 
-| Aspetto | Distance Vector | Link State |
-|---|---|---|
-| **Che cosa comunica** | destinazioni, costi e vicino da usare | i collegamenti direttamente connessi e i loro costi |
-| **Che informazioni usa** | collegamenti diretti e distanze comunicate dai vicini | la mappa ricostruita dagli annunci |
-| **Come decide** | confronta i costi dei percorsi annunciati dai vicini | calcola il percorso sulla mappa |
-| **Dopo un guasto** | gli aggiornamenti passano da un router al successivo | l'aggiornamento viene diffuso e i router ricalcolano |
-| **Possibile difficoltà** | può usare temporaneamente informazioni vecchie | può avere una mappa incompleta finché non arrivano gli aggiornamenti |
+Quando B e C rilevano la perdita del loro collegamento, originano nuovi annunci. Per esempio B annuncia ora **«ho soltanto A, costo 1»**: rispetto all'annuncio precedente manca C.
 
-<u>Distance Vector sceglie in base alle distanze ricevute; Link State calcola il percorso sulla mappa.</u>
+1. A riceve la nuova informazione e toglie B–C dalla propria mappa.
+2. Il percorso A–B–C non esiste più. A ricalcola e sceglie **A–C, costo 5**.
+3. B, con la mappa aggiornata, trova **B–A–C, costo 1 + 5 = 6**.
 
-### 🔍 Triangolo A-B-C
+A non aspetta che B gli dica «usa C»: <u>riceve un cambiamento della rete e calcola da sé che cosa farne</u>. Gli annunci hanno identificatori di versione: un router distingue quelli nuovi da quelli già ricevuti, evitando di diffondere lo stesso messaggio all'infinito.
 
-Valori inventati: collegamento A–B di costo 1, B–C di costo 2, A–C di costo 5. A vuole raggiungere C.
+⚠️ **E prima che A sia aggiornato?** B può avere già calcolato «passa da A», mentre A conserva «passa da B»: un pacchetto può girare **A → B → A**. Anche con Link State possono esserci cicli temporanei durante la convergenza; avere un algoritmo corretto non significa che tutti aggiornino le tabelle insieme.
 
-- Percorso diretto A → C: costo 5.
-- Percorso via B: 1 + 2 = 3. A sceglie via B.
+<details>
+<summary>🃏 <b>Che cosa riceve A dopo il guasto, e che cosa deve calcolare?</b></summary>
+Riceve un aggiornamento sui collegamenti, per esempio che B non è più collegato a C, e calcola da sé il nuovo percorso A–C di costo 5.
+</details>
 
-Poi cade il collegamento B–C.
+### 🤓 OSPF nella pratica
 
-- **Link State:** A riceve l'annuncio, ricalcola sulla mappa e sceglie il percorso diretto, costo 5.
-- **Distance Vector:** A può continuare per un po' a usare l'informazione «C via B, costo 3». Quando l'aggiornamento sulla caduta arriva e le tabelle si stabilizzano, A sceglie la strada diretta, costo 5.
+**OSPF**, *Open Shortest Path First*, è un protocollo Link State usato nelle reti aziendali e descritto nella **RFC 2328**. Organizza e diffonde le informazioni di stato e permette a ogni router di calcolare i propri percorsi minimi. Le reti reali possono essere divise in aree: «ogni router conosce tutta Internet» sarebbe falso. Qui basta riconoscere il principio, senza configurazioni.
 
-🧠 <u>La strada finale può essere la stessa; cambia il modo e il tempo con cui ciascun router aggiorna le proprie informazioni.</u>
+<details>
+<summary>🃏 <b>Quale metodo usa OSPF e su quale informazione lavora?</b></summary>
+Usa Link State: calcola i percorsi dalle informazioni sui collegamenti del dominio considerato, non da una mappa di tutta Internet.
+</details>
 
-✏️ **Prevedi (3 min).** Stesso triangolo, ma cade il collegamento A–B invece di B–C. Quale percorso sceglie A, con ciascun principio? Scrivi la risposta prima di rileggere la sezione.
+## Confrontare i metodi durante un guasto
+
+### ✅ Informazioni diverse, stessa destinazione
+
+| Aspetto | Statico del nostro caso | Distance Vector | Link State |
+|---|---|---|---|
+| Da dove arrivano le rotte | Configurazione manuale | Distanze annunciate dai vicini | Calcolo sulla mappa ricostruita dagli annunci |
+| Notizia dopo il guasto | Nessuno scambio previsto | «Da me la LAN non è più raggiungibile» | «Il mio collegamento con C non c'è più» |
+| Come cambia A | Serve un intervento | Confronta le offerte rimaste: via C costa 5 | Elimina B–C dalla mappa e ricalcola: via C costa 5 |
+
+**Pacchetti degli utenti e messaggi di routing hanno ruoli diversi.** Un pacchetto per il server segue la tabella disponibile **in quel momento**. Un messaggio di routing serve ad aggiornare le informazioni con cui il router costruisce quella tabella: non trasporta il documento richiesto dall'utente.
+
+L'automatismo ha un prezzo: **messaggi che occupano banda, informazioni da conservare e calcoli da eseguire**. Le rotte statiche restano utili per percorsi semplici e stabili; il routing dinamico riduce il lavoro manuale quando la rete cresce o cambia.
+
+### 🔍 Convergenza e prova interattiva
+
+La **convergenza** è il processo con cui, dopo un cambiamento, le informazioni si aggiornano e le rotte si stabilizzano in modo coerente. Non è istantanea: servono rilevamento del guasto, trasmissione ed elaborazione degli aggiornamenti e calcolo delle nuove rotte. **Non c'è un vincitore sempre più veloce** fra Distance Vector e Link State: dipende dal protocollo, dalla rete e dalle impostazioni.
+
+🎮 **Tre sedi, una linea interrotta** — stessi collegamenti, tre metodi. La rete parte già stabile; puoi interrompere una linea, provare un pacchetto e consegnare **un aggiornamento alla volta**. I clic mostrano l'ordine degli eventi, non secondi reali.
+
+<iframe src="Allegati/s4-routing-dinamico.html" title="Simulazione del routing fra tre sedi: guasto, aggiornamenti e percorso dei pacchetti" width="100%" height="1250" style="border:0;max-width:760px" loading="lazy"></iframe>
+
+🎮 [Apri l'interazione a pagina intera](https://neeqstock.github.io/dispense-caramuel/4DI%20-%20Sistemi%20e%20Reti/2%20NOV-DIC/Allegati/s4-routing-dinamico.html) — link utilizzabile anche da GitHub, dove il riquadro incorporato non compare.
+
+✏️ **Prevedi → osserva → spiega (6 min).**
+1. In **Distance Vector**, interrompi B–C e prova subito un pacchetto da A. Prima di consegnare aggiornamenti, prevedi dove si fermerà.
+2. Consegna un messaggio alla volta: quale notizia fa cambiare la tabella di A? E perché B finisce con costo 6?
+3. Ripeti in **Link State** e poi in **Statico**. Confronta il contenuto dei messaggi, non il numero dei clic.
 
 <details>
 <summary>🃏 <b>Soluzione</b></summary>
-Dopo il rilevamento del guasto e la convergenza, con entrambi i principi A sceglie il collegamento diretto <code>A → C</code>, costo 5: il percorso di costo 3 via B non è più utilizzabile. Con Distance Vector A confronta le distanze disponibili; con Link State elimina A–B dalla mappa e ricalcola. Qui il guasto riguarda un collegamento di A stesso, non un tratto lontano: A può rilevarlo localmente, senza aspettare che B glielo racconti.
+In Distance Vector, subito dopo il guasto A sceglie ancora B, ma B non ha una rotta utilizzabile e il pacchetto si ferma lì. Il messaggio B → A annuncia la LAN irraggiungibile; A sceglie C con costo 5 e annuncia questa distanza a B, che somma 1 + 5 = 6. In Link State B calcola subito la strada via A: finché A non si aggiorna, il pacchetto può fare A → B → A. Ricevuto il nuovo annuncio di B, A rimuove B–C dalla mappa e sceglie C. Nello statico non arriva alcun aggiornamento: A continua a scegliere B, dove il pacchetto viene scartato. I clic non misurano la velocità dei protocolli.
 </details>
 
-✏️ **Confronta (3 min).** Dopo la caduta di B–C, confronta le informazioni che ricevono i router Distance Vector e Link State e spiega come possono restare temporaneamente dati non aggiornati. Entrambi devono convergere: da che cosa può dipendere il tempo necessario?
+✏️ **Cambia il guasto (2 min).** Ora interrompi **A–B**, non B–C. Quale differenza c'è per A? In Distance Vector o Link State deve aspettare che B gli racconti il guasto prima di poter scegliere C?
 
 <details>
 <summary>🃏 <b>Soluzione</b></summary>
-Con Distance Vector i router ricevono dai vicini aggiornamenti sulle destinazioni e sui costi: A può usare ancora il vecchio costo 3 via B finché quell'informazione non viene aggiornata. Con Link State ricevono un annuncio sul collegamento B–C interrotto: finché non arriva, la mappa può ancora contenerlo. Il tempo dipende dal rilevamento del guasto, dalla frequenza e dalla propagazione degli aggiornamenti e dal tempo di calcolo. Controlla che il confronto distingua distanze annunciate e stato dei collegamenti, senza dire che uno dei due metodi è istantaneo.
+Il guasto è locale ad A: dopo averlo rilevato può smettere di usare B senza aspettarne un messaggio. Con le informazioni già disponibili, nel modello dinamico sceglie C, costo 5. Nello statico senza riserva A perde l'unica rotta configurata verso la LAN. Rilevare un guasto e conoscere un'alternativa sono due cose diverse.
 </details>
 
-⚠️ Attenzione alla parola «distanza»: nel Distance Vector e nel Link State è un costo, non una velocità. Un collegamento a costo basso non è necessariamente un collegamento veloce.
+<details>
+<summary>🃏 <b>Perché un pacchetto può perdersi anche con il routing dinamico?</b></summary>
+Perché può viaggiare durante la convergenza, quando una tabella usa ancora informazioni vecchie: A manda a B prima di sapere che B–C è caduto.
+</details>
+
+## 🎮 Mettiti alla prova
+
+[**Operazione Next Hop**](./Operazione%20Next%20Hop.html) · [Apri su GitHub Pages](https://neeqstock.github.io/dispense-caramuel/4DI%20-%20Sistemi%20e%20Reti/2%20NOV-DIC/Operazione%20Next%20Hop.html)
+
+Metti alla prova le tue scelte di instradamento: completa le rotte e verifica se i pacchetti arrivano a destinazione.
 
 ## 📚 Fonti e risorse
 
-- [RFC 1058 - Routing Information Protocol](https://www.rfc-editor.org/rfc/rfc1058): il documento tecnico di RIP. Per consultazione, non va letto per intero.
-- [RFC 2328 - OSPF Version 2](https://www.rfc-editor.org/rfc/rfc2328): il documento tecnico di OSPF. Per consultazione.
-- McQuillan, Richer e Rosen, *The New Routing Algorithm for the ARPANET*, 1980: la storia del passaggio di ARPANET al routing su mappa, citata nel 🤓.
-- IETF (*Internet Engineering Task Force*): il gruppo che sviluppa gli standard tecnici di Internet.
+- [RFC 1058, §2 e §2.2](https://www.rfc-editor.org/rfc/rfc1058.html#section-2): principio Distance Vector e problemi del passaparola; §2.2.1 per split horizon e poison reverse. Documento di consultazione, non da studiare integralmente.
+- [RFC 2328, §1.1](https://www.rfc-editor.org/rfc/rfc2328.html#section-1.1): panoramica Link State, diffusione degli annunci e calcolo dei percorsi in OSPF.
+- Foto [Router Cisco 1900 series](https://commons.wikimedia.org/wiki/File:Router_Cisco_1900_series.jpg), **Maraguache**, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), ridimensionata; nessun rapporto con l'azienda immaginaria.
+- Schemi originali per questa dispensa. L'interazione è un modello didattico, non un'emulazione di RIP o OSPF: una sola LAN osservata, collegamenti bidirezionali, rete inizialmente stabile, rilevamento locale immediato al clic, consegna ordinata dei messaggi e poison reverse nel Distance Vector.
 
 ---
 

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il ticket IPv6</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#fffdf8;color:#263345;font:16px/1.45 system-ui,sans-serif}main{max-width:720px;margin:auto}h1{font-size:1.5rem;margin:0 0 6px}h2{font-size:1.1rem;margin:0 0 6px}p{margin:6px 0 12px}.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button,input{font:inherit;border:2px solid #6b7787;border-radius:9px;padding:10px;min-height:44px;color:inherit}button{background:#e2edd9;cursor:pointer}input{width:100%;font-family:monospace;background:white}label{display:block;margin:10px 0}label span{display:block;margin-bottom:4px}:focus-visible{outline:3px solid #315ea3;outline-offset:3px}.card{padding:12px;border:2px solid #c1c6cb;border-radius:14px;background:white;margin:12px 0;overflow-wrap:anywhere}.groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:8px 0}.group{padding:8px 2px;text-align:center;background:#e1ebfb;border:1px solid #687386;border-radius:7px;font:1rem monospace}.host{background:#ebdff5}.small{font-size:.88rem}code{font-family:monospace;overflow-wrap:anywhere}#outcome{background:#edf4e6}#errors{color:#8e2635}details{margin-top:12px}summary{cursor:pointer;min-height:40px} [aria-invalid=true]{border-color:#a23643}
+</style>
+</head>
+<body><main>
+<h1>Il ticket IPv6</h1>
+<p>Il supporto ha annotato un indirizzo; il PC ne mostra uno più corto. <strong>È cambiato davvero?</strong> Confronta i bit, non la lunghezza del testo.</p>
+<div class="row" aria-label="Esempi da caricare">
+<button type="button" data-case="same">Stesso indirizzo?</button>
+<button type="button" data-case="network">Stessa rete?</button>
+<button type="button" data-case="broken">Copia sbagliata</button>
+</div>
+<form id="ticket">
+<label for="record"><span>Indirizzo nel ticket</span><input id="record" spellcheck="false" autocapitalize="off" autocomplete="off"></label>
+<label for="device"><span>Indirizzo letto sul PC</span><input id="device" spellcheck="false" autocapitalize="off" autocomplete="off"></label>
+<button type="submit">Espandi e confronta</button>
+</form>
+<p id="errors" role="alert"></p>
+<div id="results">
+<section class="card"><h2>Gli otto gruppi del ticket</h2><div id="record-groups" class="groups"></div><p id="record-info"></p></section>
+<section class="card"><h2>Gli otto gruppi del PC</h2><div id="device-groups" class="groups"></div><p id="device-info"></p></section>
+<p class="small">Blu: primi 64 bit · lilla: ultimi 64 bit. Le caselle vanno lette da sinistra a destra, prima riga poi seconda.</p>
+<section class="card" id="outcome" role="status" aria-live="polite"></section>
+</div>
+<details><summary>Come leggere il confronto</summary>
+<p>Il colore mostra il confine /64 del nostro caso, non cambia l'indirizzo. Due valori sono identici solo se coincidono tutti gli otto gruppi; condividere i primi quattro indica lo stesso prefisso /64, non garantisce da solo la comunicazione.</p>
+<p>Modifica liberamente gli indirizzi e premi Invio. Il modello gestisce gruppi esadecimali e l'eventuale suffisso /64; non gestisce IPv4 incorporati, altri prefissi o identificatori di zona come %12. Il tipo viene riconosciuto solo per i casi descritti nella lezione. Dati del ticket inventati.</p>
+</details>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const CASES = {
+  same: ['2001:0db8:0000:0000:0000:0000:0000:0042', '2001:db8::42'],
+  network: ['2001:db8:4f2a:17::42/64', '2001:db8:4f2a:17::43/64'],
+  broken: ['2001:db8::42', '2001:db8::1::42']
+};
+function parseIPv6(value) {
+  const parts = value.trim().split('/');
+  if (!parts[0]) return {error: 'Indirizzo vuoto: inserisci un IPv6.'};
+  if (parts.length > 2 || (parts.length === 2 && parts[1] !== '64')) return {error: 'Questo modello accetta un indirizzo senza prefisso oppure con /64; gli altri prefissi non sono gestiti.'};
+  const text = parts[0];
+  if (/[.%]/.test(text)) return {error: 'IPv4 incorporati e identificatori di zona non sono gestiti: usa qui solo gli otto gruppi IPv6, eventualmente compressi.'};
+  if (!/^[\da-f:]+$/i.test(text)) return {error: 'Usa soltanto cifre esadecimali (0–9, a–f) e due punti; niente spazi interni.'};
+  if (text.includes(':::')) return {error: 'Tre due punti consecutivi non sono validi: la compressione si scrive ::.'};
+  if (text.indexOf('::') !== text.lastIndexOf('::')) return {error: 'Due :: rendono ambiguo il numero di gruppi mancanti. Puoi comprimere una sola sequenza.'};
+  let groups;
+  if (text.includes('::')) {
+    const [left, right] = text.split('::');
+    const before = left ? left.split(':') : [];
+    const after = right ? right.split(':') : [];
+    const missing = 8 - before.length - after.length;
+    if (missing < 1) return {error: ':: deve sostituire almeno un gruppo: ci sono già otto o più gruppi scritti.'};
+    groups = [...before, ...Array(missing).fill('0'), ...after];
+  } else {
+    groups = text.split(':');
+    if (groups.length !== 8) return {error: `Senza :: servono otto gruppi, non ${groups.length}.`};
+  }
+  if (groups.some(group => !/^[\da-f]{1,4}$/i.test(group))) return {error: 'Ogni gruppo deve contenere da una a quattro cifre esadecimali; un gruppo vuoto richiede ::.'};
+  return {groups: groups.map(group => parseInt(group, 16))};
+}
+function compress(groups) {
+  let bestStart = -1, bestLength = 1;
+  for (let i = 0; i < groups.length;) {
+    if (groups[i] !== 0) { i++; continue; }
+    let end = i;
+    while (end < groups.length && groups[end] === 0) end++;
+    if (end - i > bestLength) { bestStart = i; bestLength = end - i; }
+    i = end;
+  }
+  const hex = groups.map(group => group.toString(16));
+  if (bestStart < 0) return hex.join(':');
+  return hex.slice(0, bestStart).join(':') + '::' + hex.slice(bestStart + bestLength).join(':');
+}
+function kind(groups) {
+  if (groups.every(group => group === 0)) return 'Non specificato (::): non identifica un destinatario operativo.';
+  if (groups.slice(0, 7).every(group => group === 0) && groups[7] === 1) return 'Loopback: il dispositivo parla con sé stesso.';
+  if (groups[0] === 0x2001 && groups[1] === 0xdb8) return 'Documentazione: esempio con forma globale unicast, non instradabile come destinazione pubblica.';
+  if ((groups[0] & 0xffc0) === 0xfe80) return 'Link-local: non oltrepassa il collegamento locale.';
+  if ((groups[0] & 0xff00) === 0xff00) return groups[0] === 0xff02 ? 'Multicast con ambito del collegamento: non supera il router.' : 'Multicast: destinatario di gruppo; ambito diverso da ff02, non approfondito qui.';
+  if ((groups[0] & 0xfe00) === 0xfc00) return 'Unique local: uso interno, non destinato alla rete Internet pubblica.';
+  if ((groups[0] & 0xe000) === 0x2000) return 'Blocco globale unicast 2000::/3: questo riconoscimento non verifica assegnazione, raggiungibilità o eventuali riserve speciali.';
+  return 'Sintassi valida; tipo fuori dai casi classificati in questo modello.';
+}
+function showGroups(id, groups) {
+  $(id + '-groups').replaceChildren(...groups.map((group, i) => {
+    const span = document.createElement('span');
+    span.className = 'group' + (i >= 4 ? ' host' : '');
+    span.textContent = group.toString(16).padStart(4, '0');
+    span.setAttribute('aria-label', `Gruppo ${i + 1}, ${i < 4 ? 'rete nel caso /64' : 'ultimi 64 bit'}: ${span.textContent}`);
+    return span;
+  }));
+  $(id + '-info').textContent = `Forma raccomandata: ${compress(groups)}. ${kind(groups)}`;
+}
+function analyze() {
+  const a = parseIPv6($('record').value), b = parseIPv6($('device').value);
+  $('record').setAttribute('aria-invalid', String(Boolean(a.error)));
+  $('device').setAttribute('aria-invalid', String(Boolean(b.error)));
+  $('errors').textContent = [a.error && 'Ticket: ' + a.error, b.error && 'PC: ' + b.error].filter(Boolean).join(' ');
+  $('results').hidden = Boolean(a.error || b.error);
+  if (a.error || b.error) return;
+  showGroups('record', a.groups);
+  showGroups('device', b.groups);
+  const equal = a.groups.every((group, i) => group === b.groups[i]);
+  const sameNetwork = a.groups.slice(0, 4).every((group, i) => group === b.groups[i]);
+  const prefix = groups => compress([...groups.slice(0, 4), 0, 0, 0, 0]) + '/64';
+  $('outcome').textContent = (equal ? 'Stesso indirizzo: cambiano solo la scrittura e gli zeri mostrati.' :
+    sameNetwork ? 'Indirizzi diversi, stesso prefisso /64: coincidono i primi quattro gruppi, non tutti e otto.' :
+      'Indirizzi e prefissi /64 diversi: cambia almeno uno dei primi quattro gruppi.') +
+    ` Prefisso del ticket: ${prefix(a.groups)}. Prefisso del PC: ${prefix(b.groups)}. È un confronto di bit, non una prova di connettività.`;
+}
+function loadCase(name) {
+  [$('record').value, $('device').value] = CASES[name];
+  analyze();
+}
+$('ticket').addEventListener('submit', event => {event.preventDefault(); analyze();});
+for (const id of ['record','device']) $(id).addEventListener('input', () => {
+  $('results').hidden = true;
+  $(id).removeAttribute('aria-invalid');
+  $('errors').textContent = 'Dati modificati: premi «Espandi e confronta» per analizzarli.';
+});
+document.querySelectorAll('[data-case]').forEach(button => button.addEventListener('click', () => loadCase(button.dataset.case)));
+loadCase('same');
+const frame = window.frameElement;
+if (frame) new ResizeObserver(() => {frame.style.height = Math.ceil(document.body.getBoundingClientRect().height) + 'px';}).observe(document.body);
+</script>
+</main></body></html>

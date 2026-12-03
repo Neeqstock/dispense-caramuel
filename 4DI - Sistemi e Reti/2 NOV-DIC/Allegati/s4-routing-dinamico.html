@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tre sedi, una linea interrotta</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: #fffdf8; color: #263345; font: 16px/1.45 system-ui, sans-serif; }
+  main { max-width: 720px; margin: auto; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  h2 { font-size: 1rem; margin: 0 0 6px; }
+  p { margin: 5px 0 10px; }
+  button, select { font: inherit; color: inherit; border: 2px solid #687386; border-radius: 9px; background: white; padding: 9px 12px; min-height: 44px; max-width: 100%; }
+  button { cursor: pointer; background: #e3eedb; }
+  button:disabled { opacity: .6; cursor: default; }
+  :focus-visible { outline: 3px solid #325ba0; outline-offset: 3px; }
+  label { display: inline-flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+  .card { border: 2px solid #c1c6cb; border-radius: 13px; padding: 10px 12px; margin: 10px 0; background: #fff; }
+  .notice { background: #edf2fb; }
+  #feedback { min-height: 70px; }
+  .small { font-size: .88rem; }
+  #topology { width: 100%; display: block; max-height: 220px; }
+  .link { fill: none; stroke: #527060; stroke-width: 4; stroke-linecap: round; }
+  .link.down { stroke: #aa3841; stroke-dasharray: 8 6; }
+  .link.packet { stroke: #9c620a; stroke-width: 7; }
+  svg text { fill: #263345; font-family: system-ui, sans-serif; }
+  .router { stroke: #465368; stroke-width: 2; }
+  #packet-result { font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 6px; text-align: left; border-bottom: 1px solid #d8dce2; }
+  caption { text-align: left; font-weight: 700; margin-bottom: 4px; }
+  .changed { background: #fcf0ce; }
+  .knowledge { background: #f0f5e9; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; padding: 6px 0; }
+  @media (max-width: 430px) {
+    body { padding: 10px; font-size: 15px; }
+    h1 { font-size: 1.3rem; }
+    button, select { padding: 8px; }
+    th, td { padding: 5px; }
+    #feedback { min-height: 96px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Tre sedi, una linea interrotta</h1>
+  <p>Il server è a Pavia. Una linea cade: <strong>chi avvisa i router, e che cosa cambia?</strong></p>
+  <div class="controls">
+    <label>Metodo
+      <select id="mode">
+        <option value="dv">Distance Vector</option>
+        <option value="ls">Link State</option>
+        <option value="static">Statico senza riserva</option>
+      </select>
+    </label>
+    <button id="reset" type="button">Ricomincia</button>
+  </div>
+  <svg id="topology" viewBox="0 0 640 215" role="img" aria-labelledby="graph-title graph-description">
+    <title id="graph-title">Collegamenti fisici fra le tre sedi</title>
+    <desc id="graph-description">A-B costo 1, B-C costo 2, A-C costo 5. Tutte le linee funzionano.</desc>
+    <path id="edge-AB" class="link" d="M92 97 Q175 24 281 55"/>
+    <path id="edge-BC" class="link" d="M332 55 Q418 27 505 96"/>
+    <path id="edge-AC" class="link" d="M91 125 Q300 229 505 125"/>
+    <g font-size="17" text-anchor="middle">
+      <text x="179" y="39">costo 1</text><text x="426" y="39">costo 2</text>
+      <text x="301" y="202">costo 5</text>
+    </g>
+    <g class="router" stroke-linejoin="round">
+      <rect x="36" y="84" width="57" height="48" rx="13" fill="#dbeaf8" transform="rotate(-2 65 108)"/>
+      <rect x="278" y="35" width="57" height="48" rx="13" fill="#e1edce" transform="rotate(2 306 59)"/>
+      <rect x="504" y="84" width="57" height="48" rx="13" fill="#eaddf4" transform="rotate(-2 532 108)"/>
+      <path d="M562 108 L601 108 L601 144" fill="none"/>
+      <rect x="577" y="144" width="49" height="35" rx="5" fill="#f3e7d0"/>
+    </g>
+    <g text-anchor="middle" font-size="23" font-weight="700">
+      <text x="65" y="116">A</text><text x="306" y="67">B</text><text x="532" y="116">C</text>
+    </g>
+    <g text-anchor="middle" font-size="15">
+      <text x="65" y="158">Vigevano</text><text x="306" y="109">Mortara</text>
+      <text x="519" y="158">Pavia</text><text x="601" y="167">LAN</text>
+    </g>
+  </svg>
+  <p class="small">Linee verdi: attive · tratteggio rosso: guasto · ocra: ultimo pacchetto.<br>Destinazione: <strong>192.168.30.0/24</strong> dietro C; tratto locale a costo 0.</p>
+  <div class="controls">
+    <label>Linea
+      <select id="failure">
+        <option value="BC">B–C</option><option value="AB">A–B</option><option value="AC">A–C</option>
+      </select>
+    </label>
+    <button id="cut" type="button">Interrompi linea</button>
+    <button id="step" type="button" disabled>Consegna 1 aggiornamento</button>
+  </div>
+  <div class="card notice" id="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+  <section class="card">
+    <h2>Prossima notizia in attesa <span id="pending-count"></span></h2>
+    <p id="pending"></p>
+  </section>
+  <section class="card">
+    <table>
+      <caption>Rotte verso 192.168.30.0/24</caption>
+      <thead><tr><th scope="col">Router</th><th scope="col">Next hop</th><th scope="col">Costo</th></tr></thead>
+      <tbody id="routes"></tbody>
+    </table>
+  </section>
+  <section class="card knowledge">
+    <h2>Le informazioni nella testa di A</h2>
+    <p id="knowledge"></p>
+  </section>
+  <div class="controls">
+    <label>Parti da
+      <select id="source"><option value="A">A · uffici</option><option value="B">B · magazzino</option></select>
+    </label>
+    <button id="packet" type="button">Invia pacchetto</button>
+  </div>
+  <p id="packet-result" role="status" aria-live="polite">Prova un pacchetto prima e dopo il guasto.</p>
+  <details>
+    <summary>Come funziona il modello</summary>
+    <p>La rete parte già stabile. Interrompi una sola linea, prova un pacchetto, poi consegna le notizie una per volta. Cambiare metodo ricomincia da capo; per un altro guasto usa «Ricomincia».</p>
+    <p>I clic non misurano secondi. Il rilevamento è immediato per i due estremi della linea, non per gli altri. I costi sono inventati; osserviamo una sola LAN, non le reti dei collegamenti fra router.</p>
+    <p>Distance Vector usa <strong>poison reverse</strong>: non offre a un vicino una strada che passa da quel vicino (la annuncia come ∞, irraggiungibile). In Link State ogni router diffonde annunci numerati sui propri collegamenti; la posizione della LAN è già nota. Non sono emulazioni complete di RIP o OSPF.</p>
+    <p>Nello statico non ci sono riserve, controlli remoti o rotte predefinite. Un guasto locale rende inutilizzabile la rotta che usa quel collegamento, ma non ne crea un'altra.</p>
+  </details>
+</main>
+<script>
+'use strict';
+const NODES = ['A', 'B', 'C'];
+const LINKS = [{a: 'A', b: 'B', cost: 1}, {a: 'B', b: 'C', cost: 2}, {a: 'A', b: 'C', cost: 5}];
+const $ = id => document.getElementById(id);
+let state;
+const metric = cost => Number.isFinite(cost) ? String(cost) : '∞';
+const sameRoute = (a, b) => a.next === b.next && a.cost === b.cost;
+const linkKey = (a, b) => [a, b].sort().join('');
+function neighbors(node, links) {
+  return links.filter(e => e.a === node || e.b === node)
+    .map(e => ({node: e.a === node ? e.b : e.a, cost: e.cost}));
+}
+function physicalLinks() {
+  return LINKS.filter(e => linkKey(e.a, e.b) !== state.failed);
+}
+function shortest(start, links) {
+  let best = {next: null, cost: Infinity};
+  function visit(node, path, cost) {
+    if (node === 'C') {
+      if (cost < best.cost) best = {next: path[1] || null, cost};
+      return;
+    }
+    for (const neighbor of neighbors(node, links)) {
+      if (!path.includes(neighbor.node)) visit(neighbor.node, [...path, neighbor.node], cost + neighbor.cost);
+    }
+  }
+  visit(start, [start], 0);
+  return best;
+}
+function adjacency(node) {
+  return Object.fromEntries(neighbors(node, physicalLinks()).map(n => [n.node, n.cost]));
+}
+function mapLinks(database) {
+  return LINKS.filter(e => database[e.a].links[e.b] === e.cost && database[e.b].links[e.a] === e.cost);
+}
+function dvRoute(node) {
+  if (node === 'C') return {next: null, cost: 0};
+  let best = {next: null, cost: Infinity};
+  for (const n of neighbors(node, physicalLinks())) {
+    const cost = n.cost + state.heard[node][n.node];
+    if (cost < best.cost) best = {next: n.node, cost};
+  }
+  return best;
+}
+function dvAnnounce(node) {
+  for (const n of neighbors(node, physicalLinks())) {
+    const route = state.routes[node];
+    state.queue.push({from: node, to: n.node, cost: route.next === n.node ? Infinity : route.cost,
+      poison: route.next === n.node});
+  }
+}
+function lsAnnounce(node) {
+  const previous = state.maps[node][node];
+  const announcement = {version: previous.version + 1, links: adjacency(node)};
+  state.maps[node][node] = announcement;
+  for (const n of neighbors(node, physicalLinks())) {
+    state.queue.push({from: node, to: n.node, origin: node, ...announcement});
+  }
+}
+function reset() {
+  state = {mode: $('mode').value, failed: null, queue: [], routes: {}, heard: {}, maps: {}, packet: [], changed: []};
+  for (const node of NODES) state.routes[node] = shortest(node, LINKS);
+  for (const node of NODES) {
+    state.heard[node] = {};
+    for (const n of neighbors(node, LINKS)) {
+      const route = state.routes[n.node];
+      state.heard[node][n.node] = route.next === node ? Infinity : route.cost;
+    }
+    state.maps[node] = Object.fromEntries(NODES.map(origin =>
+      [origin, {version: 1, links: adjacency(origin)}]));
+  }
+  state.feedback = 'Rete già stabile: A passa da B (costo 3); B passa da C (costo 2). Prova un pacchetto, poi interrompi una linea.';
+  $('packet-result').textContent = 'Prova un pacchetto prima e dopo il guasto.';
+  render();
+}
+function cut() {
+  if (state.failed) return;
+  state.failed = $('failure').value;
+  state.packet = [];
+  state.changed = [];
+  const ends = [...state.failed];
+  for (const node of ends) {
+    const old = state.routes[node];
+    if (state.mode === 'dv') {
+      state.heard[node][ends.find(n => n !== node)] = Infinity;
+      state.routes[node] = dvRoute(node);
+      if (!sameRoute(old, state.routes[node])) dvAnnounce(node);
+    } else if (state.mode === 'ls') {
+      lsAnnounce(node);
+      state.routes[node] = shortest(node, mapLinks(state.maps[node]));
+    } else if (old.next && state.failed === linkKey(node, old.next)) {
+      state.routes[node] = {next: null, cost: Infinity};
+    }
+    if (!sameRoute(old, state.routes[node])) state.changed.push(node);
+  }
+  state.feedback = `Guasto ${ends.join('–')}: lo rilevano ${ends.join(' e ')}. Gli altri non ricevono ancora notizie. ` +
+    (state.mode === 'static' ? 'Nessun protocollo scambia aggiornamenti: le rotte remote restano come prima.' :
+      state.mode === 'ls' ? 'Gli estremi ricalcolano già sulla propria mappa. Prova un pacchetto: le tabelle potrebbero non essere ancora coerenti.' :
+        'Prima di consegnare gli aggiornamenti, prova un pacchetto.');
+  $('packet-result').textContent = 'Linea interrotta: il pacchetto precedente non descrive più la situazione. Riprova.';
+  render();
+}
+function describe(message) {
+  if (state.mode === 'dv') {
+    return `${message.from} → ${message.to}: «LAN 192.168.30.0/24, costo ${metric(message.cost)}»` +
+      (message.poison ? ' (poison reverse: la mia strada passa da te).' : '.');
+  }
+  const links = Object.entries(message.links).map(([n, c]) => `${n} costo ${c}`).join(', ') || 'nessuno';
+  return `${message.from} → ${message.to}, annuncio di ${message.origin} v${message.version}: «I miei collegamenti: ${links}».`;
+}
+function deliver() {
+  if (!state.queue.length) return;
+  const message = state.queue.shift();
+  const old = state.routes[message.to];
+  state.changed = [];
+  let explanation;
+  if (state.mode === 'dv') {
+    state.heard[message.to][message.from] = message.cost;
+    state.routes[message.to] = dvRoute(message.to);
+    if (!sameRoute(old, state.routes[message.to])) dvAnnounce(message.to);
+    explanation = 'Confronta di nuovo i costi via i vicini.';
+  } else {
+    const known = state.maps[message.to][message.origin];
+    if (known.version >= message.version) {
+      state.feedback = `${describe(message)} Già noto: non viene diffuso di nuovo.`;
+      render();
+      return;
+    }
+    state.maps[message.to][message.origin] = {version: message.version, links: message.links};
+    state.routes[message.to] = shortest(message.to, mapLinks(state.maps[message.to]));
+    for (const n of neighbors(message.to, physicalLinks())) {
+      if (n.node !== message.from) state.queue.push({...message, from: message.to, to: n.node});
+    }
+    explanation = 'Aggiorna la propria mappa e ricalcola il percorso.';
+  }
+  const route = state.routes[message.to];
+  if (!sameRoute(old, route)) state.changed.push(message.to);
+  state.feedback = `${describe(message)} ${explanation} ` +
+    (sameRoute(old, route) ? `La rotta di ${message.to} non cambia.` :
+      `${message.to}: ${route.next ? `ora via ${route.next}, costo ${route.cost}` : 'nessuna rotta utilizzabile'}.`);
+  render();
+}
+function sendPacket() {
+  let current = $('source').value;
+  const path = [current];
+  let cost = 0;
+  let result;
+  while (current !== 'C') {
+    const next = state.routes[current].next;
+    if (!next) {
+      result = `Scartato da ${current}: nessuna rotta utilizzabile.`;
+      break;
+    }
+    const link = physicalLinks().find(e => linkKey(e.a, e.b) === linkKey(current, next));
+    if (!link) {
+      result = `Fermo in ${current}: il collegamento verso ${next} è guasto.`;
+      break;
+    }
+    cost += link.cost;
+    path.push(next);
+    if (path.slice(0, -1).includes(next)) {
+      result = `Ciclo rilevato: ritorno a ${next}. Il modello ferma il pacchetto.`;
+      break;
+    }
+    current = next;
+  }
+  state.packet = path;
+  $('packet-result').textContent = `${path.join(' → ')}${current === 'C' ? ` → LAN. Arrivato! Costo del percorso: ${cost}.` : `. ${result}`}`;
+  render();
+}
+function render() {
+  $('feedback').textContent = state.feedback;
+  $('cut').disabled = Boolean(state.failed);
+  $('failure').disabled = Boolean(state.failed);
+  $('step').disabled = state.queue.length === 0;
+  $('pending-count').textContent = `(${state.queue.length})`;
+  $('pending').textContent = state.queue.length ? describe(state.queue[0]) :
+    state.mode === 'static' ? 'Nessuna: qui le rotte sono manuali.' :
+    state.failed ? 'Nessuna: aggiornamenti esauriti, rotte stabili nel modello.' : 'Nessuna: la rete è inizialmente stabile.';
+  $('routes').replaceChildren(...NODES.map(node => {
+    const row = document.createElement('tr');
+    if (state.changed.includes(node)) row.className = 'changed';
+    const route = state.routes[node];
+    for (const value of [node, node === 'C' ? 'LAN locale' : route.next || '—', metric(route.cost)]) {
+      const cell = document.createElement('td');
+      cell.textContent = value;
+      row.append(cell);
+    }
+    return row;
+  }));
+  if (state.mode === 'dv') {
+    $('knowledge').textContent = neighbors('A', physicalLinks()).map(n => {
+      const heard = state.heard.A[n.node];
+      return `Da ${n.node}: LAN a ${metric(heard)}; via ${n.node}: ${n.cost} + ${metric(heard)} = ${metric(n.cost + heard)}.`;
+    }).join(' ') + ' Non è una mappa della rete.';
+  } else if (state.mode === 'ls') {
+    $('knowledge').textContent = 'Mappa nota ad A: ' +
+      mapLinks(state.maps.A).map(e => `${e.a}–${e.b} (${e.cost})`).join(', ') +
+      '. LAN collegata a C. A calcola da sé il percorso.';
+  } else {
+    $('knowledge').textContent = 'Configurazione: LAN → B, costo del percorso iniziale 3. ' +
+      (state.failed === 'AB' ? 'La rotta è inutilizzabile per guasto locale; nessuna riserva configurata.' :
+        'Il collegamento A–B è attivo: A non conosce lo stato del tratto remoto B–C.');
+  }
+  for (const link of LINKS) {
+    const key = linkKey(link.a, link.b);
+    const used = state.packet.some((node, i) => i > 0 && linkKey(state.packet[i - 1], node) === key);
+    $('edge-' + key).setAttribute('class', 'link' + (state.failed === key ? ' down' : used ? ' packet' : ''));
+  }
+  $('graph-description').textContent = `A–B costo 1, B–C costo 2, A–C costo 5. ${state.failed ? `Linea ${state.failed} interrotta.` : 'Tutte le linee funzionano.'}`;
+}
+$('reset').addEventListener('click', reset);
+$('mode').addEventListener('change', reset);
+$('cut').addEventListener('click', cut);
+$('step').addEventListener('click', deliver);
+$('packet').addEventListener('click', sendPacket);
+reset();
+const frame = window.frameElement;
+if (frame) {
+  new ResizeObserver(() => {
+    frame.style.height = Math.ceil(document.body.getBoundingClientRect().height) + 'px';
+  }).observe(document.body);
+}
+</script>
+</body>
+</html>

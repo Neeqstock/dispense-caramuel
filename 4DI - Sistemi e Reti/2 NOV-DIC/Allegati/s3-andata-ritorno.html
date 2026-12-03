@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="it">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il gestionale non risponde</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#fffdf8;color:#263345;font:16px/1.45 system-ui,sans-serif}main{max-width:720px;margin:auto}h1{font-size:1.5rem;margin:0 0 6px}h2{font-size:1.05rem;margin:0 0 8px}p{margin:6px 0 12px}.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}button,input{font:inherit;border:2px solid #6b7787;border-radius:9px;padding:9px;min-height:44px;color:inherit}button{background:#e2edd9;cursor:pointer}button:disabled{opacity:.6;cursor:default}:focus-visible{outline:3px solid #315ea3;outline-offset:3px}.card{padding:12px;border:2px solid #c1c6cb;border-radius:14px;background:white;margin:10px 0;overflow-wrap:anywhere}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{background:#edf1fa;border-radius:10px;padding:10px;min-width:0}label{display:block;font-weight:600}input{width:100%;font-family:monospace;font-size:.95rem;background:white;margin-top:8px}input:disabled{background:#eee}#feedback{background:#edf4e5;min-height:75px}#paths{font-family:monospace;overflow-wrap:anywhere}#events{padding-left:23px;margin-bottom:0}#events li{margin:5px 0}.small{font-size:.87rem}svg{display:block;width:100%;height:auto}summary{cursor:pointer;min-height:40px}[aria-invalid=true]{border-color:#a23643}@media(max-width:480px){body{padding:10px;font-size:15px}.fields{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<h1>Il gestionale non risponde</h1>
+<p>Il PC dell'aula <strong>192.168.80.10/27</strong> prova a contattare il server <strong>192.168.80.50/29</strong>. I cavi funzionano. La richiesta parte, ma nessuna risposta torna.</p>
+<svg viewBox="0 0 700 160" role="img" aria-labelledby="map-title map-desc">
+<title id="map-title">Tre router e due collegamenti</title><desc id="map-desc">PC A nella rete .0/27, router A .57 e B .58 sul collegamento .56/30; B .61 e C .62 sul collegamento .60/30; server nella rete .48/29. Tutti gli indirizzi iniziano con 192.168.80.</desc>
+<g fill="none" stroke="#546278" stroke-width="2.5"><path d="M56 75 L640 75"/><rect x="113" y="52" width="70" height="48" rx="13" fill="#dcecfb"/><rect x="315" y="52" width="70" height="48" rx="13" fill="#e1edd6"/><rect x="517" y="52" width="70" height="48" rx="13" fill="#eadff7"/></g>
+<g text-anchor="middle" fill="#263345" font-family="system-ui,sans-serif"><g font-size="22" font-weight="700"><text x="148" y="83">A</text><text x="350" y="83">B</text><text x="552" y="83">C</text></g>
+<g font-size="16"><text x="49" y="57">PC</text><text x="649" y="57">Server</text><text x="49" y="113">.10</text><text x="649" y="113">.50</text><text x="248" y="32">.56/30</text><text x="451" y="32">.60/30</text><text x="200" y="123">A: .57</text><text x="289" y="123">B: .58</text><text x="403" y="123">B: .61</text><text x="492" y="123">C: .62</text><text x="350" y="153">Prefisso comune agli indirizzi abbreviati: 192.168.80.</text></g></g>
+</svg>
+<section class="card"><h2>Rotte remote da controllare</h2>
+<p class="small">Le reti collegate sono già note. Scrivi l'IP completo del next hop; un campo vuoto significa «rotta assente». Niente default in questo caso.</p>
+<div class="fields">
+<div class="field"><label for="a-c">A → rete 192.168.80.48/29</label><input id="a-c" value="192.168.80.58" spellcheck="false" autocomplete="off"></div>
+<div class="field"><label for="b-c">B → rete 192.168.80.48/29</label><input id="b-c" value="192.168.80.62" spellcheck="false" autocomplete="off"></div>
+<div class="field"><label for="b-a">B → rete 192.168.80.0/27</label><input id="b-a" value="192.168.80.57" spellcheck="false" autocomplete="off"></div>
+<div class="field"><label for="c-a">C → rete 192.168.80.0/27</label><input id="c-a" value="" placeholder="rotta assente" spellcheck="false" autocomplete="off"></div>
+</div></section>
+<div class="row"><button id="start" type="button">Invia richiesta</button><button id="step" type="button" disabled>Un passaggio</button><button id="reset" type="button">Ripristina il guasto</button></div>
+<p id="feedback" class="card" role="status" aria-live="polite">Prima osserva il viaggio senza correggere nulla. Premi «Invia richiesta», poi avanza un passaggio alla volta.</p>
+<section class="card"><h2>Viaggio osservato</h2><p id="paths">Nessun pacchetto in viaggio.</p><ol id="events"></ol></section>
+<details><summary>Indizio e limiti del modello</summary>
+<p>La risposta ha come destinazione il PC 192.168.80.10: riparti dal server e controlla ogni tabella in quel verso. Nel collegamento B–C, B ha .61 e C ha .62.</p>
+<p>Puoi anche provare errori: il proprio IP come next hop, quello di un router lontano o un vicino che rimanda il pacchetto indietro. Le rotte vengono lette all'invio e non cambiano durante il viaggio. Il modello si ferma appena rileva un ciclo; nella rete reale il TTL limita i giri. Tutti i dati sono inventati; non simuliamo filtri o guasti del server. Qui conta la logica di inoltro, non il protocollo applicativo del gestionale.</p>
+</details>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const ROUTERS = {
+  A:['192.168.80.1/27','192.168.80.57/30'],
+  B:['192.168.80.33/28','192.168.80.58/30','192.168.80.61/30'],
+  C:['192.168.80.49/29','192.168.80.62/30']
+};
+const ROWS = [
+  {id:'a-c',router:'A',prefix:'192.168.80.48/29',initial:'192.168.80.58'},
+  {id:'b-c',router:'B',prefix:'192.168.80.48/29',initial:'192.168.80.62'},
+  {id:'b-a',router:'B',prefix:'192.168.80.0/27',initial:'192.168.80.57'},
+  {id:'c-a',router:'C',prefix:'192.168.80.0/27',initial:''}
+];
+let state;
+function ipv4(value) {
+  const parts = value.trim().split('.');
+  if (parts.length !== 4 || parts.some(p => !/^(0|[1-9]\d{0,2})$/.test(p) || Number(p) > 255)) return null;
+  return parts.reduce((value, part) => value * 256 + Number(part), 0);
+}
+function contains(address, prefix) {
+  const [network,bits] = prefix.split('/');
+  const size = 2 ** (32 - Number(bits));
+  return Math.floor(address / size) === Math.floor(ipv4(network) / size);
+}
+function decision(router, destination, table) {
+  const address = ipv4(destination);
+  const direct = ROUTERS[router].find(iface => contains(address, iface));
+  if (direct) return {direct};
+  const row = ROWS.find(row => row.router === router && contains(address, row.prefix));
+  if (!row || !table[row.id]) return {error:`${router}: manca una rotta verso ${destination}.`};
+  const next = table[row.id], value = ipv4(next);
+  if (value === null) return {error:`${router}: «${next}» non è un IPv4 valido.`, field:row.id};
+  if (ROUTERS[router].some(iface => ipv4(iface.split('/')[0]) === value)) return {error:`${router}: ${next} è un tuo indirizzo, non il vicino.`, field:row.id};
+  if (!ROUTERS[router].some(iface => contains(value, iface))) return {error:`${router}: ${next} non è su un tuo collegamento diretto.`, field:row.id};
+  const neighbor = Object.keys(ROUTERS).find(node => node !== router &&
+    ROUTERS[node].some(iface => ipv4(iface.split('/')[0]) === value));
+  if (!neighbor) return {error:`${router}: nessun router vicino ha l'indirizzo ${next}. Essere nel prefisso giusto non basta.`, field:row.id};
+  return {next:neighbor, prefix:row.prefix, address:next};
+}
+function render() {
+  $('step').disabled = !state.active;
+  $('start').disabled = state.active;
+  for (const row of ROWS) $(row.id).disabled = state.active;
+  $('paths').textContent = state.go.length ? 'Andata: ' + state.go.join(' → ') +
+    (state.back.length ? '. Ritorno: ' + state.back.join(' → ') : '. La risposta non è ancora partita.') : 'Nessun pacchetto in viaggio.';
+  $('events').replaceChildren(...state.events.map(text => {
+    const item = document.createElement('li');item.textContent = text;return item;
+  }));
+}
+function reset() {
+  for (const row of ROWS) {$(row.id).value = row.initial;$(row.id).removeAttribute('aria-invalid');}
+  state = {active:false, go:[], back:[], events:[]};
+  $('feedback').textContent = 'Guasto ripristinato. Prima osserva il viaggio senza correggere nulla: richiesta e risposta possono avere esiti diversi.';
+  render();
+}
+function start() {
+  const table = Object.fromEntries(ROWS.map(row => [row.id,$(row.id).value.trim()]));
+  for (const row of ROWS) $(row.id).removeAttribute('aria-invalid');
+  state = {active:true, phase:'go', current:'A', visited:['A'], go:['PC A','A'], back:[], events:[], table};
+  $('feedback').textContent = 'Il PC consegna ad A, suo gateway. Ora ogni clic esegue la decisione di un router.';
+  render();
+}
+function step() {
+  if (!state.active) return;
+  const destination = state.phase === 'go' ? '192.168.80.50' : '192.168.80.10';
+  const result = decision(state.current,destination,state.table);
+  const path = state.phase === 'go' ? state.go : state.back;
+  let message;
+  if (result.error) {
+    state.active = false;
+    if (result.field) $(result.field).setAttribute('aria-invalid','true');
+    message = result.error + (state.phase === 'back' ? ' La richiesta è arrivata, ma la risposta si ferma qui.' : ' La richiesta non arriva al server.');
+  } else if (result.direct) {
+    if (state.phase === 'go') {
+      state.go.push('Server');
+      state.phase = 'back';state.current = 'C';state.visited = ['C'];state.back = ['Server','C'];
+      message = `C: ${destination} è sulla propria rete collegata. Richiesta consegnata! Il server risponde al PC: ora controlliamo il ritorno.`;
+    } else {
+      state.back.push('PC A');state.active = false;
+      message = `A: ${destination} è sulla propria rete collegata. Risposta arrivata! Andata e ritorno funzionano nel modello.`;
+    }
+  } else {
+    message = `${state.current}: usa ${result.prefix} → ${result.address}, quindi consegna a ${result.next}.`;
+    path.push(result.next);
+    if (state.visited.includes(result.next)) {
+      state.active = false;
+      message += ` Ciclo: siamo già passati da ${result.next}. Controlla le direzioni nelle tabelle.`;
+    } else {
+      state.current = result.next;state.visited.push(result.next);
+    }
+  }
+  state.events.push(message);
+  $('feedback').textContent = message;
+  render();
+}
+$('start').addEventListener('click', start);
+$('step').addEventListener('click', step);
+$('reset').addEventListener('click', reset);
+for (const row of ROWS) $(row.id).addEventListener('input', () => {
+  $(row.id).removeAttribute('aria-invalid');
+  $('feedback').textContent = 'Tabella modificata: premi «Invia richiesta» per provare le nuove rotte. Il viaggio mostrato sotto si riferisce alla prova precedente.';
+});
+reset();
+const frame = window.frameElement;
+if (frame) new ResizeObserver(() => {frame.style.height = Math.ceil(document.body.getBoundingClientRect().height) + 'px';}).observe(document.body);
+</script>
+</main></body></html>

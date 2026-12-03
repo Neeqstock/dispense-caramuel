@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="it">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il centralino dei pacchetti</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#fffdf8;color:#263345;font:16px/1.45 system-ui,sans-serif}main{max-width:720px;margin:auto}h1{font-size:1.5rem;margin:0 0 6px}p{margin:6px 0 12px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}button,input{font:inherit;border:2px solid #6b7787;border-radius:9px;padding:9px;min-height:44px;color:inherit}button{background:#e2edd9;cursor:pointer}button:disabled{opacity:.6;cursor:default}input[type=text]{min-width:0;width:100%;font-family:monospace;background:white}input[type=checkbox]{width:22px;min-height:22px;flex-shrink:0}label{display:flex;align-items:center;gap:8px}:focus-visible{outline:3px solid #315ea3;outline-offset:3px}.card{padding:10px;border:2px solid #c1c6cb;border-radius:14px;background:white;margin:10px 0;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;font-size:.95rem}caption{text-align:left;font-weight:700;margin-bottom:8px}td,th{padding:7px 4px;text-align:left;border-bottom:1px solid #d5dce2}.match{background:#edf4e5}.winner{background:#f9e6ba;font-weight:700}.small{font-size:.87rem}#status{background:#edf1fb;min-height:85px}#error{color:#8e2635}#exits{display:flex;gap:6px;flex-wrap:wrap}#exits span{padding:6px 9px;border:2px solid #c1c6cb;border-radius:10px}#exits .chosen{border-color:#73530c;background:#f9e6ba}summary{cursor:pointer;min-height:40px}@media(max-width:400px){body{padding:10px;font-size:15px}table{font-size:.86rem}td,th{padding:6px 2px}}
+</style></head>
+<body><main>
+<h1>Il centralino dei pacchetti</h1>
+<p>Sei davanti alla tabella di R nella scuola. Arriva un pacchetto: <strong>quale riga decide la prima consegna?</strong></p>
+<form id="lookup">
+<label for="destination">IP di destinazione</label>
+<input type="text" id="destination" value="172.20.2.9" spellcheck="false" autocomplete="off">
+<div class="row"><button type="submit">1 · Trova le righe</button><button type="button" id="next" disabled>Passo successivo</button></div>
+</form>
+<div class="row" aria-label="Destinazioni di esempio"><button type="button" data-ip="172.20.2.9">Server</button><button type="button" data-ip="172.20.4.10">Altra sede</button><button type="button" data-ip="203.0.113.1">Vicino P</button><button type="button" data-ip="8.8.8.8">Esterno</button></div>
+<label><input id="summary" type="checkbox">Aggiungi riepilogo 172.20.0.0/16 via P</label>
+<label><input id="default" type="checkbox" checked>Usa la rotta predefinita via P</label>
+<div class="row"><button id="reverse" type="button">Inverti l'ordine delle righe</button></div>
+<p id="error" role="alert"></p>
+<div id="status" class="card" role="status" aria-live="polite"></div>
+<section class="card">
+<table><caption>Tabella di R — reti collegate e rotte configurate</caption>
+<thead><tr><th scope="col">Prefisso</th><th scope="col">Direzione</th><th scope="col">Confronto</th></tr></thead><tbody id="routes"></tbody></table>
+</section>
+<section class="card"><strong>Interfaccia d'uscita</strong><div id="exits"><span data-exit="aula">Aula</span><span data-exit="server">Server</span><span data-exit="segreteria">Segreteria</span><span data-exit="provider">Provider</span></div><p id="delivery"></p></section>
+<details><summary>Che cosa stiamo simulando</summary>
+<p>Prima cerchiamo tutte le righe corrispondenti, poi il prefisso più lungo e infine la direzione. Invertire l'ordine non cambia il risultato.</p>
+<p>Il riepilogo /16 è una rotta ipotetica verso altre reti scolastiche tramite P; le /24 locali restano preferite. P ha 203.0.113.1, R ha 203.0.113.2/30 sul loro collegamento. Il modello non prova che P sappia proseguire o che la risposta torni. I dati della scuola sono inventati; 8.8.8.8 è una destinazione pubblica reale.</p>
+</details>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const CONNECTED = [
+  {prefix:'172.20.1.0/24', exit:'aula'},
+  {prefix:'172.20.2.0/24', exit:'server'},
+  {prefix:'172.20.3.0/24', exit:'segreteria'},
+  {prefix:'203.0.113.0/30', exit:'provider'}
+];
+let state = {stage:0, reverse:false, address:null};
+function ipv4(value) {
+  const parts = value.trim().split('.');
+  if (parts.length !== 4 || parts.some(p => !/^(0|[1-9]\d{0,2})$/.test(p) || Number(p) > 255)) return null;
+  return parts.reduce((value, part) => value * 256 + Number(part), 0);
+}
+function contains(address, prefix) {
+  const [network, bits] = prefix.split('/');
+  const size = 2 ** (32 - Number(bits));
+  return Math.floor(address / size) === Math.floor(ipv4(network) / size);
+}
+function routes() {
+  const rows = [...CONNECTED];
+  if ($('summary').checked) rows.push({prefix:'172.20.0.0/16', exit:'provider', next:'203.0.113.1'});
+  if ($('default').checked) rows.push({prefix:'0.0.0.0/0', exit:'provider', next:'203.0.113.1'});
+  return state.reverse ? rows.reverse() : rows;
+}
+function findRoute(address, rows) {
+  return rows.filter(row => contains(address, row.prefix))
+    .sort((a,b) => Number(b.prefix.split('/')[1]) - Number(a.prefix.split('/')[1]))[0] || null;
+}
+function analyze() {
+  state.address = ipv4($('destination').value);
+  state.stage = state.address === null ? 0 : 1;
+  $('error').textContent = state.address === null ? 'Inserisci quattro numeri da 0 a 255 separati da punti, senza zeri iniziali ambigui.' : '';
+  $('destination').setAttribute('aria-invalid', String(state.address === null));
+  render();
+}
+function render() {
+  const rows = routes();
+  const winner = state.address === null ? null : findRoute(state.address, rows);
+  $('routes').replaceChildren(...rows.map(route => {
+    const row = document.createElement('tr');
+    const match = state.stage > 0 && contains(state.address, route.prefix);
+    if (match) row.className = state.stage >= 2 && route === winner ? 'winner' : 'match';
+    const values = [route.prefix, route.next ? 'via ' + route.next : 'collegata: ' + route.exit,
+      state.stage === 0 ? '—' : !match ? 'non coincide' : state.stage >= 2 && route === winner ? 'SCELTA' : 'coincide'];
+    for (const value of values) {const cell = document.createElement('td');cell.textContent = value;row.append(cell);}
+    return row;
+  }));
+  $('next').disabled = state.stage === 0 || state.stage === 3;
+  $('next').textContent = state.stage === 1 ? '2 · Scegli la riga' : '3 · Prima consegna';
+  document.querySelectorAll('[data-exit]').forEach(span => {
+    span.className = state.stage === 3 && winner && span.dataset.exit === winner.exit ? 'chosen' : '';
+  });
+  $('delivery').textContent = '';
+  if (state.stage === 0) {
+    $('status').textContent = 'Correggi l’indirizzo per iniziare il confronto.';
+  } else if (state.stage === 1) {
+    const count = rows.filter(row => contains(state.address, row.prefix)).length;
+    $('status').textContent = `${count} righe contengono la destinazione. Guarda i prefissi prima di scegliere: la prima riga della lista non è necessariamente quella giusta.`;
+  } else if (!winner) {
+    $('status').textContent = 'Nessuna rotta corrispondente e nessuna predefinita utilizzabile: R scarta il pacchetto, non inventa un’uscita.';
+    if (state.stage === 3) $('delivery').textContent = 'Nessuna interfaccia selezionata: manca una rotta.';
+  } else {
+    $('status').textContent = state.stage === 2 ?
+      `Vince ${winner.prefix}: fra le righe corrispondenti ha il prefisso più lungo. L’ordine delle righe non conta.` :
+      `R usa ${winner.prefix} ed esce sull’interfaccia ${winner.exit}. La destinazione IP resta ${$('destination').value.trim()}.`;
+    if (state.stage === 3) $('delivery').textContent = winner.next ?
+      `Prima consegna al vicino ${winner.next}. Il viaggio successivo dipende dalla tabella di P; non abbiamo dimostrato che la destinazione sia raggiungibile.` :
+      `Destinazione sul collegamento ${winner.exit}: nessun altro router necessario. La tabella decide l’uscita, non dimostra che un dispositivo con quell’IP sia acceso.`;
+  }
+}
+$('lookup').addEventListener('submit', event => {event.preventDefault();analyze();});
+$('destination').addEventListener('input', () => {state.stage = 0;state.address = null;$('error').textContent = '';render();$('status').textContent = 'Destinazione modificata: premi «Trova le righe» per analizzarla.';});
+$('next').addEventListener('click', () => {if (state.stage > 0 && state.stage < 3) state.stage++;render();});
+for (const id of ['summary','default']) $(id).addEventListener('change', analyze);
+$('reverse').addEventListener('click', () => {state.reverse = !state.reverse;render();});
+document.querySelectorAll('[data-ip]').forEach(button => button.addEventListener('click', () => {$('destination').value = button.dataset.ip;analyze();}));
+analyze();
+const frame = window.frameElement;
+if (frame) new ResizeObserver(() => {frame.style.height = Math.ceil(document.body.getBoundingClientRect().height) + 'px';}).observe(document.body);
+</script>
+</main></body></html>
