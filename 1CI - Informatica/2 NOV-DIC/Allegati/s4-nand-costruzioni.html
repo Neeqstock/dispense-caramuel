@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Costruire con sole NAND</title>
+<style>
+:root{--ink:#2b2d42;--paper:#fffdf5;--on:#2f9e44;--off:#a8adb7}
+*{box-sizing:border-box}body{margin:0;padding:10px;background:var(--paper);color:var(--ink);font:15px/1.4 "Segoe Print","Bradley Hand","Comic Sans MS","Chalkboard SE",cursive,system-ui}
+button{font:inherit;cursor:pointer;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:12px 8px 14px 9px;padding:.35rem .8rem;box-shadow:2px 2px 0 var(--ink)}
+button[aria-selected=true]{background:#a5d8ff}button.in[aria-pressed=true]{background:#b2f2bb}
+:focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;align-items:center}
+svg{width:100%;height:auto;display:block}text{font-family:inherit;fill:var(--ink)}
+.w{fill:none;stroke:var(--off);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.w.on{stroke:var(--on)}
+#cap{margin:4px 0 0;font-size:.95rem}
+</style></head><body>
+<div class="row" role="tablist" aria-label="Che cosa costruire"><button role="tab" data-m="not">NOT · 1 NAND</button><button role="tab" data-m="and">AND · 2 NAND</button><button role="tab" data-m="or">OR · 3 NAND</button></div>
+<div class="row"><button class="in" id="bA" aria-pressed="false"></button><button class="in" id="bB" aria-pressed="false"></button><span style="font-size:.85rem">Cambia gli ingressi e segui i valori sui fili</span></div>
+<svg id="s" viewBox="0 0 520 250" role="img" aria-label="Circuito costruito con porte NAND"></svg>
+<p id="cap" aria-live="polite"></p>
+<script>
+const nand=(a,b)=>(a&b)?0:1;
+// ogni porta: id, posizione (x,y), ingressi (sorgenti)
+const LAY={
+ not:{gates:[{id:'n1',x:230,y:125,in:['A','A']}],out:'n1',src:{A:70},h:'Una NAND con i due ingressi uniti: A NAND A = NOT A.'},
+ and:{gates:[{id:'n1',x:150,y:125,in:['A','B']},{id:'n2',x:330,y:125,in:['n1','n1']}],out:'n2',src:{A:95,B:155},h:'La prima NAND dà il risultato capovolto; la seconda lo capovolge di nuovo: torna l\'AND.'},
+ or:{gates:[{id:'n1',x:120,y:60,in:['A','A']},{id:'n2',x:120,y:190,in:['B','B']},{id:'n3',x:320,y:125,in:['n1','n2']}],out:'n3',src:{A:60,B:190},h:'Capovolgi A, capovolgi B, poi NAND dei due: vale 1 se almeno uno degli ingressi è 1.'}
+};
+let mode='and',A=0,B=0;
+function draw(){
+ const L=LAY[mode],val={A,B},pos={A:{x:30,y:L.src.A},B:{x:30,y:L.src.B}};
+ let wires='',gates='',labels='';
+ L.gates.forEach(g=>{val[g.id]=nand(val[g.in[0]],val[g.in[1]]);pos[g.id]={x:g.x+72,y:g.y};});
+ const badge=(x,y,v)=>`<rect x="${x-11}" y="${y-12}" width="22" height="22" rx="6" fill="${v?'#b2f2bb':'#e9ecef'}" stroke="#2b2d42" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14">${v}</text>`;
+ L.gates.forEach(g=>{
+  g.in.forEach((src,i)=>{
+   const p=pos[src],py=g.y+(i?13:-13),mx=g.x-22+(i?6:0);
+   wires+=`<path class="w${val[src]?' on':''}" d="M${p.x} ${p.y} H${mx} V${py} H${g.x}"/>`;
+  });
+  gates+=`<g transform="translate(${g.x} ${g.y})"><path d="M0 -30 H34 A30 30 0 0 1 34 30 H0 Z" fill="${val[g.id]?'#d3f9d8':'#ffc9c9'}" stroke="#2b2d42" stroke-width="3"/><circle cx="68" cy="0" r="5" fill="#fff" stroke="#2b2d42" stroke-width="3"/><text x="28" y="5" text-anchor="middle" font-size="14">NAND</text></g>`;
+ });
+ const o=pos[L.out];
+ wires+=`<path class="w${val[L.out]?' on':''}" d="M${o.x+5} ${o.y} H470"/>`;
+ labels=badge(30,pos.A.y,A)+`<text x="8" y="${pos.A.y+4}" font-size="15" text-anchor="end">A</text>`;
+ if(mode!=='not'&&mode!=='not2'){labels+=badge(30,pos.B.y,B)+`<text x="8" y="${pos.B.y+4}" font-size="15" text-anchor="end">B</text>`}
+ L.gates.slice(0,-1).forEach(g=>labels+=badge(pos[g.id].x+12,pos[g.id].y-20,val[g.id]));
+ labels+=`<circle cx="480" cy="${o.y}" r="26" fill="${val[L.out]?'#ffd43b':'#e9ecef'}" stroke="#2b2d42" stroke-width="3"/><text x="480" y="${o.y+5}" text-anchor="middle" font-size="16">${val[L.out]}</text><text x="480" y="${o.y+48}" text-anchor="middle" font-size="14">Q</text>`;
+ s.innerHTML='<filter id="r"><feTurbulence baseFrequency=".03" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter><g filter="url(#r)">'+wires+gates+'</g>'+labels;
+ bA.textContent='A = '+A;bA.setAttribute('aria-pressed',!!A);
+ bB.hidden=mode==='not';bB.textContent='B = '+B;bB.setAttribute('aria-pressed',!!B);
+ document.querySelectorAll('[role=tab]').forEach(t=>t.setAttribute('aria-selected',t.dataset.m===mode));
+ const ex={not:`NOT ${A} = ${val.n1}`,and:`${A} AND ${B} = ${val.n2}`,or:`${A} OR ${B} = ${val.n3}`}[mode];
+ cap.textContent=`${L.h}  →  ${ex}`;
+}
+document.querySelectorAll('[role=tab]').forEach(t=>t.onclick=()=>{mode=t.dataset.m;draw()});
+bA.onclick=()=>{A^=1;draw()};bB.onclick=()=>{B^=1;draw()};draw();
+</script></body></html>

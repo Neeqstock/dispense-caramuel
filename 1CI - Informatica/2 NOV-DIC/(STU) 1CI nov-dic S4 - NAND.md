@@ -101,7 +101,9 @@ Con due NAND: la prima calcola la NAND, la seconda la capovolge usando gli ingre
 
 *Didascalia: l'ultima colonna del circuito coincide con la tabella dell'OR.* Ecco un OR fatto con **tre** NAND.
 
-<img src="Allegati/nand-costruzioni.svg" alt="Tre schemi di porte NAND: una NAND realizza NOT, due realizzano AND e tre realizzano OR" width="100%">
+<iframe src="Allegati/s4-nand-costruzioni.html" title="NAND interattive: costruisci NOT, AND e OR e segui i valori sui fili" width="100%" height="480" style="border:0;max-width:640px" loading="lazy"></iframe>
+
+🎮 **Prova:** scegli NOT, AND o OR, cambia gli ingressi e segui i valori sui fili da una NAND all'altra.
 
 *Didascalia: un solo tipo di porta, collegato in modi diversi, realizza NOT, AND e OR. Schema originale per questa dispensa.*
 

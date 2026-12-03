@@ -38,7 +38,9 @@ Un relè ha un ingresso e un contatto d'uscita:
 - **Bobina:** è l'ingresso. Con corrente = 1, senza corrente = 0. **A riposo** significa che la bobina non è alimentata.
 - **Contatto:** è l'uscita. Un contatto **normalmente aperto (NO)** è aperto a riposo e si chiude quando la bobina è alimentata; uno **normalmente chiuso (NC)** è chiuso a riposo e si apre quando la bobina è alimentata.
 
-<img src="Allegati/rele-no-nc.svg" alt="Relè a riposo e alimentato: a riposo COM tocca NC mentre NO è aperto; alimentando la bobina COM si sposta su NO" width="100%">
+<iframe src="Allegati/s3-rele.html" title="Relè interattivo: dai corrente alla bobina e guarda la lamella spostarsi da NC a NO" width="100%" height="400" style="border:0;max-width:640px" loading="lazy"></iframe>
+
+🎮 **Prova:** premi il pulsante e guarda quale lampada si accende.
 
 *Didascalia: «Normalmente» descrive lo stato a riposo, cioè con bobina non alimentata. A riposo il contatto comune COM tocca NC; quando la bobina è alimentata, la lamella si sposta e COM tocca NO. Schema originale per questa dispensa.*
 
@@ -62,7 +64,9 @@ No: il relè è un mattone fisico; la porta è la funzione realizzata, con relè
 
 ## 🔀 Decisioni con gli interruttori
 
-<img src="Allegati/rele-e-porte.svg" alt="Due circuiti: interruttori in serie per AND e in parallelo per OR" width="100%">
+<iframe src="Allegati/s3-serie-parallelo.html" title="Circuiti interattivi: interruttori in serie (AND), in parallelo (OR) e relè chiuso a riposo (NOT), con tabella di verità" width="100%" height="440" style="border:0;max-width:640px" loading="lazy"></iframe>
+
+🎮 **Prova:** cambia A e B e cerca da solo quando la lampadina si accende. Poi controlla la riga evidenziata nella tabella.
 
 *Didascalia: AND richiede due contatti chiusi in serie; OR funziona con almeno un contatto chiuso in parallelo. Schema originale per questa dispensa.*
 

@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il portatile di Giacomo · 3EI</title>
+<style>
+:root{color-scheme:dark;--bg:#12161f;--panel:#1c2331;--line:#3a465e;--text:#eef1f8;--muted:#b4bfd3;--accent:#ffc96b;--ok:#8fe3a8;--bad:#ff9ea3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:16px 14px 48px}
+h1{font-size:clamp(1.4rem,4vw,2rem);margin:0 0 4px;color:var(--accent)}
+p{margin:0 0 .6em}
+button,input,select{font:inherit}
+button{cursor:pointer;color:var(--text);background:#2a3550;border:1px solid #6b7d9f;border-radius:6px;padding:.5rem .8rem}
+button:hover:not(:disabled){border-color:var(--accent)}
+button.go{background:var(--accent);color:#1b1f2b;border-color:var(--accent);font-weight:700}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #8eddec;outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;padding:0;list-style:none;font-size:.85rem}
+.steps li{padding:.2rem .6rem;border:1px solid var(--line);border-radius:99px;color:var(--muted)}
+.steps li.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+.steps li.done{color:var(--ok)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:.92rem;align-self:start}
+.side h2{font-size:1rem;margin:0 0 6px}
+.side ul{margin:0;padding-left:1.1em}.side li{margin:.35em 0}
+.bezel{background:#0a0c12;border:8px solid #2b3244;border-radius:14px;min-height:430px;overflow:hidden}
+.screen{min-height:414px;padding:18px}
+.story{background:var(--panel);padding:22px;color:var(--text)}
+.win{background:#f3f5f9;color:#1b2230}
+.win .bar{background:#dfe5f1;margin:-18px -18px 14px;padding:8px 14px;font-weight:700}
+.win h3{margin:.4em 0}
+.win button{background:#fff;color:#1b2230;border-color:#8a96ad}
+.win button.go{background:#0a64d6;color:#fff;border-color:#0a64d6}
+.win button:hover:not(:disabled){border-color:#0a64d6}
+.bios{background:#000;color:#ddd;font:15px/1.5 ui-monospace,Consolas,monospace}
+.bios button{font-family:inherit;background:#222;color:#ddd;border-color:#777}
+.uefi{background:#0b2d6b;color:#eaf1ff;font:15px/1.5 ui-monospace,Consolas,monospace}
+.uefi button{background:#1c4a9a;border-color:#9bb8ee;color:#fff;font-family:inherit}
+.uefi .item{display:flex;gap:8px;align-items:center;padding:4px 8px;border:1px solid #6f93d8;margin:4px 0;background:#0e3a85}
+.lock{background:#0050b3;color:#fff;font-family:ui-monospace,Consolas,monospace}
+.lock button{background:#fff;color:#003a80;border-color:#fff}
+.grub{background:#000;color:#ccc;font:15px/1.5 ui-monospace,Consolas,monospace}
+.grub .menu{border:1px solid #ccc;padding:6px 0;margin:10px 0}
+.grub button.row{display:block;width:100%;text-align:left;background:transparent;color:#ccc;border:0;border-radius:0;padding:2px 12px;font:inherit}
+.grub button.row:hover,.grub button.row:focus-visible{background:#ccc;color:#000}
+.live{background:linear-gradient(135deg,#4a1c3f,#2b1233);color:#fff}
+.live .dlg{background:#f6f4f5;color:#2b2b2b;border-radius:10px;padding:16px;max-width:640px;margin:0 auto}
+.live .dlg button{background:#fff;color:#2b2b2b;border-color:#aaa}
+.live .dlg button.go{background:#e95420;color:#fff;border-color:#e95420}
+.live label{display:block;margin:.4em 0;padding:.5em;border:1px solid #bbb;border-radius:8px;background:#fff}
+.live label.sel{border-color:#e95420}
+.live .warn{color:#b3261e;font-weight:700}
+.disk{display:flex;height:42px;border:2px solid #888;border-radius:5px;overflow:hidden;margin:10px 0 2px;background:#555}
+.disk span{display:flex;align-items:center;justify-content:center;font-size:.75rem;color:#111;overflow:hidden;white-space:nowrap}
+.d-efi{background:#9cdce5}.d-win{background:#7aa3e5}.d-rec{background:#e6b784}.d-free{background:#c4c9d4;background-image:repeating-linear-gradient(45deg,#c4c9d4 0 6px,#aab1c0 6px 12px)}.d-lin{background:#8fd397}
+.term{background:#111;color:#cfe;font:14px/1.45 ui-monospace,Consolas,monospace;padding:10px;border-radius:6px;min-height:120px;max-height:210px;overflow:auto;white-space:pre-wrap}
+.term-in{display:flex;gap:6px;margin-top:6px}.term-in input{flex:1;min-width:0;padding:.45rem;border-radius:5px;border:1px solid #888;font-family:ui-monospace,Consolas,monospace}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chips button{font:13px ui-monospace,Consolas,monospace;padding:.25rem .5rem}
+.row-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.msg{margin-top:10px;padding:8px 10px;border-radius:6px;border-left:4px solid}
+.msg.bad{background:rgba(255,100,110,.15);border-color:var(--bad)}.msg.ok{background:rgba(120,230,160,.15);border-color:var(--ok)}
+.win .msg.bad{color:#7a1119}.win .msg.ok{color:#14532d}.live .dlg .msg.bad{color:#7a1119}
+.hint{margin-top:10px;font-size:.9rem;color:var(--muted)}
+details{margin-top:10px}summary{cursor:pointer;color:#8eddec}
+.legend{font-size:.8rem;display:flex;gap:12px;flex-wrap:wrap}
+@media (prefers-reduced-motion:no-preference){.screen>*{animation:in .25s ease-out}@keyframes in{from{opacity:.2}to{opacity:1}}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><h1>🧑‍🔧 Il portatile di Giacomo</h1><span class="hint">3EI · S2 · circa 1 ora · tutto simulato, il tuo PC è al sicuro</span></div>
+<ol class="steps" id="steps" aria-label="Avanzamento"></ol>
+<div class="layout">
+<div>
+<div class="bezel"><div class="screen" id="stage" aria-live="polite"></div></div>
+<details><summary>Serve un indizio?</summary><p class="hint" id="hint"></p></details>
+</div>
+<aside class="side" aria-label="Appunti del tecnico"><h2>📓 Appunti del tecnico</h2><ul id="notes"><li class="hint">Si riempiono mentre lavori. A fine missione sono il tuo ripasso.</li></ul></aside>
+</div>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = t => t.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const WIN_USED = 210, WIN_SIZE = 475, MIN_LINUX = 40;
+const STEPS = ['Windows', 'Avvio da USB', 'Installazione', 'Primo avvio', 'Tre settimane dopo'];
+const STEP_OF = {intro:0, win:0, post:1, bootmenu:1, uefi:1, lock:1, live:2, install:2, fail:2, done:2, grub:3, update:4, winonly:4, end:4};
+const HINTS = {
+  intro: 'Leggi la storia, poi accendi.',
+  win: 'Prima di toccare i dischi: proteggi i dati, e controlla due cose che di nascosto bloccano Linux. Prova i comandi suggeriti sotto il terminale.',
+  post: 'Hai pochi secondi per premere un tasto. F2 apre le impostazioni, F12 un menu per un solo avvio.',
+  bootmenu: 'Scegli da dove partire solo questa volta.',
+  uefi: 'Metti la chiavetta prima dell\'SSD con le frecce. Secure Boot: Ubuntu ha un bootloader firmato, non serve toccarlo.',
+  lock: 'Hai cambiato qualcosa che Windows considera sospetto. Annulla la modifica.',
+  live: 'Prova Ubuntu per vedere se tutto funziona, poi installa.',
+  install: 'Installa accanto a Windows, e lascia a Linux almeno 40 GB. Se si blocca, qualcosa in Windows non era pronto.',
+  fail: 'Capita. Ricomincia e rifletti su cosa non andava fatto.',
+  done: 'Riavvia: ora l\'SSD ha due sistemi.',
+  grub: 'Prova entrambe le voci: devono partire tutte e due.',
+  update: 'Windows ha appena fatto l\'aggiornamento. Riavvia e osserva cosa cambia.',
+  winonly: 'Linux è ancora sul disco. Chi decide chi parte per primo?',
+  end: ''
+};
+function fresh() {
+  return {scene:'intro', phase:1, fast:true, bl:true, backup:false, secure:true, secureChanged:false, usbIn:true,
+    order:['win','usb'], term:['Prompt dei comandi (amministratore). Scrivi help.'], shrink:300, linux:false, linuxSize:0,
+    tried:{}, countdown:8, msg:'', mode:'alongside', notes:[]};
+}
+let S = fresh(), timer = null;
+const seen = new Set();
+
+function note(key, text) {
+  if (seen.has(key)) return;
+  seen.add(key); S.notes.push(text); renderNotes();
+}
+function renderNotes() {
+  const ul = $('#notes');
+  ul.replaceChildren(...S.notes.map(t => { const li = document.createElement('li'); li.textContent = t; return li; }));
+}
+function renderSteps() {
+  const cur = STEP_OF[S.scene];
+  $('#steps').innerHTML = STEPS.map((s, i) => `<li class="${i === cur ? 'on' : i < cur ? 'done' : ''}">${i < cur ? '✓ ' : ''}${i + 1}. ${s}</li>`).join('');
+}
+function go(scene, msg = '') {
+  clearInterval(timer);
+  S.scene = scene; S.msg = msg;
+  render();
+  if (scene === 'post') startCountdown();
+}
+function startCountdown() {
+  S.countdown = 8;
+  timer = setInterval(() => {
+    S.countdown--;
+    const el = $('#cd');
+    if (el) el.textContent = S.countdown;
+    if (S.countdown <= 0) { clearInterval(timer); boot(); }
+  }, 1000);
+}
+function disk(parts) {
+  const total = parts.reduce((a, p) => a + p.size, 0);
+  return `<div class="disk" role="img" aria-label="${parts.map(p => p.name + ' ' + p.size + ' GB').join(', ')}">` +
+    parts.map(p => `<span class="${p.cls}" style="flex:${Math.max(p.size, total * .06)} 1 0">${p.name}</span>`).join('') + `</div>` +
+    `<div class="legend">${parts.map(p => `<span>${p.name}: ${p.size} GB</span>`).join('')}</div>`;
+}
+function layout(winSize) {
+  const p = [{name:'EFI', size:1, cls:'d-efi'}, {name:'Windows C:', size:winSize, cls:'d-win'}, {name:'Ripristino', size:1, cls:'d-rec'}];
+  if (S.linux) p.splice(2, 0, {name:'Linux', size:S.linuxSize, cls:'d-lin'});
+  else if (winSize < WIN_SIZE) p.splice(2, 0, {name:'Non allocato', size:WIN_SIZE - winSize, cls:'d-free'});
+  return p;
+}
+
+const views = {
+  intro: () => `<div class="story"><h2>Una chiavetta, un portatile, un'ora</h2>
+    <p>Giacomo, tuo cugino, studia ingegneria. Vuole provare Linux, ma il portatile (Windows 11, SSD da 500 GB) contiene la <b>tesi</b> e 120 GB di foto. Ti presta il PC e una chiavetta con Ubuntu.</p>
+    <p>Regola numero uno: <b>la tesi non si tocca.</b> Regola numero due: Windows deve continuare a partire, perché Giacomo ci usa Matlab.</p>
+    <p class="hint">Obiettivo: Linux e Windows insieme, e il menu di scelta all'accensione. Tutto qui è una simulazione semplificata.</p>
+    <div class="row-btns"><button class="go" data-act="start">Apri il portatile</button></div></div>`,
+
+  win: () => `<div class="win"><div class="bar">Giacomo-PC · Windows 11 in esecuzione</div>
+    <h3>Gestione disco</h3>${disk(layout(WIN_SIZE))}
+    <p>C: contiene ${WIN_USED} GB di dati: la cartella <b>Tesi</b> (4 GB) e <b>Foto</b> (120 GB).</p>
+    <div class="row-btns" style="margin:6px 0 10px"><button data-act="backup" ${S.backup ? 'disabled' : ''}>${S.backup ? '✓ Copia su disco esterno fatta' : '💾 Copia Tesi e Foto su un disco esterno'}</button></div>
+    <div class="term" id="term">${S.term.map(esc).join('\n')}</div>
+    <div class="term-in"><input id="cmd" aria-label="Comando" placeholder="scrivi un comando e premi Invio" autocomplete="off" spellcheck="false"><button data-act="run">Invia</button></div>
+    <div class="chips" aria-label="Comandi suggeriti">${['help', 'powercfg /a', 'powercfg /h off', 'manage-bde -status', 'manage-bde -off C:'].map(c => `<button data-act="chip" data-c="${c}">${c}</button>`).join('')}</div>
+    <div class="row-btns"><button class="go" data-act="reboot">Riavvia il portatile</button></div>
+    ${S.msg ? `<div class="msg ${S.msgKind || 'ok'}">${S.msg}</div>` : ''}</div>`,
+
+  post: () => `<div class="bios"><p>Caramuel Tech UEFI Firmware v1.4<br>CPU: 4 core · RAM: 16384 MB ... <span style="color:#8f8">OK</span><br>Tastiera ... OK · SSD NVMe 500 GB ... OK · USB: ${S.usbIn ? 'chiavetta rilevata' : 'nessun dispositivo di avvio'}</p>
+    <p>Premi <b>F2</b> per il setup UEFI · <b>F12</b> per il menu di avvio</p>
+    <p>Avvio automatico fra <b id="cd">${S.countdown}</b> s…</p>
+    <div class="row-btns"><button data-act="f2">F2 · Setup</button><button data-act="f12">F12 · Menu di avvio</button><button data-act="wait">Non premere nulla</button></div>
+    ${S.msg ? `<div class="msg bad">${S.msg}</div>` : ''}</div>`,
+
+  bootmenu: () => `<div class="bios"><p><b>Menu di avvio (solo per questa volta)</b></p>
+    <div class="row-btns" style="flex-direction:column;align-items:flex-start">
+    ${S.usbIn ? '<button data-act="bm" data-d="usb">Chiavetta USB (UEFI)</button>' : ''}
+    <button data-act="bm" data-d="win">Windows Boot Manager (SSD)</button>
+    ${S.linux ? '<button data-act="bm" data-d="grub">ubuntu (SSD)</button>' : ''}</div>
+    ${S.usbIn ? '' : '<p class="hint">La chiavetta non è inserita, quindi non compare.</p>'}</div>`,
+
+  uefi: () => `<div class="uefi"><p><b>Setup UEFI · Boot</b></p>
+    <p>Ordine di avvio (il firmware prova dall'alto):</p>
+    ${S.order.map((d, i) => `<div class="item"><span>${i + 1}.</span><span style="flex:1">${{usb:'Chiavetta USB', win:'Windows Boot Manager (SSD)', grub:'ubuntu · GRUB (SSD)'}[d]}${d === 'usb' && !S.usbIn ? ' · non inserita' : ''}</span>
+      <button data-act="up" data-i="${i}" ${i === 0 ? 'disabled' : ''} aria-label="Sposta su">▲</button><button data-act="down" data-i="${i}" ${i === S.order.length - 1 ? 'disabled' : ''} aria-label="Sposta giù">▼</button></div>`).join('')}
+    <p style="margin-top:12px">Secure Boot: <b>${S.secure ? 'Attivo' : 'Disattivato'}</b> <button data-act="secure">Cambia</button></p>
+    <p class="hint" style="color:#c8d8ff">Secure Boot lascia partire solo bootloader con firma digitale riconosciuta.</p>
+    <div class="row-btns"><button class="go" style="background:#ffd55a;color:#002" data-act="save">Salva ed esci (F10)</button></div></div>`,
+
+  lock: () => `<div class="lock"><p style="font-size:1.2rem"><b>BitLocker · Ripristino</b></p>
+    <p>La configurazione di avvio è cambiata. Inserisci la chiave di ripristino di 48 cifre per sbloccare l'unità C:</p>
+    <p>— — — — — — — — —</p>
+    <p>Giacomo è a lezione e la chiave è nel suo account Microsoft. Hai disattivato Secure Boot: per BitLocker è un segnale d'allarme.</p>
+    <div class="row-btns"><button data-act="relock">Torna nel setup UEFI e ripristina Secure Boot</button></div></div>`,
+
+  live: () => `<div class="live"><div class="dlg"><h3 style="margin-top:0">Benvenuto in Ubuntu</h3>
+    <p>Sessione live: il sistema gira dalla chiavetta e dalla RAM. <b>Finora sull'SSD non è stato scritto nulla.</b></p>
+    ${S.msg ? `<div class="msg ok">${S.msg}</div>` : ''}
+    <div class="row-btns"><button data-act="try">Prova Ubuntu</button><button class="go" data-act="toinstall">Installa Ubuntu</button><button data-act="reboot2">Riavvia</button></div></div></div>`,
+
+  install: () => {
+    const linuxGB = WIN_SIZE - S.shrink;
+    return `<div class="live"><div class="dlg"><h3 style="margin-top:0">Tipo di installazione</h3>
+    <label class="${S.mode === 'alongside' ? 'sel' : ''}"><input type="radio" name="mode" value="alongside" ${S.mode === 'alongside' ? 'checked' : ''} data-act="mode"> Installa Ubuntu <b>accanto</b> a Windows Boot Manager</label>
+    <label class="${S.mode === 'erase' ? 'sel' : ''}"><input type="radio" name="mode" value="erase" ${S.mode === 'erase' ? 'checked' : ''} data-act="mode"> <b>Cancella il disco</b> e installa Ubuntu</label>
+    ${S.mode === 'alongside' ? `<p>Quanto spazio dare a Windows (C:)? <b>${S.shrink} GB</b> → Linux ottiene <b>${linuxGB} GB</b></p>
+      <input type="range" min="${WIN_USED + 20}" max="${WIN_SIZE}" value="${S.shrink}" id="slider" aria-label="Dimensione di Windows in GB" style="width:100%">
+      ${disk(layout(S.shrink).map(p => p.cls === 'd-free' ? {...p, name:'Ubuntu', cls:'d-lin'} : p))}`
+      : '<p class="warn">⚠️ Verranno cancellati Windows e tutti i dati dell\'SSD.</p>'}
+    ${S.msg ? `<div class="msg bad">${S.msg}</div>` : ''}
+    <div class="row-btns"><button class="go" data-act="doinstall">Installa ora</button><button data-act="reboot2">Riavvia senza installare</button></div></div></div>`;
+  },
+
+  fail: () => `<div class="story"><h2>😬 Brutto momento</h2><p>${S.msg}</p><div class="row-btns"><button class="go" data-act="restart">Ricomincia la missione</button></div></div>`,
+
+  done: () => `<div class="live"><div class="dlg"><h3 style="margin-top:0">✓ Installazione completata</h3>
+    <p>Ubuntu è sull'SSD, accanto a Windows. Il programma di installazione ha aggiunto GRUB nella partizione EFI esistente e l'ha messo per primo nell'ordine di avvio.</p>
+    ${disk(layout(S.shrink))}<div class="row-btns"><button class="go" data-act="reboot2">Riavvia</button></div></div></div>`,
+
+  grub: () => `<div class="grub"><p>GNU GRUB &nbsp; versione 2.12</p>
+    <div class="menu">
+    <button class="row" data-act="g" data-d="ubuntu">*Ubuntu</button>
+    <button class="row" data-act="g" data-d="adv">Opzioni avanzate per Ubuntu</button>
+    <button class="row" data-act="g" data-d="win">Windows Boot Manager (su /dev/nvme0n1p1)</button></div>
+    <p class="hint">Usa i pulsanti come frecce + Invio.</p>
+    ${S.msg ? `<div class="msg ok" style="color:#cfc">${S.msg}</div>` : ''}
+    ${S.phase === 1 && S.tried.ubuntu && S.tried.win ? '<div class="row-btns"><button class="go" data-act="later">Passano tre settimane…</button></div>' : ''}
+    ${S.phase === 2 ? '<div class="row-btns"><button class="go" data-act="finish">Il menu è tornato: fine</button></div>' : ''}</div>`,
+
+  update: () => `<div class="win"><div class="bar">Tre settimane dopo · Windows Update</div>
+    <h3>Aggiornamento di funzionalità installato</h3><p>Windows ha scritto un nuovo boot manager e si è rimesso in cima all'ordine di avvio. Nessuno lo sa ancora.</p>
+    <div class="row-btns"><button class="go" data-act="rebootupd">Riavvia ora</button></div></div>`,
+
+  winonly: () => `<div class="win"><div class="bar">Giacomo-PC · Windows 11</div>
+    <h3>Windows parte da solo. Dov'è sparito il menu?</h3>
+    <p>Giacomo: «Linux è sparito!» Controlla Gestione disco:</p>${disk(layout(S.shrink))}
+    <p>La partizione Linux c'è ancora. Il firmware sta avviando Windows Boot Manager prima di GRUB.</p>
+    <div class="row-btns"><button class="go" data-act="reboot3">Riavvia e sistema le cose</button></div></div>`,
+
+  end: () => `<div class="story"><h2>🏁 Missione compiuta</h2>
+    <p>Windows, Linux, la tesi e le foto sono tutti salvi. Se qualcuno ti scrive «ho perso GRUB», ora sai da dove cominciare.</p>
+    <p><b>Da discutere:</b></p><ul>
+    <li>Che cosa sarebbe successo con <i>Cancella il disco</i>?</li>
+    <li>Perché Linux non poteva ridimensionare C: con BitLocker attivo?</li>
+    <li>Perché le tre settimane dopo GRUB sembrava sparito, se non era stato cancellato?</li>
+    <li>Quanti programmi si sono passati il testimone, dal tasto di accensione a Ubuntu?</li></ul>
+    <div class="row-btns"><button data-act="restart">Rigioca</button></div></div>`
+};
+
+function render() {
+  $('#stage').innerHTML = views[S.scene]();
+  $('#hint').textContent = HINTS[S.scene] || '';
+  renderSteps();
+  const cmd = $('#cmd');
+  if (cmd) cmd.addEventListener('keydown', e => { if (e.key === 'Enter') acts.run(); });
+  const sl = $('#slider');
+  if (sl) sl.addEventListener('input', () => { S.shrink = +sl.value; S.msg = ''; render(); $('#slider').focus(); });
+}
+
+function runCmd(raw) {
+  const c = raw.trim().toLowerCase().replace(/\s+/g, ' ');
+  const out = [`C:\\> ${raw}`];
+  if (c === 'help') out.push('Comandi utili:', '  powercfg /a            stati di risparmio energia disponibili', '  powercfg /h off        disattiva ibernazione', '  manage-bde -status     stato cifratura BitLocker', '  manage-bde -off C:     decifra il volume C:');
+  else if (c === 'powercfg /a') out.push(S.fast ? 'Sospensione, Ibernazione, Avvio rapido: DISPONIBILI' : 'Ibernazione e Avvio rapido: non disponibili (disattivati)');
+  else if (c === 'powercfg /h off') { S.fast = false; out.push('Ibernazione disattivata. Anche l\'Avvio rapido, che ne dipende, è disattivato.'); note('fast', 'Con l\'Avvio rapido Windows non si spegne davvero: salva lo stato su disco. Un Linux che tocca quel disco rischia di corromperlo.'); }
+  else if (c === 'manage-bde -status') out.push('Volume C:', S.bl ? '  Stato conversione: Completamente crittografato\n  Protezione: Attiva' : '  Stato conversione: Completamente decrittografato\n  Protezione: Disattivata');
+  else if (c === 'manage-bde -off c:') { S.bl = false; out.push('Decrittografia completata (nella realtà: decine di minuti).'); note('bl', 'BitLocker cifra C:: da fuori il disco sembra rumore, quindi un sistema Linux non può ridimensionarlo.'); }
+  else out.push('Comando non riconosciuto. Prova help.');
+  S.term.push(...out);
+  render();
+  const t = $('#term'); t.scrollTop = t.scrollHeight;
+}
+
+function boot(forced) {
+  clearInterval(timer);
+  const list = forced ? [forced] : S.order.filter(d => d !== 'usb' || S.usbIn);
+  const d = list[0];
+  if (d === 'usb') { note('usb', 'L\'ordine di avvio dice al firmware dove cercare il bootloader. F12 lo cambia una volta sola.'); return go('live'); }
+  if (d === 'grub') return go('grub');
+  if (S.secureChanged && S.bl) return go('lock');
+  if (S.linux) { note('wm', 'GRUB e Windows Boot Manager convivono nella stessa partizione EFI: conta chi viene per primo.'); return go('winonly'); }
+  S.msgKind = 'bad';
+  go('win', S.usbIn ? 'Windows è partito dall\'SSD: la chiavetta non è stata usata. Riavvia ed entra nel setup (o nel menu di avvio) per cambiare da dove partire.' : '');
+}
+
+const acts = {
+  start: () => go('win'),
+  backup: () => { S.backup = true; note('backup', 'Il backup precede qualsiasi operazione su partizioni. Un backup non verificato non è un backup.'); go('win', 'Copia terminata (simulata: nella realtà ~25 minuti).'); S.msgKind = 'ok'; render(); },
+  run: () => { const i = $('#cmd'); if (i && i.value.trim()) { runCmd(i.value); } },
+  chip: el => runCmd(el.dataset.c),
+  reboot: () => {
+    S.msg = '';
+    note('post', 'All\'accensione il firmware controlla l\'hardware (POST) e solo poi cerca un bootloader.');
+    go('post');
+  },
+  f2: () => go('uefi'),
+  f12: () => go('bootmenu'),
+  wait: () => { clearInterval(timer); boot(); },
+  bm: el => { boot(el.dataset.d); },
+  up: el => { const i = +el.dataset.i; [S.order[i - 1], S.order[i]] = [S.order[i], S.order[i - 1]]; render(); },
+  down: el => { const i = +el.dataset.i; [S.order[i + 1], S.order[i]] = [S.order[i], S.order[i + 1]]; render(); },
+  secure: () => { S.secure = !S.secure; S.secureChanged = !S.secure; render(); },
+  save: () => boot(),
+  relock: () => { S.secure = true; S.secureChanged = false; go('uefi'); },
+  try: () => { S.msg = 'Wi-Fi, audio e schermo funzionano. Tutto in RAM: spegnendo, sparisce.'; render(); },
+  toinstall: () => go('install'),
+  reboot2: () => { S.msg = ''; go('post'); },
+  mode: el => { S.mode = el.value; S.msg = ''; render(); },
+  doinstall: () => {
+    if (S.mode === 'erase') {
+      return go('fail', S.backup
+        ? 'Hai cancellato tutto il disco. La tesi è salva nel backup, ma Windows non c\'è più, e Giacomo senza Matlab non può lavorare. Non era quello che voleva.'
+        : 'Hai cancellato tutto il disco, compresa la tesi. Non c\'era un backup. Giacomo non ti parla più.');
+    }
+    if (S.bl) return go('install', 'Impossibile ridimensionare: C: è cifrata con BitLocker e Linux non riesce a leggerla come NTFS. Riavvia in Windows e decifra il volume.');
+    if (S.fast) return go('install', 'Windows non risulta spento ma ibernato (Avvio rapido). Ridimensionare ora rischia di corrompere C:. Riavvia in Windows e disattiva l\'ibernazione.');
+    if (WIN_SIZE - S.shrink < MIN_LINUX) return go('install', `Linux ha troppo poco spazio: servono almeno ${MIN_LINUX} GB.`);
+    if (S.shrink < WIN_USED + 20) return go('install', 'Windows non ha spazio sufficiente per i suoi dati.');
+    S.linux = true; S.linuxSize = WIN_SIZE - S.shrink; S.order = ['grub', ...S.order.filter(d => d !== 'grub')];
+    note('grub', 'Il dual boot si regge su tre mosse: ridurre C:, riusare la partizione EFI, installare GRUB come bootloader che sceglie.');
+    go('done');
+  },
+  restart: () => { S = fresh(); seen.clear(); renderNotes(); go('intro'); },
+  g: el => {
+    const d = el.dataset.d;
+    if (d === 'ubuntu') { S.tried.ubuntu = true; S.msg = 'GRUB carica il kernel Linux dal disco in RAM → Ubuntu parte ✓'; }
+    else if (d === 'win') { S.tried.win = true; S.msg = 'GRUB passa il controllo a Windows Boot Manager → Windows parte ✓'; }
+    else S.msg = 'Opzioni avanzate: kernel alternativi e modalità di recupero.';
+    render();
+  },
+  later: () => { S.phase = 2; S.order = ['win', 'grub']; S.usbIn = false; S.msg = ''; go('update'); },
+  rebootupd: () => go('post'),
+  reboot3: () => go('post'),
+  finish: () => { note('final', 'Se GRUB sparisce dopo un aggiornamento, di solito non è cancellato: basta rimetterlo primo nell\'ordine di avvio UEFI.'); go('end'); }
+};
+
+$('#stage').addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if (el && acts[el.dataset.act] && el.tagName !== 'INPUT') acts[el.dataset.act](el);
+});
+$('#stage').addEventListener('change', e => {
+  const el = e.target.closest('input[data-act="mode"]');
+  if (el) acts.mode(el);
+});
+document.addEventListener('keydown', e => {
+  if (S.scene !== 'post') return;
+  if (e.key === 'F2' || e.key === 'Delete') { e.preventDefault(); acts.f2(); }
+  if (e.key === 'F12') { e.preventDefault(); acts.f12(); }
+});
+render();
+</script>
+</body>
+</html>

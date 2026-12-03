@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il relè</title>
+<style>
+:root{--ink:#2b2d42;--paper:#fffdf5;--on:#2f9e44;--off:#a8adb7;--lamp:#ffd43b}
+*{box-sizing:border-box}body{margin:0;padding:10px;background:var(--paper);color:var(--ink);font:15px/1.4 "Segoe Print","Bradley Hand","Comic Sans MS","Chalkboard SE",cursive,system-ui}
+button{font:inherit;cursor:pointer;color:var(--ink);background:#a5d8ff;border:2px solid var(--ink);border-radius:12px 8px 14px 9px;padding:.4rem .9rem;box-shadow:2px 2px 0 var(--ink)}
+button:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+:focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
+svg{width:100%;height:auto;display:block}
+text{font-family:inherit;fill:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+#msg{margin:6px 0 0;font-size:.95rem}
+.w{fill:none;stroke:var(--off);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.w.on{stroke:var(--on)}
+.lever{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+@media (prefers-reduced-motion:reduce){.lever{transition:none}}
+</style></head><body>
+<div class="row"><button id="b" aria-pressed="false">⚡ Dai corrente alla bobina</button><span id="state" aria-live="polite"></span></div>
+<svg viewBox="0 0 560 260" role="img" aria-label="Relè: la bobina muove la lamella tra il contatto NC e il contatto NO">
+<filter id="r"><feTurbulence baseFrequency=".03" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+<g filter="url(#r)">
+ <path id="in" class="w" d="M20 130 H50"/>
+ <rect x="50" y="90" width="110" height="80" rx="10" fill="#ffec99" stroke="#2b2d42" stroke-width="3"/>
+ <path d="M65 130 q9-24 18 0 t18 0 t18 0 t18 0" fill="none" stroke="#2b2d42" stroke-width="3"/>
+ <path id="out" class="w" d="M160 130 H175 V225 H20"/>
+ <path id="com" class="w on" d="M235 130 H290"/>
+ <circle cx="290" cy="130" r="7" fill="#2b2d42"/>
+ <g class="lever" id="lv" style="transform-origin:290px 130px"><line x1="290" y1="130" x2="395" y2="130" stroke="#2b2d42" stroke-width="6" stroke-linecap="round"/></g>
+ <circle cx="397" cy="90" r="6" fill="#fff" stroke="#2b2d42" stroke-width="3"/>
+ <circle cx="397" cy="170" r="6" fill="#fff" stroke="#2b2d42" stroke-width="3"/>
+ <path id="wnc" class="w" d="M403 90 H430"/><path id="wno" class="w" d="M403 170 H430"/>
+ <circle id="lnc" cx="462" cy="90" r="30" fill="#e9ecef" stroke="#2b2d42" stroke-width="3"/>
+ <circle id="lno" cx="462" cy="170" r="30" fill="#e9ecef" stroke="#2b2d42" stroke-width="3"/>
+ <path id="rt" class="w" d="M492 90 H530 V170 H492 M530 130 V240 H215 V130 H235"/>
+</g>
+<text x="20" y="116" font-size="13">ingresso</text>
+<text x="70" y="78" font-size="14">bobina</text>
+<text x="220" y="118" font-size="13" text-anchor="middle">COM</text>
+<text x="360" y="75" font-size="13">NC</text><text x="360" y="198" font-size="13">NO</text>
+<text x="462" y="95" font-size="12" text-anchor="middle">NC</text><text x="462" y="175" font-size="12" text-anchor="middle">NO</text>
+<text x="20" y="250" font-size="12" opacity=".7">«normalmente» = a riposo, cioè bobina senza corrente</text>
+</svg>
+<p id="msg"></p>
+<script>
+const b=document.getElementById('b');let on=false;
+function draw(){
+ document.getElementById('lv').style.transform=`rotate(${on?21.8:-21.8}deg)`;
+ document.getElementById('in').classList.toggle('on',on);document.getElementById('out').classList.toggle('on',on);
+ document.getElementById('wno').classList.toggle('on',on);document.getElementById('wnc').classList.toggle('on',!on);
+ document.getElementById('lno').setAttribute('fill',on?'#ffd43b':'#e9ecef');document.getElementById('lnc').setAttribute('fill',on?'#e9ecef':'#ffd43b');
+ document.getElementById('rt').classList.add('on');
+ b.setAttribute('aria-pressed',on);
+ document.getElementById('state').textContent=`Bobina = ${on?1:0}`;
+ document.getElementById('msg').textContent=on?'Con corrente la bobina diventa un elettromagnete, tira la lamella e COM tocca NO: si accende la lampada NO.':'A riposo la lamella resta su NC: COM tocca NC e si accende la lampada NC.';
+}
+b.onclick=()=>{on=!on;draw()};draw();
+</script></body></html>

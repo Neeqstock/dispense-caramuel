@@ -8,6 +8,8 @@
 
 🔁 **Ripasso:** [ciclo macchina (ottobre S4)](../1%20SETT-OTT/%28STU%29%203EI%20sett-ott%20S4%20-%20Il%20ciclo%20macchina.md) e [partizioni e memorie persistenti (S1)](./%28STU%29%203EI%20nov-dic%20S1%20-%20Memorie%20di%20massa.md).
 
+🎮 **Attività interattiva:** [Il portatile di Giacomo](./Operazione%20Boot.html) · circa 60 minuti, compreso il confronto. Fai partire un portatile con schermate quasi vere (POST, setup UEFI, installer, GRUB) e affronta trappole reali: BitLocker, Avvio rapido, un aggiornamento che fa sparire il menu. Non modifica il tuo computer. Se non si apre da qui, usa la [versione online](https://neeqstock.github.io/dispense-caramuel/3EI%20-%20Sistemi%20e%20Reti/2%20NOV-DIC/Operazione%20Boot.html).
+
 <img src="Allegati/3ei-nov-dic-s2-dall-accensione-al-sistema-operativo-mappa-html-1.svg" alt="Mappa mentale: Dall'accensione al sistema operativo" width="100%">
 
 ## 📜 Il problema dell'uovo e della gallina

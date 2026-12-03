@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Somma in colonna</title>
+<style>
+:root{--ink:#2b2d42;--paper:#fffdf5}
+*{box-sizing:border-box}body{margin:0;padding:10px;background:var(--paper);color:var(--ink);font:15px/1.4 "Segoe Print","Bradley Hand","Comic Sans MS","Chalkboard SE",cursive,system-ui}
+button{font:inherit;cursor:pointer;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:12px 8px 14px 9px;padding:.35rem .8rem;box-shadow:2px 2px 0 var(--ink)}
+button.go{background:#a5d8ff}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;align-items:center}
+.grid{display:grid;grid-template-columns:90px repeat(5,minmax(0,1fr));gap:6px;align-items:center;max-width:560px}
+.lab{font-size:.85rem;text-align:right}
+.cell{height:44px;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink);border-radius:10px 7px 11px 8px;background:#fff;font-size:1.2rem}
+button.cell{box-shadow:none;padding:0}button.cell[data-v="1"]{background:#b2f2bb}
+.cell.car{background:#ffec99;border-style:dashed}.cell.res{background:#d0bfff}.cell.hide{visibility:hidden}
+.cell.cur{outline:3px solid #f08c00}.cell.pend{opacity:.35}
+#exp{margin:10px 0 0;min-height:2.8em}
+#dec{margin:4px 0 0;font-weight:700}
+</style></head><body>
+<div class="row"><span style="font-size:.85rem">Premi i bit per cambiarli:</span><button id="pre">6 + 3</button><button id="pre2">5 + 6</button><button id="pre3">15 + 1</button></div>
+<div class="grid" id="g" aria-label="Somma binaria in colonna"></div>
+<div class="row" style="margin-top:10px"><button class="go" id="step">▶ Prossima colonna</button><button id="all">Tutto</button><button id="rst">↺ Da capo</button></div>
+<p id="exp" aria-live="polite"></p><p id="dec"></p>
+<script>
+let a=[0,1,1,0],b=[0,0,1,1],k=0; // k = colonne calcolate (da destra)
+const n=4,num=v=>v.reduce((x,y)=>x*2+y,0);
+function calc(){const r=[],c=[0];let carry=0;for(let i=0;i<n;i++){const j=n-1-i,t=a[j]+b[j]+carry;r[j]=t&1;carry=t>>1;c[i+1]=carry;}return{r,c,out:carry}}
+function draw(){
+ const{r,c,out}=calc();
+ const cols=[0,1,2,3,4];
+ let h='<div class="lab">riporti</div><div class="cell hide"></div>'+[0,1,2,3].map(j=>{const i=n-j,known=k>=i-1,cur=k===i;return`<div class="cell car${known?'':' pend'}${cur?' cur':''}">${known?c[i-1]:'·'}</div>`}).join('');
+ h+='<div class="lab">A</div><div class="cell hide"></div>'+a.map((v,j)=>`<button class="cell" data-w="a" data-j="${j}" data-v="${v}" aria-label="Bit A${3-j}: ${v}">${v}</button>`).join('');
+ h+='<div class="lab">+ B</div><div class="cell hide"></div>'+b.map((v,j)=>`<button class="cell" data-w="b" data-j="${j}" data-v="${v}" aria-label="Bit B${3-j}: ${v}">${v}</button>`).join('');
+ h+='<div class="lab">risultato</div>'+`<div class="cell res${k>=n?'':' pend'}">${k>=n?out:'·'}</div>`+[0,1,2,3].map(j=>{const i=n-j,known=k>=i,cur=k===i;return`<div class="cell res${known?'':' pend'}${cur?' cur':''}">${known?r[j]:'·'}</div>`}).join('');
+ g.innerHTML=h;
+ g.querySelectorAll('button.cell').forEach(el=>el.onclick=()=>{(el.dataset.w==='a'?a:b)[+el.dataset.j]^=1;k=0;draw()});
+ step.disabled=k>=n;
+ const tot=num(a)+num(b);
+ if(k===0)exp.textContent='Cambia i bit e premi «Prossima colonna»: si parte da destra.';
+ else{const j=n-k,cin=c[k-1],t=a[j]+b[j]+cin;exp.textContent=`Colonna ${k} (da destra): ${a[j]} + ${b[j]} + riporto ${cin} = ${t} → scrivo ${t&1}, riporto ${t>>1}.`}
+ if(k>=n&&out)exp.textContent+=' Il riporto finale diventa una nuova cifra a sinistra.';
+ dec.textContent=k>=n?`${num(a)} + ${num(b)} = ${tot} (in binario ${tot.toString(2)})`:`${num(a)} + ${num(b)} = ?`;
+}
+step.onclick=()=>{if(k<n){k++;draw()}};all.onclick=()=>{k=n;draw()};rst.onclick=()=>{k=0;draw()};
+const set=(x,y)=>{a=[...x.toString(2).padStart(4,'0')].map(Number);b=[...y.toString(2).padStart(4,'0')].map(Number);k=0;draw()};
+pre.onclick=()=>set(6,3);pre2.onclick=()=>set(5,6);pre3.onclick=()=>set(15,1);
+draw();
+</script></body></html>

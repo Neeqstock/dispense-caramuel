@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Serie, parallelo, NOT</title>
+<style>
+:root{--ink:#2b2d42;--paper:#fffdf5;--on:#2f9e44;--off:#a8adb7}
+*{box-sizing:border-box}body{margin:0;padding:10px;background:var(--paper);color:var(--ink);font:15px/1.4 "Segoe Print","Bradley Hand","Comic Sans MS","Chalkboard SE",cursive,system-ui}
+button{font:inherit;cursor:pointer;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:12px 8px 14px 9px;padding:.35rem .8rem;box-shadow:2px 2px 0 var(--ink)}
+button[aria-pressed=true],button[aria-selected=true]{background:#a5d8ff}
+button.sw[aria-pressed=true]{background:#b2f2bb}
+:focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
+.tabs,.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;align-items:center}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:10px;align-items:start}
+@media(max-width:560px){.layout{grid-template-columns:1fr}}
+svg{width:100%;height:auto;display:block}text{font-family:inherit;fill:var(--ink)}
+.w{fill:none;stroke:var(--off);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.w.on{stroke:var(--on)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{border:2px solid var(--ink);padding:.15rem .3rem;text-align:center}
+tr.cur td{background:#ffec99;font-weight:700}
+#eq{margin:4px 0 0;font-size:.95rem}
+</style></head><body>
+<div class="tabs" role="tablist" aria-label="Decisione"><button role="tab" data-m="and" aria-selected="true">AND · in serie</button><button role="tab" data-m="or">OR · in parallelo</button><button role="tab" data-m="not">NOT · capovolgi</button></div>
+<div class="ctl"><button class="sw" id="bA" aria-pressed="false"></button><button class="sw" id="bB" aria-pressed="false"></button><span style="font-size:.85rem">Premi per chiudere/aprire l'interruttore</span></div>
+<div class="layout"><div><svg id="s" viewBox="0 0 420 220" role="img" aria-label="Circuito con interruttori e lampadina"></svg><p id="eq" aria-live="polite"></p></div>
+<table aria-label="Tabella di verità"><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+<script>
+let mode='and',A=0,B=0;
+const cl=on=>on?' on':'';
+const W=(d,on)=>`<path class="w${cl(on)}" d="${d}"/>`;
+const SW=(x,y,closed,lab)=>`<circle cx="${x}" cy="${y}" r="5" fill="#2b2d42"/><circle cx="${x+60}" cy="${y}" r="5" fill="#2b2d42"/><line x1="${x}" y1="${y}" x2="${closed?x+60:x+55}" y2="${closed?y:y-26}" stroke="#2b2d42" stroke-width="5" stroke-linecap="round"/><text x="${x+30}" y="${y+26}" text-anchor="middle" font-size="15">${lab}</text>`;
+const LAMP=(x,y,on)=>`<circle cx="${x}" cy="${y}" r="26" fill="${on?'#ffd43b':'#e9ecef'}" stroke="#2b2d42" stroke-width="3"/>${on?`<path d="M${x-40} ${y} h-8 M${x+40} ${y} h8 M${x} ${y-40} v-8 M${x-28} ${y-28} l-6-6 M${x+28} ${y-28} l6-6" stroke="#f59f00" stroke-width="3" stroke-linecap="round"/>`:''}<path d="M${x-14} ${y-14} L${x+14} ${y+14} M${x+14} ${y-14} L${x-14} ${y+14}" stroke="#2b2d42" stroke-width="2"/>`;
+const BAT=(x,y)=>`<line x1="${x-14}" y1="${y-12}" x2="${x-14}" y2="${y+12}" stroke="#2b2d42" stroke-width="4"/><line x1="${x+4}" y1="${y-24}" x2="${x+4}" y2="${y+24}" stroke="#2b2d42" stroke-width="4"/><text x="${x-30}" y="${y+4}" font-size="14">+</text>`;
+const f={and:(a,b)=>a&b,or:(a,b)=>a|b,not:a=>a?0:1};
+function draw(){
+ const out=f[mode](A,B);let g='';
+ if(mode==='and'){
+  g=W('M40 90 V50 H70',1)+W('M130 50 H180',A)+W('M240 50 H300',A&&B)+W('M300 50 H350 V110',out)+W('M40 90 V180 H350 V150',1)+SW(70,50,A,'A')+SW(180,50,B,'B')+BAT(40,90)+LAMP(350,128,out);
+ }else if(mode==='or'){
+  g=W('M40 90 V50 H90',1)+W('M150 50 H300',A)+W('M40 90 V130 H90',1)+W('M150 130 H300',B)+W('M300 50 V90',A||B)+W('M300 130 V90',B)+W('M300 90 H350 V110',out)+W('M40 130 V190 H350 V150',1)+SW(90,50,A,'A')+SW(90,130,B,'B')+BAT(40,90)+LAMP(350,128,out);
+ }else{
+  g=W('M40 90 V60 H120',1)+W('M180 60 H350 V102',out)+W('M40 90 V180 H350 V154',1)+SW(120,60,!A,'contatto NC')+`<text x="150" y="26" text-anchor="middle" font-size="13">A = ${A}: ${A?'bobina alimentata → si apre':'a riposo → resta chiuso'}</text>`+BAT(40,90)+LAMP(350,128,out);
+ }
+ s.innerHTML='<filter id="r"><feTurbulence baseFrequency=".03" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter><g filter="url(#r)">'+g+'</g>';
+ bA.textContent='A = '+A;bA.setAttribute('aria-pressed',!!A);
+ bB.hidden=mode==='not';bB.textContent='B = '+B;bB.setAttribute('aria-pressed',!!B);
+ document.querySelectorAll('[role=tab]').forEach(t=>t.setAttribute('aria-selected',t.dataset.m===mode));
+ const two=mode!=='not';
+ th.innerHTML=`<tr>${two?'<th>A</th><th>B</th>':'<th>A</th>'}<th>luce</th></tr>`;
+ tb.innerHTML=(two?[[0,0],[0,1],[1,0],[1,1]]:[[0],[1]]).map(r=>`<tr class="${r[0]===A&&(!two||r[1]===B)?'cur':''}">${r.map(v=>`<td>${v}</td>`).join('')}<td>${f[mode](r[0],r[1])}</td></tr>`).join('');
+ eq.textContent=mode==='not'?`NOT ${A} = ${out}`:`${A} ${mode.toUpperCase()} ${B} = ${out}`;
+}
+document.querySelectorAll('[role=tab]').forEach(t=>t.onclick=()=>{mode=t.dataset.m;draw()});
+bA.onclick=()=>{A^=1;draw()};bB.onclick=()=>{B^=1;draw()};draw();
+</script></body></html>

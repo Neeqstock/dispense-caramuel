@@ -113,7 +113,9 @@ Ora il colpo di scena: guarda di nuovo le due colonne.
 
 Quindi per sommare due bit bastano **due porte**. Questo circuito si chiama **semisommatore** (in inglese *half adder*).
 
-<img src="Allegati/half-adder.svg" width="300" alt="Schema di un semisommatore: due ingressi A e B vanno a due porte, una dà l'uscita S e l'altra l'uscita C">
+<iframe src="Allegati/s5-semisommatore.html" title="Semisommatore interattivo: cambia A e B e osserva somma S e riporto C" width="100%" height="400" style="border:0;max-width:640px" loading="lazy"></iframe>
+
+🎮 **Prova:** cambia A e B e guarda quali uscite si accendono.
 
 *Didascalia: il semisommatore. A e B entrano in due porte (XOR e AND): da una esce la somma S, dall'altra il riporto C.*
 
@@ -148,7 +150,9 @@ Per sommare numeri a più cifre si va **colonna per colonna da destra**, come in
 
 Colonna per colonna, da destra: `0 + 1 = 1`; `1 + 1 = 10` (scrivo 0, riporto 1); `1 + 0 + 1 = 10` (scrivo 0, riporto 1); `0 + 0 + 1 = 1`. Il risultato è `1001`, cioè 9 in decimale: 6 + 3 = 9.
 
-<img src="Allegati/riporto-colonne.svg" alt="Schema dell'addizione 0110 più 0011 uguale 1001, con i riporti che si spostano da destra verso sinistra" width="100%">
+<iframe src="Allegati/s5-somma-colonne.html" title="Somma binaria in colonna interattiva: scegli i bit e segui i riporti colonna per colonna" width="100%" height="400" style="border:0;max-width:640px" loading="lazy"></iframe>
+
+🎮 **Prova:** premi *Prossima colonna* e guarda il riporto spostarsi a sinistra. Poi cambia i bit e prova `5 + 6`.
 
 *Didascalia: il riporto nasce in una colonna e passa a quella immediatamente a sinistra. Schema originale per questa dispensa.*
 
