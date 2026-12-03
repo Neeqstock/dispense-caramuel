@@ -2,6 +2,16 @@
 
 Dispense di informatica prodotte durante il mio periodo di insegnamento al Caramuel-Roncalli.
 
+## Scegli la tua classe
+
+- [**1CI · Informatica**](1CI%20-%20Informatica/README.md)
+- [**3EI · Sistemi e Reti**](3EI%20-%20Sistemi%20e%20Reti/README.md)
+- [**4CI · Informatica**](4CI%20-%20Informatica/README.md)
+- [**4DI · Sistemi e Reti**](4DI%20-%20Sistemi%20e%20Reti/README.md)
+
+Ogni indice raccoglie le dispense e gli esercizi per bimestre.
+Sul [sito delle dispense](https://neeqstock.github.io/dispense-caramuel/) puoi usare anche le interazioni direttamente nelle pagine.
+
 ## Come usare questo repository
 
 1. Cerca la tua classe.
