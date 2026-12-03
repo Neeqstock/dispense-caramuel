@@ -31,6 +31,10 @@ Nel 1937 un ventunenne, Claude Shannon, studente al MIT, scrive una tesi che col
 
 Un **interruttore** apre o chiude un circuito. Si muove con la mano. Un **relè** è un interruttore che si muove da solo: dentro c'è una bobina di filo. Se la attraversa corrente, diventa un elettromagnete e tira una lamella di metallo. La lamella chiude (o apre) un secondo circuito.
 
+<img src="../1%20SETT-OTT/Allegati/relay-real.webp" width="420" alt="Relè elettromagnetico aperto: a sinistra la bobina di filo di rame, a destra le lamelle con i contatti">
+
+*Un relè reale, senza involucro: la bobina di rame è a sinistra; le lamelle con i contatti sono a destra.*
+
 Quindi: **una corrente piccola controlla un altro circuito**. Nelle centrali telefoniche e nei primi computer ce n'erano a migliaia. (Sì, è un interruttore che comanda un interruttore. Come i sogni dentro i sogni di *Inception*, ma con più clic.)
 
 Un relè ha un ingresso e un contatto d'uscita:
