@@ -11,9 +11,9 @@
 
 ## 📜 Chi avvia chi?
 
-In S1 hai visto che il sistema operativo mette in ordine tutto. Ora un problema da detective. Quando premi il pulsante di accensione, il sistema operativo sta sul disco e la RAM è **vuota**. Il processore sa soltanto eseguire istruzioni, ma le istruzioni dove sono? Per far partire il sistema operativo serve un programma già pronto; per far partire quel programma ne serve un altro... È il problema dell'uovo e della gallina.
+In S1 hai visto che il sistema operativo mette in ordine tutto. Ora un problema da detective. Quando premi il pulsante di accensione, il sistema operativo sta sul disco e la RAM è **vuota**. Il processore sa soltanto eseguire istruzioni, ma in quel momento non sa dove trovarle. Per far partire il sistema operativo serve un programma già pronto. Ma anche quel programma deve essere avviato da un altro programma, e così via all'infinito. È il problema dell'uovo e della gallina: chi viene per primo?
 
-I primi computer lo risolvevano a mano. Sull'IBM 701 (1952) l'operatore sceglieva con una manopola da dove leggere (schede, nastro o tamburo magnetico), premeva «Load» e la macchina leggeva una prima parola, che le diceva come leggere le altre. Poi arrivò una soluzione più elegante: le memorie **ROM**, che tengono un programma di avvio che non si cancella.
+I primi computer lo risolvevano a mano. Sull'IBM 701 (1952) l'operatore sceglieva con una manopola da dove leggere (schede, nastro o tamburo magnetico) e premeva «Load». La macchina leggeva una prima parola, che le diceva come leggere tutte le altre. Poi arrivò una soluzione più elegante: le memorie **ROM**. Una ROM è una memoria che tiene un programma di avvio e non lo cancella, nemmeno quando manca la corrente.
 
 <img src="Allegati/ibm-701-console.jpg" width="260" alt="Pannello di comando dell'IBM 701, con lampadine, interruttori e la manopola Load Selector in basso a sinistra">
 
@@ -26,24 +26,28 @@ I primi computer lo risolvevano a mano. Sull'IBM 701 (1952) l'operatore scegliev
 ### ✅ Cinque passaggi
 
 ✏️ **Richiamo da S1 (1 min).** Ricordi che cosa fa il kernel? Rispondi a voce prima di continuare: tra poco entra in scena.
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Il kernel è il nucleo del sistema operativo: comanda direttamente l'hardware, gestisce memoria, processore e dispositivi, e protegge i dati dei programmi. Se hai detto una di queste cose, va bene.
+</details>
 
 🧪 **Prevedi.** Accendi il computer: la RAM è vuota e il sistema operativo è sul disco. Da dove prende il processore le sue prime istruzioni? Scrivi un'ipotesi in una riga.
 
-Il **boot** (avvio) è la sequenza di passaggi che porta dal pulsante di accensione al sistema pronto all'uso. È una **staffetta**: ogni programma ne avvia uno più grande e poi gli lascia il posto. (Il limite della metafora: in una staffetta i corridori sono alla pari; qui ogni stadio è più capace del precedente.)
+Il **boot** (avvio) è la sequenza di passaggi che porta dal pulsante di accensione al sistema pronto all'uso. È come una **staffetta**: in una staffetta ogni corridore passa il testimone al successivo; nel boot ogni programma avvia il programma successivo, che è più grande, e poi gli lascia il posto. Qui l'analogia smette di valere: in una staffetta i corridori sono alla pari, mentre nel boot ogni stadio è più capace del precedente.
 
 Firm = fermo, fisso
 
 | Passo | Chi lavora            | Che cosa fa                                                            |
 | ----- | --------------------- | ---------------------------------------------------------------------- |
-| 1     | **Accensione**        | Il processore parte sempre da un punto fisso, dove sta il firmware.    |
+| 1     | **Accensione**        | Il processore parte sempre da un indirizzo fisso, dove sta il firmware. |
 | 2     | **Firmware**          | Controlla che l'hardware risponda e cerca il bootloader.               |
 | 3     | **Bootloader**        | Trova il kernel sul disco e lo copia in RAM.                           |
-| 4     | **Kernel**            | Parte e prepara memoria, scheduler e driver (come in S1).              |
+| 4     | **Kernel**           | Parte e prepara memoria, scheduler e driver (come in S1).              |
 | 5     | **Servizi e accesso** | Partono i programmi in secondo piano; compare la schermata di accesso. |
 
 *Didascalia: cinque passaggi, ognuno prepara il successivo.*
 
-⚠️ **Errore comune.** Lo schermo che si accende non è il boot: la schermata di accesso è l'**ultimo** passo.
+⚠️ **Errore comune.** Quando lo schermo si accende, il boot non è finito. La schermata di accesso è l'**ultimo** passo.
 
 <details>
 <summary>🃏 <b>Che cos'è il boot?</b></summary>
@@ -56,9 +60,9 @@ Accensione, firmware, bootloader, kernel, servizi e accesso utente.
 
 ### ✅ Firmware: il primo programma
 
-Il **firmware** è un programma che sta in una memoria che **non si cancella** quando togli la corrente, sulla scheda madre. Quando premi il pulsante, il processore parte sempre dallo stesso punto, dove c'è il firmware: ecco la soluzione all'uovo e alla gallina. Sul telefono questo primo programma si chiama spesso *boot ROM*.
+Il **firmware** è un programma che sta sulla scheda madre, in una memoria che **non si cancella** quando togli la corrente. Quando premi il pulsante di accensione, il processore parte sempre dallo stesso indirizzo, e lì c'è il firmware. Questa è la soluzione all'uovo e alla gallina: il primo programma è già scritto in una memoria permanente, quindi non serve che un altro programma lo avvii. Sul telefono questo primo programma si chiama spesso *boot ROM*.
 
-Due nomi da conoscere: **BIOS** (il nome storico) e **UEFI** (il successore moderno). Non devi entrare nelle impostazioni: basta sapere che sono due versioni dello stesso compito.
+Il firmware ha due nomi da conoscere: **BIOS** (il nome storico) e **UEFI** (il successore moderno). Non devi entrare nelle impostazioni del firmware. Ti basta sapere che BIOS e UEFI sono due versioni dello stesso programma, con lo stesso compito.
 
 <img src="Allegati/bios-chip-thinkpad.jpg" width="420" alt="Piccolo chip nero con otto zampe saldato su una scheda madre verde">
 
@@ -75,15 +79,15 @@ Fanno lo stesso compito: BIOS è il nome storico, UEFI il successore moderno.
 
 ### 🔍 Il test dell'hardware
 
-Prima di andare avanti il firmware controlla che processore, RAM e altre parti rispondano. Questo controllo si chiama **POST** (*Power-On Self-Test*, «autotest all'accensione»). Se qualcosa non va, molti PC emettono dei bip o accendono delle spie: sono messaggi in codice per chi ripara.
+Prima di andare avanti, il firmware controlla che il processore, la RAM e le altre parti rispondano. Questo controllo si chiama **POST** (*Power-On Self-Test*, cioè «autotest all'accensione»). Se qualcosa non va, molti PC emettono dei bip o accendono delle spie. Sono messaggi in codice, pensati per chi ripara il computer.
 
 ### ✅ Bootloader e kernel
 
-Il firmware sa cercare un programma d'avvio, ma non sa dove sta il tuo sistema operativo. Lo sa il **bootloader**: un piccolo programma che **trova il kernel sul disco e lo carica in RAM**. Il kernel è il nucleo del SO: appena caricato, parte e prepara memoria, scheduler e driver.
+Il firmware sa cercare un programma d'avvio, ma non sa dove sta il tuo sistema operativo. Lo sa invece il **bootloader**, un piccolo programma che **trova il kernel sul disco e lo carica in RAM**. Il kernel è il nucleo del SO. Appena è in RAM, il kernel parte e prepara memoria, scheduler e driver.
 
 ### 🔍 Più sistemi sullo stesso computer
 
-Se un PC ha due sistemi installati (per esempio Windows e Linux), il bootloader mostra un menu e carica il kernel che scegli.
+Alcuni PC hanno due sistemi installati, per esempio Windows e Linux. In questo caso il bootloader mostra un menu, e carica il kernel del sistema che scegli tu.
 
 <details>
 <summary>🃏 <b>Che cosa fa il bootloader?</b></summary>
@@ -96,7 +100,7 @@ Perché non sa dove sta il tuo sistema operativo: lo trova il bootloader.
 
 ### ✅ Servizi e accesso
 
-Quando il kernel è pronto avvia i **servizi**: programmi che lavorano in secondo piano, senza finestra, come la rete, l'audio e gli aggiornamenti. Solo alla fine compare la schermata di blocco o di accesso. Sul telefono, dal pulsante a questa schermata passano di solito da pochi secondi a circa un minuto (valore tipico: varia da modello a modello).
+Quando il kernel è pronto, avvia i **servizi**. Un servizio è un programma che lavora in secondo piano, senza finestra: per esempio quello della rete, quello dell'audio e quello degli aggiornamenti. Solo alla fine compare la schermata di blocco o di accesso. Sul telefono, dal pulsante a questa schermata passano di solito da pochi secondi a circa un minuto (valore tipico: varia da modello a modello).
 
 <details>
 <summary>🃏 <b>Che cos'è un servizio?</b></summary>
@@ -105,17 +109,17 @@ Un programma che lavora in secondo piano, senza finestra, come la rete o l'audio
 
 ### 🔍 Perché a stadi
 
-Perché non scrivere un unico programma d'avvio grande? Perché il primo stadio deve stare in poca memoria fissa e partire senza alcun aiuto. È come costruire un ponte: prima una corda, poi una fune, poi il ponte. Ogni stadio prepara il terreno a uno più grande. Inoltre il kernel si può aggiornare con facilità, mentre il firmware cambia di rado.
+Perché non scrivere un unico programma d'avvio, grande e completo? Perché il primo programma che parte deve stare in una piccola memoria fissa e deve partire senza l'aiuto di nessun altro. Quindi può essere solo piccolo e semplice. Per questo il boot procede a stadi, come quando si costruisce un ponte: prima si tende una corda, poi una fune più robusta, poi si costruisce il ponte. Ogni stadio prepara il terreno a quello successivo, che è più grande. C'è anche un secondo vantaggio: il kernel si può aggiornare con facilità, mentre il firmware cambia di rado.
 
 ## 🔄 Spegnere, riavviare, avviare
 
 ### ✅ Avvio a freddo e riavvio
 
-L'**avvio a freddo** parte da computer spento. Il **riavvio** chiude il sistema e lo fa ripartire **senza togliere corrente**. In tutti e due i casi si rifà la staffetta.
+L'**avvio a freddo** parte da computer spento. Il **riavvio** chiude il sistema e lo fa ripartire **senza togliere la corrente**. In tutti e due i casi il computer rifà tutta la staffetta, dal firmware alla schermata di accesso.
 
-Perciò la frase più famosa dell'assistenza tecnica funziona: «hai provato a spegnere e riaccendere?». Riporta la macchina a uno stato iniziale noto.
+Per questo funziona la frase più famosa dell'assistenza tecnica: «hai provato a spegnere e riaccendere?». Il boot riporta la macchina a uno stato iniziale pulito, e spesso i problemi dovuti a un programma incastrato spariscono.
 
-💭 Molti aggiornamenti richiedono un riavvio perché toccano file che il sistema sta usando. Aggiornare protegge dai difetti, ma ti obbliga a fidarti di chi manda l'aggiornamento: ritorna il tema dei permessi di S1.
+💭 Molti aggiornamenti richiedono un riavvio, perché modificano file che il sistema sta usando in quel momento. Aggiornare ti protegge dai difetti, ma ti obbliga a fidarti di chi ti manda l'aggiornamento: ritorna il tema dei permessi di S1.
 
 <details>
 <summary>🃏 <b>Che differenza c'è fra avvio a freddo e riavvio?</b></summary>
@@ -124,27 +128,29 @@ L'avvio a freddo parte da spento; il riavvio chiude il sistema e lo rifà partir
 
 ### 🔍 Che cosa si perde e che cosa no
 
+Quando spegni il computer, alcune memorie perdono i dati e altre li conservano. La tabella mostra che cosa succede:
+
 | Dove | Dopo lo spegnimento |
 | --- | --- |
 | **RAM** | Si svuota: processi e documenti non salvati sono persi. |
 | **Disco** | Resta: file, bootloader e kernel sono ancora lì. |
 | **Firmware** | Resta: sta in una memoria che non si cancella. |
 
-⚠️ **Errore comune.** «Spegnere cancella tutto»: dipende da dove stanno i dati.
+⚠️ **Errore comune.** Qualcuno pensa che «spegnere cancella tutto». Non è così: dipende da dove stanno i dati. Quelli in RAM spariscono, quelli sul disco restano.
 
 ### 🤓 Avvio rapido di Windows
 
-Su molti PC Windows il comando «Arresta» non fa uno spegnimento completo se è attivo l'*avvio rapido*: salva lo stato del kernel sul disco per ripartire più in fretta. «Riavvia», invece, fa un avvio completo. Per questo, quando un PC fa i capricci, riavviare è spesso meglio che spegnere e riaccendere.
+Su molti PC Windows il comando «Arresta» non fa uno spegnimento completo, se è attivo l'*avvio rapido*. Con l'avvio rapido Windows salva sul disco lo stato del kernel, e alla riaccensione lo ricarica per ripartire più in fretta. Il comando «Riavvia», invece, fa sempre un avvio completo. Per questo, quando un PC fa i capricci, riavviare è spesso meglio che spegnere e riaccendere.
 
 ## 📜 Origine e protezione
 
 ### 🤓 Perché si chiama boot
 
-*Boot* è l'abbreviazione di *bootstrap*, dall'espressione inglese *to pull oneself up by one's bootstraps*: sollevarsi tirandosi per i lacci degli stivali, un'impresa impossibile. Descrive bene il problema: far partire un computer con un programma che ancora non c'è. Il primo uso attestato della parola abbreviata è del 1975.
+*Boot* è l'abbreviazione di *bootstrap*. Viene dall'espressione inglese *to pull oneself up by one's bootstraps*, cioè «sollevarsi tirandosi per i lacci degli stivali»: un'impresa impossibile. L'espressione descrive bene il problema di partenza: far partire un computer usando un programma che ancora non c'è. Il primo uso attestato della parola abbreviata è del 1975.
 
 ### 🤓 Avvio protetto
 
-Molti PC moderni hanno il **Secure Boot** (avvio protetto): il firmware controlla la firma digitale del bootloader prima di eseguirlo, così un programma dannoso non può installarsi prima del sistema operativo.
+Molti PC moderni hanno il **Secure Boot** (avvio protetto). Prima di eseguire il bootloader, il firmware controlla la sua firma digitale, cioè un sigillo che garantisce chi lo ha scritto. Così un programma dannoso non può installarsi prima del sistema operativo.
 
 ## ✏️ Metti alla prova
 
@@ -154,16 +160,40 @@ Molti PC moderni hanno il **Secure Boot** (avvio protetto): il firmware controll
    - C. Il firmware controlla l'hardware.
    - D. Compare la schermata di blocco.
    - E. Il kernel avvia i servizi.
-2. **Trova l'errore (✅, 3 min).** Correggi queste tre frasi: «Il bootloader è il primo programma che parte.» · «Il kernel parte prima del firmware.» · «Il firmware si cancella quando spegni il PC.»
-3. **Il documento perso (🔍, 3 min).** Scrivi un testo senza salvarlo e il PC si riavvia da solo. Il testo non c'è più, ma le foto sono intatte. Spiega perché, usando le parole *RAM* e *disco*.
-4. **Sistema non trovato (🔍, 3 min).** Un PC mostra il messaggio «sistema operativo non trovato». Quale passaggio della staffetta si è interrotto? Perché sappiamo che non è quello prima?
+   <details>
+   <summary>🃏 <b>Soluzione</b></summary>
+   Ordine: B, C, A, E, D. Prima premi il pulsante (B); poi parte il firmware, che controlla l'hardware (C); poi il bootloader carica il kernel (A); poi il kernel avvia i servizi (E); alla fine compare la schermata di blocco (D), che è l'ultimo passo.
+   </details>
+2. **Trova l'errore (✅, 3 min).** Ognuna di queste tre frasi è sbagliata. Riscrivila in modo corretto: «Il bootloader è il primo programma che parte.» · «Il kernel parte prima del firmware.» · «Il firmware si cancella quando spegni il PC.»
+   <details>
+   <summary>🃏 <b>Soluzione</b></summary>
+   Prima frase: il primo programma che parte è il firmware; il bootloader parte dopo di lui. Seconda frase: il kernel parte dopo il firmware, perché è il bootloader a caricarlo in RAM, e il bootloader viene avviato dal firmware. Terza frase: il firmware sta in una memoria che non si cancella, quindi resta anche quando spegni il PC.
+   </details>
+3. **Il documento perso (🔍, 3 min).** Scrivi un testo senza salvarlo e il PC si riavvia da solo. Dopo il riavvio il testo non c'è più, ma le foto sono intatte. Spiega perché, usando le parole *RAM* e *disco*.
+   <details>
+   <summary>🃏 <b>Soluzione</b></summary>
+   Il testo non salvato era soltanto nella RAM, e la RAM si svuota quando il PC si riavvia. Le foto invece erano salvate sul disco, e il disco conserva i dati anche senza corrente.
+   </details>
+4. **Sistema non trovato (🔍, 3 min).** Un PC mostra il messaggio «sistema operativo non trovato». Quale passaggio della staffetta si è interrotto? Perché sappiamo che non si è interrotto il passaggio prima?
+   <details>
+   <summary>🃏 <b>Soluzione</b></summary>
+   Si è interrotto il passaggio del bootloader, che deve trovare il kernel sul disco e caricarlo (o il passaggio in cui il firmware cerca il bootloader). Il passaggio prima, cioè l'avvio del firmware, ha funzionato: lo sappiamo perché il PC è acceso e riesce a mostrare un messaggio.
+   </details>
 5. **Il tuo dispositivo (🛠️, facoltativo, 3 min).** Cronometra quanti secondi passano dal pulsante di accensione alla schermata di blocco. Confrontate i tempi in classe e ipotizzate perché cambiano (i valori sono approssimati).
+   <details>
+   <summary>🃏 <b>Soluzione</b></summary>
+   I tempi dipendono dal tuo dispositivo, quindi non c'è un numero giusto: di solito vanno da pochi secondi a circa un minuto. Possibili ragioni delle differenze: la velocità del disco, la quantità di servizi da avviare, il modello di telefono o di PC.
+   </details>
 
 **🚪 Uscita.** Rispondi in una frase: perché il computer ha bisogno di un programma che sta in una memoria che non si cancella?
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Perché all'accensione la RAM è vuota e il processore ha bisogno di un primo programma già pronto: il firmware, che sta in una memoria permanente, è l'unico che può partire senza che un altro programma lo avvii.
+</details>
 
 ## 🔗 Dove andiamo
 
-La staffetta parte da un piccolo chip. Ma come fa un pezzo di silicio, fatto di sola elettricità, a eseguire istruzioni? Nelle prossime settimane **scendiamo sotto il regista**: partiamo da un interruttore che decide.
+La staffetta parte da un piccolo chip. Ma come fa un pezzo di silicio, fatto di sola elettricità, a eseguire istruzioni? Nelle prossime settimane **scendiamo sotto il sistema operativo e il firmware**: partiamo da un interruttore che decide.
 
 ## 📚 Fonti e risorse
 

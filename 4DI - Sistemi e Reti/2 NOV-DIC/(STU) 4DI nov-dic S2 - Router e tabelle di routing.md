@@ -15,7 +15,7 @@
 
 <img src="Allegati/4di-nov-dic-s2-router-e-tabelle-di-routing-mappa-1.svg" alt="Mappa mentale: Router e tabelle di routing" width="100%">
 
-Se il telefono è collegato al Wi-Fi ma un sito non si apre, una possibile causa è la strada d'uscita dalla rete. Per raggiungere un server su un'altra rete, il PC consegna la richiesta al **router**, che consulta la propria tabella per scegliere la direzione. Questa dispensa spiega che cos'è un router, come si legge la tabella e come si sceglie una riga.
+Se il telefono è collegato al Wi-Fi ma un sito non si apre, una possibile causa è il percorso che la richiesta deve seguire per uscire dalla tua rete. Per raggiungere un server che sta su un'altra rete, il PC non lo contatta direttamente: consegna la richiesta al **router**. Il router consulta la propria tabella e decide a chi passare la richiesta. Questa dispensa spiega che cos'è un router, come si legge la sua tabella e come il router sceglie la riga giusta.
 
 ## Router, switch e gateway
 
@@ -27,7 +27,7 @@ Se il telefono è collegato al Wi-Fi ma un sito non si apre, una possibile causa
 
 Nel modello della lezione, il router ha un'interfaccia per ciascuna rete collegata e un indirizzo in quella rete. Negli apparati reali esistono anche interfacce logiche e più indirizzi sulla stessa interfaccia: una presa fisica non equivale sempre a una sola rete.
 
-🧠 **Dove agisce:** inoltra i pacchetti da una rete a un'altra. Dire che sta «sul confine» significa che collega reti diverse: le sue interfacce appartengono alle reti collegate.
+🧠 **Dove agisce:** il router riceve un pacchetto da una rete e lo inoltra verso un'altra rete. Per farlo deve essere collegato a entrambe: ogni sua interfaccia sta in una delle reti che collega, e su quella rete ha un proprio indirizzo.
 
 <img src="Allegati/rete-casa-router-cc0.png" width="560" alt="Schema di una rete domestica: il router collega la LAN di casa a Internet">
 
@@ -46,7 +46,7 @@ Un apparecchio che collega due o più reti diverse e decide dove mandare ogni pa
 Fra la LAN di casa e la rete del provider.
 </details>
 
-✏️ **Disegna i confini (2 min).** Disegna quattro cerchi: aula, server, segreteria, Internet. Metti un quadratino dove sta il router e scrivi su ogni tratto quale rete collega. Quanti tratti hai disegnato?
+✏️ **Disegna i confini (2 min).** Disegna quattro cerchi: aula, server, segreteria, Internet. Disegna un quadratino per il router R e collegalo a ogni cerchio con un tratto. Scrivi su ogni tratto il nome della rete che quel tratto collega a R. Quanti tratti hai disegnato?
 
 <details>
 <summary>🃏 <b>Soluzione</b></summary>
@@ -57,16 +57,16 @@ Un possibile disegno mette R al centro e quattro tratti verso aula, server, segr
 
 Lo **switch Ethernet di livello 2** collega i dispositivi dentro la stessa rete locale: consegna i **frame**, le unità di trasmissione Ethernet, usando gli indirizzi delle schede di rete (già visti a settembre-ottobre). Qui consideriamo switch di questo tipo, non apparati che svolgono anche funzioni di routing.
 
-Il **PC** decide se la destinazione è locale confrontandola con il proprio prefisso. Se è esterna, consegna il pacchetto al gateway; lo switch trasporta il frame fino al router, ma non sceglie una rotta fra reti diverse.
+Prima di spedire un pacchetto, il **PC** controlla se la destinazione sta nella sua stessa rete: confronta l'indirizzo di destinazione con il proprio prefisso. Se la destinazione è nella stessa rete, il PC la raggiunge direttamente. Se è in un'altra rete, il PC consegna il pacchetto al gateway (il router, spiegato nel prossimo paragrafo). In entrambi i casi lo switch si limita a trasportare il frame fino al dispositivo a cui è indirizzato; non sceglie nessuna rotta fra reti diverse.
 
 | Apparato | Dove agisce | Collega |
 |---|---|---|
 | Switch | dentro una rete locale | PC, stampanti e server della stessa rete |
 | Router | fra reti diverse | la rete di casa e quella del provider |
 
-<u>Lo switch collega dispositivi nella stessa rete; il router collega reti diverse.</u>
+In sintesi: <u>lo switch collega fra loro i dispositivi di una stessa rete, mentre il router collega reti diverse.</u>
 
-⚠️ Non confondere: uno switch che «manda in rete» un pacchetto non sa quale strada prenderà. Lo decide il router.
+⚠️ Non confondere i due ruoli: lo switch non sa quale percorso farà il pacchetto fuori dalla rete locale. Questa scelta spetta al router.
 
 <details>
 <summary>🃏 <b>Che cosa non fa uno switch?</b></summary>
@@ -79,7 +79,7 @@ Ha un'interfaccia in ogni rete collegata; inoltra i pacchetti fra queste reti.
 
 ### ✅ Gateway: la porta verso l'altra rete
 
-**Gateway** (gateway predefinito, porta di uscita): l'indirizzo del router sulla rete in cui si trova un PC. Il PC dice: «tutto ciò che non è nella mia rete, mandalo a lui».
+**Gateway** (gateway predefinito): l'indirizzo che il router ha nella stessa rete del PC. Il PC è configurato per consegnare a quell'indirizzo ogni pacchetto la cui destinazione non sta nella sua rete. Si chiama anche «porta di uscita» perché, per i pacchetti diretti fuori dalla rete, è il primo punto di passaggio.
 
 🧪 **Esempio (valori inventati).** Un PC in aula ha indirizzo **`172.20.1.23/24`**, quindi appartiene a `172.20.1.0/24`. Il gateway è `172.20.1.1`: l'indirizzo di R nella stessa rete.
 
@@ -88,16 +88,16 @@ Ha un'interfaccia in ogni rete collegata; inoltra i pacchetti fra queste reti.
 | `172.20.1.80` | Stessi primi 24 bit: destinazione locale | Direttamente al dispositivo, attraverso lo switch |
 | `172.20.2.9` | Prefisso diverso: destinazione remota | Al gateway `172.20.1.1`, attraverso lo switch |
 
-Il pacchetto per `172.20.2.9` **mantiene quella destinazione IP** durante l'inoltro fra le reti interne del caso. Il gateway non la sostituisce con il proprio indirizzo: è il primo destinatario della consegna locale. Il NAT è un'operazione distinta.
+Il PC scrive `172.20.2.9` come destinazione del pacchetto e consegna il pacchetto al gateway. Durante l'inoltro fra le reti interne di questo esempio, la destinazione IP resta `172.20.2.9`: il gateway non la sostituisce con il proprio indirizzo. Il gateway è solo il primo a ricevere il pacchetto, nella consegna dentro la rete locale. (Il NAT, che in certi casi cambia gli indirizzi, è un'operazione distinta e non entra in questo esempio.)
 
 🧪 **Verifica sul tuo PC.** Cerca il gateway predefinito: è l'indirizzo del router sulla tua rete.
 - **Windows:** apri *Impostazioni → Rete e Internet* oppure esegui `ipconfig` e cerca «Gateway predefinito».
 - **Linux:** esegui `ip route`; la riga che inizia con `default via` mostra il gateway.
 - **macOS:** esegui `route -n get default`; il valore accanto a `gateway` è il gateway predefinito.
 
-<u>Il gateway è il router visto dal PC: la porta per uscire.</u>
+In sintesi: <u>il gateway è l'indirizzo del router a cui il PC consegna i pacchetti destinati fuori dalla sua rete.</u>
 
-⚠️ Il gateway non è la destinazione. È solo la prima tappa verso l'esterno.
+⚠️ Il gateway non è la destinazione del pacchetto. È solo il primo router che lo riceve, sulla strada verso l'esterno.
 
 <details>
 <summary>🃏 <b>Che cos'è il gateway di un PC?</b></summary>
@@ -112,7 +112,7 @@ Sì: il gateway <code>172.20.1.1</code> sta nella rete <code>172.20.1.0/24</code
 
 **Interfaccia**: il punto di collegamento, fisico o logico, di un apparato a una rete. Nel nostro esempio ogni rete ha un'interfaccia distinta di R, con un indirizzo **dentro quella rete**.
 
-Il **prefisso** (il numero dopo la barra, come `/24`) dice quanti bit iniziali identificano la rete. Richiamo di S5 sett-ott: `/24` significa 256 indirizzi.
+Il **prefisso** (il numero dopo la barra, come `/24`) indica quanti bit iniziali dell'indirizzo identificano la rete. I bit restanti identificano i singoli dispositivi. Richiamo di S5 sett-ott: con `/24` restano 8 bit per i dispositivi, quindi la rete ha 256 indirizzi.
 
 🧪 **La scuola (valori inventati).** Un router R con quattro interfacce:
 
@@ -123,15 +123,15 @@ Il **prefisso** (il numero dopo la barra, come `/24`) dice quanti bit iniziali i
 | Segreteria                     | `172.20.3.0/24`  | `172.20.3.1`                  | PC della segreteria                            |
 | Collegamento verso il provider | `203.0.113.0/30` | `203.0.113.2`                 | il router P del provider, che ha `203.0.113.1` |
 
-*Il collegamento verso il provider è un `/30`: quattro indirizzi, due utili. Bastano per collegare due apparati.*
+*Il collegamento verso il provider è un `/30`: ha quattro indirizzi, ma solo due utilizzabili per gli apparati (gli altri due sono l'indirizzo di rete e il broadcast). Due bastano per collegare R e P.*
 
-🧠 **Richiamo di S3 sett-ott:** un indirizzo IPv4 ha 32 bit, cioè quattro numeri da 0 a 255. Il prefisso separa la parte che identifica la rete da quella dell'apparecchio. Ogni riga della tabella di R usa questa stessa separazione.
+🧠 **Richiamo di S3 sett-ott:** un indirizzo IPv4 ha 32 bit, scritti come quattro numeri da 0 a 255. Il prefisso divide questi bit in due parti: la parte iniziale identifica la rete, quella finale identifica l'apparecchio. Ogni riga della tabella di R usa questa stessa divisione.
 
-Ogni riga descrive una rete a cui R è collegato. R è il vigile di quattro strade.
+Nell'esempio R ha quattro interfacce, una per rete, e quindi sta in quattro reti diverse. La sua tabella (la vedremo nella prossima sezione) avrà una riga per ognuna di queste reti.
 
 <img src="Allegati/s2-router-quattro-reti.svg" width="740" alt="R collega aula 172.20.1.0/24, server 172.20.2.0/24, segreteria 172.20.3.0/24 e il collegamento al provider 203.0.113.0/30. Su ciascuna rete ha un indirizzo diverso.">
 
-*Stesso router, quattro indirizzi: il PC usa quello della propria LAN come gateway. Il router P del provider è un vicino di R, non la destinazione finale.*
+*Stesso router, quattro indirizzi: ogni PC usa come gateway l'indirizzo che R ha nella propria LAN. Il router P del provider è un vicino di R, non la destinazione finale.*
 
 <details>
 <summary>🃏 <b>Quante interfacce ha R nell'esempio?</b></summary>
@@ -142,7 +142,7 @@ Quattro: una per rete (tre LAN e il collegamento verso il provider).
 Della rete a cui è collegata: il suo indirizzo sta dentro quel prefisso.
 </details>
 
-✏️ **Prevedi un indirizzo (2 min).** Un PC nuovo entra nella rete della segreteria. Scrivi un indirizzo plausibile per lui, poi controlla la tabella: il suo indirizzo deve stare in `172.20.3.0/24`.
+✏️ **Prevedi un indirizzo (2 min).** Un PC nuovo entra nella rete della segreteria. Scrivi un indirizzo adatto a lui, poi controlla la tabella: l'indirizzo deve stare nella rete `172.20.3.0/24`, quella della segreteria, e deve essere diverso da quello di R.
 
 <details>
 <summary>🃏 <b>Soluzione</b></summary>
@@ -160,11 +160,11 @@ Un esempio è <code>172.20.3.10/24</code>, purché non sia già assegnato. Sono 
 
 ### ✅ Il modello: confine → direzione
 
-**Tabella di instradamento** (*routing table*): elenco di righe. Ogni riga indica una rete di destinazione e la direzione da seguire per raggiungerla.
+**Tabella di instradamento** (*routing table*): elenco di righe che il router consulta per ogni pacchetto. Ogni riga contiene una rete di destinazione e dice al router che cosa fare con i pacchetti diretti a quella rete: consegnarli direttamente su una rete collegata oppure passarli a un router vicino.
 
 **Rotta** (*route*): una riga della tabella.
 
-Il modello più semplice ha due colonne:
+Il modello più semplice ha due colonne: nella prima c'è il prefisso di una rete (il «confine» della rete, cioè l'insieme di indirizzi che ne fanno parte), nella seconda c'è l'indicazione su dove mandare i pacchetti per quella rete.
 
 | Confine (prefisso) | Direzione |
 |---|---|
@@ -176,7 +176,7 @@ Il modello più semplice ha due colonne:
 
 ⚠️ **Questo è un modello, non il funzionamento esatto di un apparato.** Nella pratica le righe hanno più colonne, come nella tabella che segue.
 
-<u>Una riga = un confine + una direzione.</u>
+In sintesi: <u>ogni riga della tabella associa il prefisso di una rete alla direzione verso cui il router manda i pacchetti destinati a quella rete.</u>
 
 <details>
 <summary>🃏 <b>Che cosa collega ogni riga della tabella?</b></summary>
@@ -189,7 +189,7 @@ I primi 24 bit identificano la rete: sono 256 indirizzi. <i>Esempio: 172.20.1.0 
 
 ### ✅ La tabella in pratica
 
-Il **prossimo passo** (*next hop*) è il router vicino a cui consegnare il pacchetto perché continui il viaggio. Nella colonna «Prossimo passo» il trattino vuol dire: la destinazione è direttamente su una rete collegata, non serve un vicino.
+Il **prossimo passo** (*next hop*) è il router vicino a cui R consegna il pacchetto perché continui il viaggio. Il vicino sta in una rete a cui R è collegato direttamente. Nella colonna «Prossimo passo» il trattino significa che la destinazione sta su una rete collegata a R, quindi R consegna direttamente e non serve nessun vicino.
 
 | Rete di destinazione | Prefisso | Prossimo passo | Interfaccia d'uscita          |
 | -------------------- | -------- | -------------- | ----------------------------- |
@@ -199,7 +199,7 @@ Il **prossimo passo** (*next hop*) è il router vicino a cui consegnare il pacch
 | `203.0.113.0`        | `/30`    | — (collegata)  | verso provider, `203.0.113.2` |
 | `0.0.0.0`            | `/0`     | `203.0.113.1`  | verso provider, `203.0.113.2` |
 
-🧠 La tabella semplificata contiene **cinque righe: quattro reti collegate e una rotta predefinita**. Le rotte collegate derivano dalle interfacce configurate e attive: non vanno confuse con percorsi remoti da scrivere a mano. Omettiamo le ulteriori righe locali che un sistema reale può mostrare.
+🧠 La tabella semplificata contiene **cinque righe: quattro reti collegate e una rotta predefinita**. R ricava da solo le righe delle reti collegate dalle interfacce configurate e attive, quindi non vanno scritte a mano. Le rotte verso reti lontane, invece, vanno inserite o apprese in altro modo (lo vedrai nelle prossime dispense). Un sistema reale può mostrare anche altre righe locali: qui le omettiamo.
 
 🔧 **In laboratorio:** sugli apparati reali la tabella si legge con un comando. Qui la leggiamo solo su carta.
 
@@ -223,7 +223,7 @@ Un esempio è <code>PC aula 172.20.1.23 → R → PC segreteria 172.20.3.200</co
 PC aula 172.20.1.23 → R (172.20.1.1) → P (203.0.113.1) → … → 8.8.8.8
 ```
 
-R non conosce l'intero itinerario fino a `8.8.8.8`: la sua rotta predefinita indica P come prossimo passo. Da P in poi decide P, con la sua tabella. Una riga di uscita **non garantisce** che tutti i router successivi sappiano proseguire o che la risposta possa tornare.
+R non conosce l'intero itinerario fino a `8.8.8.8`. La sua rotta predefinita gli dice solo di consegnare il pacchetto a P, che è il prossimo passo. Da P in poi la scelta spetta a P, che consulta la propria tabella. Il fatto che R abbia una riga di uscita **non garantisce** che tutti i router successivi sappiano proseguire, né che la risposta riesca a tornare indietro.
 
 <details>
 <summary>🃏 <b>Il prossimo passo è sempre la destinazione finale?</b></summary>
@@ -236,19 +236,19 @@ Il router P, con la sua tabella.
 
 ### 🤓 Le tabelle delle reti grandi
 
-Un router domestico conosce poche reti e di solito usa una rotta predefinita per raggiungere il provider. I router degli operatori, invece, gestiscono molte destinazioni: la tabella contiene solo le rotte utili a quel router, non una mappa dettagliata di ogni dispositivo di Internet.
+Un router domestico conosce poche reti e di solito usa una rotta predefinita per mandare al provider tutto ciò che non sta nella rete di casa. I router degli operatori gestiscono invece molte destinazioni. Anche la loro tabella contiene solo le rotte utili a quel router: non è una mappa dettagliata di ogni dispositivo di Internet.
 
 ## 🎯 Scegliere la riga giusta
 
 ### ✅ Trovare la riga: tre passi
 
-Per un indirizzo di destinazione, il router segue tre passi. Usa le stesse etichette in ogni esercizio:
+Quando riceve un pacchetto, il router guarda l'indirizzo di destinazione e segue tre passi. Usa le stesse etichette in ogni esercizio:
 
-1. **trova il prefisso**: quali righe contengono l'indirizzo? (i bit del prefisso coincidono)
-2. **scegli la riga**: se ce n'è una, è quella; se ce ne sono più, vince la più stretta (vedi 🔍);
-3. **controlla la direzione**: se la destinazione è su una rete collegata direttamente, il router la raggiunge dalla sua interfaccia; altrimenti consegna il pacchetto al prossimo passo, che deve essere un router vicino raggiungibile da una delle sue reti.
+1. **trova il prefisso**: il router cerca le righe che contengono l'indirizzo di destinazione, cioè quelle in cui i primi bit dell'indirizzo coincidono con i bit del prefisso;
+2. **scegli la riga**: se ne trova una sola, usa quella; se ne trova più di una, usa quella con il prefisso più lungo (la spiegazione è nel paragrafo 🔍 più sotto);
+3. **controlla la direzione**: se la riga indica una rete collegata direttamente, il router consegna il pacchetto da quell'interfaccia; altrimenti lo consegna al prossimo passo indicato nella riga, che deve essere un router vicino, raggiungibile da una delle reti collegate al router.
 
-Se **nessuna** riga corrisponde e non c'è una rotta predefinita, il router non inventa un percorso: scarta il pacchetto. Nel nostro modello confrontiamo solo il prefisso delle rotte già utilizzabili, senza casi a parità di prefisso.
+Se **nessuna** riga contiene l'indirizzo e non c'è una rotta predefinita, il router non inventa un percorso: scarta il pacchetto. Nel nostro modello il router confronta solo il prefisso delle rotte già utilizzabili e non tratta i casi di righe con lo stesso prefisso.
 
 🧪 **Tre pacchetti (valori inventati) sulla tabella di R:**
 
@@ -259,7 +259,7 @@ Se **nessuna** riga corrisponde e non c'è una rotta predefinita, il router non 
 | `203.0.113.1` | `203.0.113.0/30`, `0.0.0.0/0` | `203.0.113.0/30` | direttamente al vicino P |
 | `8.8.8.8` | `0.0.0.0/0` | `0.0.0.0/0` | verso `203.0.113.1` |
 
-<u>Il prefisso decide quali bit devono coincidere: nella riga, i primi bit dell'indirizzo sono quelli della rete.</u>
+In sintesi: <u>una riga contiene l'indirizzo di destinazione quando i bit iniziali del prefisso coincidono con i bit iniziali dell'indirizzo.</u> Nell'ultima riga, per esempio, `0.0.0.0/0` contiene `8.8.8.8` perché il prefisso `/0` non richiede nessun bit uguale.
 
 <details>
 <summary>🃏 <b>Che cosa devono avere in comune un indirizzo e un prefisso per stare nella stessa riga?</b></summary>
@@ -275,11 +275,11 @@ Per <code>172.20.1.200</code> vince <code>172.20.1.0/24</code>: R consegna diret
 
 ### ✅ Rotta predefinita: la riga di ultima istanza
 
-**Rotta predefinita** (*default route*): la riga `0.0.0.0/0`. Il prefisso `/0` non richiede nessun bit uguale: contiene ogni indirizzo IPv4. Il router la usa quando nessuna riga più stretta corrisponde.
+**Rotta predefinita** (*default route*): la riga `0.0.0.0/0`. Il prefisso `/0` non richiede nessun bit uguale, quindi la riga contiene ogni indirizzo IPv4. Il router la usa solo quando nessuna riga più specifica (con prefisso più lungo) contiene l'indirizzo di destinazione.
 
-🧠 Analogia: se non conosci la strada giusta, prendi la strada d'uscita. Non ti porta direttamente a destinazione: ti porta al router successivo.
+🧠 Un paragone: se non conosci la strada per arrivare in un posto, ti avvii verso l'uscita del quartiere, sperando che chi trovi dopo sappia indicartela. Il paragone vale così: la rotta predefinita non porta il pacchetto a destinazione, lo porta al router successivo. Non vale in un punto: un'uscita del quartiere porta sempre fuori, mentre il router successivo può anche non sapere dove mandare il pacchetto.
 
-⚠️ La rotta predefinita non è «tutto Internet». È il prossimo passo per ciò che la tabella non sa. Se il vicino non sa nulla, il pacchetto si ferma lì.
+⚠️ La rotta predefinita non significa «tutto Internet». Indica solo il prossimo passo per le destinazioni che la tabella non conosce. Se il router vicino non sa a sua volta dove mandare il pacchetto, il pacchetto si ferma lì.
 
 <details>
 <summary>🃏 <b>Che cos'è la rotta predefinita?</b></summary>
@@ -299,21 +299,21 @@ Rete <code>0.0.0.0</code>, prefisso <code>/0</code>, prossimo passo <code>203.0.
 
 ### 🔍 Due righe corrispondono: vince la più stretta
 
-Quando più righe contengono lo stesso indirizzo, il router sceglie quella con il **prefisso più lungo** (la più stretta). È la regola della *corrispondenza sul prefisso più lungo*: si legge come «vince la riga più specifica».
+Quando più righe contengono lo stesso indirizzo di destinazione, il router sceglie quella con il **prefisso più lungo**. Una riga con prefisso più lungo descrive una rete più piccola, cioè con meno indirizzi, ed è quindi più precisa. Questa regola si chiama *corrispondenza sul prefisso più lungo* (*longest prefix match*).
 
 🧪 **Riga ipotetica (inventata), non nella tabella di R:** `172.20.0.0/16`, cioè tutta la scuola. Per `172.20.2.9` corrispondono tre righe:
 
 | Riga | Numero di indirizzi | Vince? |
 |---|---|---|
-| `0.0.0.0/0` | 2^32 = 4 294 967 296 | no, è la più larga |
-| `172.20.0.0/16` | 2^16 = 65 536 | no, è più larga di `/24` |
-| `172.20.2.0/24` | 2^8 = 256 | **sì**, è la più stretta |
+| `0.0.0.0/0` | 2^32 = 4 294 967 296 | no: ha il prefisso più corto |
+| `172.20.0.0/16` | 2^16 = 65 536 | no: ha il prefisso più corto di `/24` |
+| `172.20.2.0/24` | 2^8 = 256 | **sì**: ha il prefisso più lungo, quindi è la più precisa |
 
-<u>Più il prefisso è lungo, più la riga è stretta e vince.</u>
+In sintesi: <u>fra le righe che contengono l'indirizzo, il router sceglie quella con il prefisso più lungo, cioè quella che descrive la rete più piccola.</u>
 
-⚠️ Il numero di indirizzi cresce al diminuire del prefisso: `/24` ne ha 256, `/16` ne ha 65 536.
+⚠️ Più il prefisso è corto, più la rete contiene indirizzi: `/24` ne ha 256, `/16` ne ha 65 536.
 
-**Non è una ricerca dall'alto verso il basso.** Anche se sposti la rotta predefinita in cima alla tabella, una `/24` corrispondente resta preferita. Prima si cercano le righe che contengono la destinazione, poi si confrontano le lunghezze dei loro prefissi.
+**Il router non cerca dall'alto verso il basso.** Anche se sposti la rotta predefinita in cima alla tabella, il router continua a preferire una riga `/24` che contiene l'indirizzo. Prima il router individua tutte le righe che contengono la destinazione, poi confronta la lunghezza dei loro prefissi.
 
 <details>
 <summary>🃏 <b>Se due righe contengono l'indirizzo, quale vince?</b></summary>
@@ -336,9 +336,9 @@ Quella con il prefisso più lungo, cioè la più stretta.
 
 | Idea sbagliata                        | Idea giusta                                                |
 | ------------------------------------- | ---------------------------------------------------------- |
-| Il router conosce tutta la rete       | conosce solo le righe della sua tabella                    |
-| Il prossimo passo è il sito finale    | è il vicino a cui consegnare il pacchetto                  |
-| La rotta predefinita è tutto Internet | è la riga di ultima istanza, per ciò che la tabella non sa |
+| Il router conosce tutta la rete       | il router conosce solo le righe della sua tabella          |
+| Il prossimo passo è il sito finale    | il prossimo passo è il router vicino a cui consegnare il pacchetto |
+| La rotta predefinita è tutto Internet | la rotta predefinita è la riga usata per le destinazioni che nessuna altra riga contiene |
 
 ✏️ **Spiega in una frase (2 min).** Perché il router R dell'esempio non deve sapere dove sta `8.8.8.8`? Scrivila come se la spiegassi a un compagno.
 

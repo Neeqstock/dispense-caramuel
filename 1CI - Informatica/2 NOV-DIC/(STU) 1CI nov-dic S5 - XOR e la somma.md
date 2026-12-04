@@ -11,23 +11,23 @@
 
 ## 📜 Una macchina che sa contare
 
-Un circuito non sa che cosa sia un numero. Non sa niente. Eppure ogni volta che il tuo telefono calcola quanta batteria è rimasta, o che una calcolatrice dice che 7 + 5 fa 12, **un circuito sta sommando**. E lo fa con le sole porte che conosci.
+Un circuito non sa che cosa sia un numero: è fatto solo di interruttori che lasciano passare la corrente oppure no. Eppure, ogni volta che il tuo telefono calcola quanta batteria è rimasta, o che una calcolatrice dice che 7 + 5 fa 12, **un circuito sta sommando**. Lo fa usando soltanto porte come quelle che conosci già (NOT, AND, OR, NAND).
 
-Nel novembre del 1937 un ricercatore dei Bell Laboratories, George Stibitz, completò un circuito a **relè** che sommava numeri binari. Lo chiamò **Model K**, con la K di *kitchen*, cucina: secondo la storia, lo assemblò sul tavolo della sua cucina. Era il periodo in cui Shannon scriveva la sua tesi: due persone diverse, nello stesso anno, capiscono che gli interruttori possono fare i conti.
+Nel novembre del 1937 un ricercatore dei Bell Laboratories, George Stibitz, costruì un circuito a **relè** che sommava numeri binari. Un relè è un interruttore che si chiude da solo quando passa corrente in una piccola bobina. Stibitz chiamò il suo circuito **Model K**, con la K di *kitchen*, cucina: secondo la storia, lo montò sul tavolo della sua cucina. Nello stesso periodo Shannon scriveva la sua tesi. Due persone diverse, nello stesso anno, capirono che gli interruttori possono fare i conti.
 
-Questa dispensa ricostruisce, con le porte che già hai, un circuito come quello. Alla fine saprai perché 1 + 1 fa 10.
+In questa dispensa ricostruiamo, con le porte che già conosci, un circuito che somma come quello di Stibitz. Alla fine saprai perché 1 + 1 fa 10.
 
 <img src="Allegati/model-k-adder-1936.jpg" width="420" alt="Sommatore a relè Model K: due grandi bobine e contatti elettrici montati su una base di legno">
 
 *Didascalia: il sommatore a relè Model K di George Stibitz, conservato al Computer History Museum.*
 
-🎮 **In classe sommiamo con le mani:** due file di cartelli «0» e «1», io faccio il riporto.
+🎮 **In classe sommiamo con i cartelli:** due file di compagni tengono in mano cartelli «0» e «1» e il docente fa il riporto.
 
 ## ➕ Somma di due bit
 
 ### ✅ Le quattro somme
 
-Un **bit** è una cifra binaria: 0 o 1. Sommando due bit hai solo quattro casi:
+Un **bit** è una cifra binaria: può essere solo 0 oppure 1. Se sommi due bit, A e B, ci sono solo quattro casi possibili:
 
 | A | + | B | = |
 | --- | --- | --- | --- |
@@ -38,10 +38,10 @@ Un **bit** è una cifra binaria: 0 o 1. Sommando due bit hai solo quattro casi:
 
 🧪 **Prevedi.** Nell'ultima riga, perché il risultato ha **due** cifre? Pensa al decimale: quando fai 9 + 1, che cosa succede?
 
-Come in decimale, quando una colonna non basta si scrive la cifra più a destra e si **riporta** una unità alla colonna successiva. In binario `1 + 1 = 10`: scrivi **0** e riporti **1**. Quindi ogni somma di due bit ha **due uscite**:
+In decimale, 9 + 1 dà 10: la colonna delle unità può contenere una sola cifra, quindi scrivi 0 e **riporti** 1 alla colonna successiva, quella a sinistra. In binario succede la stessa cosa con 1 + 1. Il risultato è `10`: scrivi **0** nella colonna e riporti **1** alla colonna a sinistra. Per questo ogni somma di due bit ha **due risultati**, che chiamiamo uscite:
 
-- **S** (*somma*): la cifra che resta nella colonna;
-- **C** (*carry*, riporto): la cifra che va alla colonna successiva.
+- **S** (*somma*) è la cifra che scrivi nella colonna;
+- **C** (*carry*, riporto) è la cifra che passa alla colonna successiva.
 
 | A | B | C (riporto) | S (somma) |
 | --- | --- | --- | --- |
@@ -50,9 +50,9 @@ Come in decimale, quando una colonna non basta si scrive la cifra più a destra 
 | 1 | 0 | 0 | 1 |
 | 1 | 1 | **1** | **0** |
 
-*Didascalia: leggendo C e S insieme (CS) si ottiene sempre la somma in binario: 00, 01, 01, 10.*
+*Didascalia: se metti C e S uno accanto all'altro (CS), leggi sempre la somma in binario: 00, 01, 01, 10.*
 
-⚠️ **Errore comune.** `1 + 1 = 2` è vero, ma in binario la cifra 2 non esiste: il 2 si scrive **10**.
+⚠️ **Errore comune.** `1 + 1 = 2` è vero come quantità, ma in binario la cifra 2 non esiste. Il numero due si scrive **10**.
 
 <details>
 <summary>🃏 <b>Quanto fa 1 + 1 in binario?</b></summary>
@@ -64,12 +64,16 @@ La somma S (la cifra che resta) e il riporto C (la cifra che passa alla colonna 
 </details>
 
 ✏️ **Spiega a voce (1 min).** Quando il riporto vale 1? Rispondi con una frase.
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Il riporto vale 1 solo quando A e B valgono tutti e due 1: in quel caso la somma è 10, quindi scrivo 0 e riporto 1. In tutti gli altri casi il riporto vale 0.
+</details>
 
 ## 🔀 XOR: la porta della somma
 
 ### ✅ Vale 1 se gli ingressi sono diversi
 
-Guarda la colonna **S**: vale 1 quando A e B sono **diversi**, e 0 quando sono uguali. Questa funzione ha un nome: **XOR** (*eXclusive OR*, «OR esclusivo»). È la «o… o…» della lingua e della matematica (si scrive ⊻): «o l'uno o l'altro, **non tutti e due**». In S3 ti avevo avvisato: l'OR dei circuiti include il caso «tutti e due»; lo XOR lo esclude.
+Guarda la colonna **S** della tabella: vale 1 quando A e B sono **diversi**, e vale 0 quando sono uguali. Questa funzione ha un nome: **XOR** (*eXclusive OR*, «OR esclusivo»). Si scrive anche ⊻. Corrisponde alla frase «o l'uno o l'altro, **ma non tutti e due**». In S3 ti avevo avvisato: l'OR dei circuiti è vero anche quando sono veri tutti e due gli ingressi, mentre lo XOR in quel caso dà 0.
 
 | A | B | A OR B | A XOR B |
 | --- | --- | --- | --- |
@@ -78,7 +82,9 @@ Guarda la colonna **S**: vale 1 quando A e B sono **diversi**, e 0 quando sono u
 | 1 | 0 | 1 | 1 |
 | 1 | 1 | 1 | **0** |
 
-*Didascalia: OR e XOR sono uguali tranne nell'ultima riga.*
+*Didascalia: le colonne OR e XOR sono uguali, tranne nell'ultima riga.*
+
+<u>Una porta XOR dà 1 quando i suoi due ingressi sono diversi, e dà 0 quando sono uguali.</u>
 
 <details>
 <summary>🃏 <b>Quando vale 1 uno XOR?</b></summary>
@@ -91,11 +97,16 @@ Con tutti e due gli ingressi a 1 l'OR dà 1, lo XOR dà 0.
 
 ### 🔍 XOR con le porte che già conosci
 
-Lo XOR si può costruire con porte note, ragionando sulla frase: «**almeno uno è 1, ma non tutti e due**».
+Puoi costruire lo XOR con porte che già conosci, partendo dalla frase: «**almeno uno è 1, ma non tutti e due**». La frase ha due pezzi:
+
+- «almeno uno è 1» è la porta `A OR B`;
+- «non tutti e due» è la porta `NOT (A AND B)`, perché `A AND B` vale 1 proprio quando sono 1 tutti e due, e il NOT lo capovolge.
+
+Le due condizioni devono valere insieme, quindi le colleghi con un AND:
 
 `A XOR B = (A OR B) AND NOT (A AND B)`
 
-Per controllare, guarda la riga 11: l'OR dà 1, l'AND dà 1 e quindi `NOT(AND)` dà 0: il risultato è 0, come deve essere.
+Per controllare, prendi la riga con A = 1 e B = 1. L'OR dà 1, l'AND dà 1 e quindi `NOT (A AND B)` dà 0. Il risultato finale è `1 AND 0 = 0`, come deve essere per lo XOR.
 
 <details>
 <summary>🃏 <b>Come si descrive lo XOR con le parole?</b></summary>
@@ -106,12 +117,12 @@ Almeno uno è 1, ma non tutti e due.
 
 ### ✅ Una XOR e una AND
 
-Ora il colpo di scena: guarda di nuovo le due colonne.
+Ora il colpo di scena: guarda di nuovo le due colonne della tabella delle somme.
 
-- **S** è uguale a XOR: `S = A XOR B`.
-- **C** è uguale a AND: `C = A AND B`.
+- La colonna **S** è identica alla tabella dello XOR, quindi `S = A XOR B`.
+- La colonna **C** è identica alla tabella dell'AND (vale 1 solo con A = 1 e B = 1), quindi `C = A AND B`.
 
-Quindi per sommare due bit bastano **due porte**. Questo circuito si chiama **semisommatore** (in inglese *half adder*).
+Per sommare due bit bastano perciò **due porte**: uno XOR che calcola la somma S e un AND che calcola il riporto C. Questo circuito si chiama **semisommatore** (in inglese *half adder*).
 
 <iframe src="Allegati/s5-semisommatore.html" title="Semisommatore interattivo: cambia A e B e osserva somma S e riporto C" width="100%" height="400" style="border:0;max-width:640px" loading="lazy"></iframe>
 
@@ -119,7 +130,7 @@ Quindi per sommare due bit bastano **due porte**. Questo circuito si chiama **se
 
 *Didascalia: il semisommatore. A e B entrano in due porte (XOR e AND): da una esce la somma S, dall'altra il riporto C.*
 
-Il nome è onesto: è «mezzo» sommatore, perché non sa gestire un riporto che arriva dalla colonna precedente. Serve per le somme più lunghe, e lì arriviamo.
+Il nome è onesto: è «mezzo» sommatore, perché non sa gestire un riporto che arriva dalla colonna precedente. Serve per le somme più lunghe, e tra poco vediamo come.
 
 <details>
 <summary>🃏 <b>Quali due porte formano un semisommatore?</b></summary>
@@ -127,18 +138,22 @@ Uno XOR per la somma S e un AND per il riporto C.
 </details>
 <details>
 <summary>🃏 <b>Come si legge l'uscita CS del semisommatore?</b></summary>
-Come un numero binario di due cifre, uguale alla somma dei due bit.
+Il numero di due cifre CS che esce dal semisommatore (la cifra C e poi la cifra S) è la somma in binario dei due bit. Per esempio, con A = 1 e B = 1 leggi C = 1 e S = 0, cioè `10`.
 </details>
 
 ✏️ **Segui il segnale (2 min).** Nel semisommatore metti A = 1 e B = 1. Quanto vale l'uscita dello XOR? E quella dell'AND? Che numero binario leggi in CS?
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Lo XOR ha due ingressi uguali, quindi dà 0: S = 0. L'AND ha tutti e due gli ingressi a 1, quindi dà 1: C = 1. In CS leggo prima C e poi S, cioè `10`: è il numero due in binario, proprio 1 + 1.
+</details>
 
 ## 🧱 Numeri più lunghi
 
 ### 🔍 Somma in colonna
 
-Per sommare numeri a più cifre si va **colonna per colonna da destra**, come in decimale. Il riporto di una colonna entra in quella a sinistra.
+Per sommare numeri a più cifre si procede **colonna per colonna, partendo da destra**, come in decimale. Il riporto di una colonna viene sommato nella colonna a sinistra.
 
-🧪 **Esempio svolto.** `0110 + 0011` (cioè 6 + 3):
+🧪 **Esempio svolto.** Sommiamo `0110 + 0011` (cioè 6 + 3). Sopra le cifre scriviamo i riporti, ognuno sopra la colonna in cui viene sommato:
 
 ```text
   riporti:  1 1 0
@@ -148,7 +163,14 @@ Per sommare numeri a più cifre si va **colonna per colonna da destra**, come in
             1 0 0 1
 ```
 
-Colonna per colonna, da destra: `0 + 1 = 1`; `1 + 1 = 10` (scrivo 0, riporto 1); `1 + 0 + 1 = 10` (scrivo 0, riporto 1); `0 + 0 + 1 = 1`. Il risultato è `1001`, cioè 9 in decimale: 6 + 3 = 9.
+Ecco i passi, da destra:
+
+1. Prima colonna: `0 + 1 = 1`. Scrivo 1, nessun riporto.
+2. Seconda colonna: `1 + 1 = 10`. Scrivo 0 e riporto 1 sulla colonna a sinistra.
+3. Terza colonna: `1 + 0 + 1` (il riporto) `= 10`. Scrivo 0 e riporto 1.
+4. Quarta colonna: `0 + 0 + 1` (il riporto) `= 1`. Scrivo 1.
+
+Il risultato è `1001`, cioè 9 in decimale: 6 + 3 = 9.
 
 <iframe src="Allegati/s5-somma-colonne.html" title="Somma binaria in colonna interattiva: scegli i bit e segui i riporti colonna per colonna" width="100%" height="400" style="border:0;max-width:640px" loading="lazy"></iframe>
 
@@ -158,13 +180,13 @@ Colonna per colonna, da destra: `0 + 1 = 1`; `1 + 1 = 10` (scrivo 0, riporto 1);
 
 ### 🔍 Il riporto che viaggia
 
-Il semisommatore va bene per la colonna di destra, che non riceve riporti. Le altre colonne ricevono **tre** bit: i due da sommare più il riporto della colonna precedente. Serve un **sommatore completo** (*full adder*): somma tre bit e dà due uscite, somma e riporto.
+Il semisommatore basta per la colonna di destra, perché quella colonna non riceve nessun riporto. Le altre colonne ricevono invece **tre** bit: i due bit da sommare e il riporto che arriva dalla colonna di destra. Per queste colonne serve un **sommatore completo** (*full adder*): è un circuito che somma tre bit e ha due uscite, la somma e il riporto.
 
-**Il problema:** sommare A, B e il riporto in ingresso, che chiamiamo **R**. Un semisommatore accetta solo due bit: facciamo quindi **due somme successive**.
+**Il problema:** sommare A, B e il riporto in ingresso, che chiamiamo **R**. Un semisommatore accetta solo due bit. Facciamo quindi **due somme una dopo l'altra**, con due semisommatori:
 
 1. **Primo semisommatore:** somma A e B. Produce una cifra provvisoria **T = A XOR B** e un riporto **C₁ = A AND B**.
-2. **Secondo semisommatore:** somma T e R. Produce la cifra finale **S = T XOR R** e un altro possibile riporto **C₂ = T AND R**.
-3. **OR finale:** manda alla colonna a sinistra **C = C₁ OR C₂**. Basta che una delle due somme abbia generato un riporto.
+2. **Secondo semisommatore:** somma T e R. Produce la cifra finale **S = T XOR R** e un secondo riporto **C₂ = T AND R**.
+3. **OR finale:** una porta OR guarda i due riporti e manda alla colonna a sinistra **C = C₁ OR C₂**. Il riporto vale 1 se almeno una delle due somme ne ha prodotto uno.
 
 ```text
 A ──┐
@@ -177,18 +199,27 @@ B ──┘            │              ├─[ semisommatore 2 ]── S
                              C → colonna a sinistra
 ```
 
-🧪 **Due modi di generare un riporto:**
+*Didascalia: lo schema del sommatore completo. I due semisommatori sono in fila e un OR raccoglie i loro due riporti.*
+
+🧪 **Due modi di generare un riporto.** Nella tabella vediamo due esempi con A + B + R. In entrambi il riporto finale vale 1, ma nasce in due punti diversi:
 
 | A + B + R | Prima somma: A + B | Seconda somma: T + R | C₁ OR C₂ | Risultato CS |
 | --- | --- | --- | --- | --- |
 | 1 + 1 + 0 | 1 + 1 → T = 0, C₁ = 1 | 0 + 0 → S = 0, C₂ = 0 | 1 OR 0 = 1 | **10** |
 | 1 + 0 + 1 | 1 + 0 → T = 1, C₁ = 0 | 1 + 1 → S = 0, C₂ = 1 | 0 OR 1 = 1 | **10** |
 
-**Perché proprio quelle porte?** Gli XOR calcolano la cifra che resta: quando sommi due 1 deve uscire **0**, non 1. Gli AND riconoscono quando nasce un riporto: solo sommando due 1. L'OR finale non somma bit: raccoglie i due segnali «è nato un riporto». Un AND al suo posto perderebbe il riporto in entrambi gli esempi; un OR al posto dello XOR sbaglierebbe già `1 + 1`.
+Nel primo esempio il riporto nasce nella prima somma (1 + 1). Nel secondo nasce nella seconda somma (T + R = 1 + 1). In tutti e due i casi il risultato è `10`, cioè due: infatti la somma di tre bit con due 1 vale proprio 2.
 
-🔍 **E se entrambe le somme generassero un riporto?** Non può succedere: se C₁ = 1, A e B sono entrambi 1, quindi T = 0 e C₂ = 0. Per questo qui anche uno XOR al posto dell'OR finale funzionerebbe: <u>porte diverse possono essere equivalenti quando certi ingressi non si presentano mai</u>.
+**Perché proprio quelle porte?**
 
-Con quattro sommatori collegati in fila (il riporto di uno entra nel successivo) si sommano numeri a quattro bit. È lo stesso principio del sommatore a relè di Stibitz: pochi mattoni, ripetuti e collegati. Questa è l'idea dei computer: **la CPU somma con circuiti di questo tipo, ripetuti per quanti bit servono**.
+- Gli XOR calcolano la cifra che resta nella colonna. Quando sommi due 1 deve uscire **0**, non 1, e lo XOR fa proprio questo.
+- Gli AND riconoscono quando nasce un riporto. Con due bit, il riporto nasce solo se sono tutti e due 1.
+- L'OR finale non somma bit: raccoglie i due segnali «è nato un riporto» e ne fa uno solo.
+- Un AND al posto dell'OR perderebbe il riporto in entrambi gli esempi, perché in ciascuno uno dei due riporti vale 0. Un OR al posto di uno XOR sbaglierebbe già `1 + 1`, perché darebbe 1 al posto di 0.
+
+🔍 **E se entrambe le somme generassero un riporto?** Non può succedere. Se C₁ = 1, allora A e B sono entrambi 1. In quel caso T = A XOR B = 0, e quindi C₂ = T AND R = 0. I due riporti non valgono mai 1 insieme. Per questo, nell'ultimo passaggio, anche uno XOR al posto dell'OR darebbe sempre lo stesso risultato. <u>Due porte diverse possono essere equivalenti in un circuito, se certe combinazioni di ingressi non si presentano mai.</u>
+
+Con quattro sommatori completi collegati in fila (il riporto di uno entra nel successivo) si sommano numeri a quattro bit. È lo stesso principio del sommatore a relè di Stibitz: pochi mattoni uguali, ripetuti e collegati. È anche l'idea alla base dei computer: <u>la CPU somma con circuiti di questo tipo, ripetuti per quanti bit servono</u>.
 
 <details>
 <summary>🃏 <b>Perché per le colonne a sinistra non basta un semisommatore?</b></summary>
@@ -200,47 +231,51 @@ Il primo semisommatore somma A e B; il secondo somma la cifra provvisoria con il
 </details>
 
 ✏️ **Ripasso nascosto (3 min).** Somma `0110 + 0111` in colonna, scrivendo i riporti. Poi converti il risultato in decimale e in esadecimale, come a settembre-ottobre: i tre numeri devono essere coerenti.
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Da destra: `0 + 1 = 1` (nessun riporto); `1 + 1 = 10` (scrivo 0, riporto 1); `1 + 1 + 1 = 11` (scrivo 1, riporto 1); `0 + 0 + 1 = 1`. Il risultato è `1101`. In decimale è 8 + 4 + 1 = 13, che coincide con 6 + 7. In esadecimale `1101` è la cifra D, perché i quattro bit valgono 13 e la cifra D rappresenta 13.
+</details>
 
 ## 🤓 Per curiosi
 
 ### 🤓 Il bit di parità
 
-Fai XOR dei bit di un messaggio uno dopo l'altro: il risultato vale 1 se i bit a 1 sono in numero **dispari**. Per esempio per `1011` ottieni 1. Se aggiungi quel bit al messaggio, chi lo riceve rifà il calcolo e capisce se un bit è stato cambiato per strada. È il bit di parità, che hai visto a settembre-ottobre.
+Prendi i bit di un messaggio e combinali con lo XOR uno dopo l'altro. Il risultato vale 1 se nel messaggio i bit a 1 sono in numero **dispari**. Per esempio, per `1011` ottieni 1, perché ci sono tre 1. Aggiungi quel bit al messaggio. Chi lo riceve rifà lo stesso calcolo e capisce se un bit è stato cambiato durante il viaggio. Questo bit si chiama bit di parità, e l'hai visto a settembre-ottobre.
 
 ### 🤓 XOR come interruttore che inverte
 
-Con 1 come secondo ingresso, lo XOR **capovolge** il primo (`A XOR 1 = NOT A`); con 0 lo lascia com'è (`A XOR 0 = A`). Per questo lo XOR compare in tanti trucchi: è un interruttore che si può girare e rigirare.
+Se il secondo ingresso dello XOR è 1, l'uscita è il **contrario** del primo ingresso (`A XOR 1 = NOT A`). Se il secondo ingresso è 0, l'uscita è uguale al primo (`A XOR 0 = A`). Per questo lo XOR compare in tanti trucchi: il secondo ingresso decide se il primo viene capovolto oppure no.
 
 ### 🤓 Lo XOR con sole NAND
 
-Quattro NAND bastano per un XOR. Prova: `N1 = NAND(A,B)`, `N2 = NAND(A,N1)`, `N3 = NAND(B,N1)`, `XOR = NAND(N2,N3)`. Controlla con la tabella a quattro righe: se torna, hai appena costruito uno XOR da un solo tipo di porta.
+Bastano quattro porte NAND per costruire uno XOR. Collegale così: `N1 = NAND(A,B)`, `N2 = NAND(A,N1)`, `N3 = NAND(B,N1)`, `XOR = NAND(N2,N3)`. Controlla il risultato con la tabella a quattro righe: se torna, hai costruito uno XOR usando un solo tipo di porta.
 
 ### 🤓 Il sommatore di Stibitz
 
-Nel novembre 1937, al Bell Labs, George Stibitz completò un sommatore binario a relè e lo chiamò Model K («kitchen»: secondo la storia, lo assemblò sul tavolo della sua cucina). Fu uno dei primi passi verso i calcolatori a relè che hai visto in foto in S3, e poi verso i computer elettronici.
+Nel novembre 1937, al Bell Labs, George Stibitz costruì un sommatore binario a relè e lo chiamò Model K («kitchen»: secondo la storia, lo montò sul tavolo della sua cucina). Fu uno dei primi passi verso i calcolatori a relè che hai visto in foto in S3, e poi verso i computer elettronici.
 
 ### 🤓 Chi scrive le regole
 
-Un sommatore non decide niente di importante: somma e basta. Ma la stessa idea, ripetuta, calcola punteggi, medie, probabilità. Quando una macchina trasforma una persona in un numero (un voto, un punteggio, un rischio), le regole del calcolo le hanno scritte esseri umani. 💭 Chi dovrebbe controllare quelle regole? Che cosa non si lascia ridurre a un numero?
+Un sommatore non decide niente di importante: somma e basta. Ma la stessa idea, ripetuta molte volte, calcola punteggi, medie e probabilità. Quando una macchina trasforma una persona in un numero (un voto, un punteggio, un rischio), le regole di quel calcolo sono state scritte da esseri umani. 💭 Chi dovrebbe controllare quelle regole? Che cosa non si lascia ridurre a un numero?
 
 ## 🎮 Nandgame
 
-Nei livelli successivi del gioco si costruiscono lo XOR e poi il semisommatore, con le NAND di S4. Per chi vuole spingere: è la sfida facoltativa di oggi. A coppie, in due minuti, **prevedete** la tabella prima di collegare.
+Nei livelli successivi del gioco si costruiscono prima lo XOR e poi il semisommatore, usando le NAND di S4. È la sfida facoltativa di oggi. A coppie, in due minuti, **prevedete** la tabella di verità prima di collegare le porte.
 
 ## ✏️ Metti alla prova
 
-1. **Somme di due bit (✅, 3 min).** Completa la tabella di S e C per i quattro casi e verifica che CS letto come numero coincida con A + B.
-2. **Quale porta? (✅, 2 min).** Quale porta dà il riporto? Quale dà la cifra di somma? Rispondi con i nomi e con una frase.
-3. **Trova l'errore (✅, 2 min).** Un compagno scrive `1 + 1 = 2` in binario. Che cosa risponderesti, in una frase?
-4. **Somma in colonna (🔍, 5 min).** Calcola `0101 + 0110` mostrando i riporti. Poi converti il risultato in decimale e controlla con 5 + 6.
-5. **XOR a mano (🔍, 4 min).** Scrivi la tabella di `(A OR B) AND NOT(A AND B)` riga per riga e confrontala con quella dello XOR.
-6. **Quattro NAND (🤓, facoltativo, 5 min).** Verifica con la tabella che `N1 = NAND(A,B)`, `N2 = NAND(A,N1)`, `N3 = NAND(B,N1)`, `NAND(N2,N3)` dia lo XOR.
+1. **Somme di due bit (✅, 3 min).** Completa la tabella di S e C per i quattro casi. Poi verifica che CS, letto come numero binario, coincida con A + B.
+2. **Quale porta? (✅, 2 min).** Quale porta calcola il riporto? Quale porta calcola la cifra di somma? Rispondi con i nomi delle porte e con una frase.
+3. **Trova l'errore (✅, 2 min).** Un compagno scrive `1 + 1 = 2` in binario. Che cosa gli risponderesti, in una frase?
+4. **Somma in colonna (🔍, 5 min).** Calcola `0101 + 0110` scrivendo i riporti. Poi converti il risultato in decimale e controlla che coincida con 5 + 6.
+5. **XOR a mano (🔍, 4 min).** Scrivi la tabella di `(A OR B) AND NOT(A AND B)`, riga per riga. Poi confrontala con la tabella dello XOR.
+6. **Quattro NAND (🤓, facoltativo, 5 min).** Con la tabella di verità, controlla che le quattro NAND `N1 = NAND(A,B)`, `N2 = NAND(A,N1)`, `N3 = NAND(B,N1)`, `NAND(N2,N3)` diano lo XOR.
 
-**🚪 Uscita.** Rispondi con tre azioni: 1) scrivi somma e riporto di `1 + 1` in binario; 2) dimmi con una frase che cosa fa uno XOR; 3) dimmi quale porta dà il riporto.
+**🚪 Uscita.** Rispondi con tre azioni: 1) scrivi somma e riporto di `1 + 1` in binario; 2) spiega con una frase che cosa fa uno XOR; 3) scrivi quale porta calcola il riporto.
 
 ## 🔗 Dove andiamo
 
-Da un interruttore che decide a un circuito che somma: hai salito tutta la scala. Nella prossima settimana ripassiamo il bimestre, dal sistema operativo ai circuiti, e daremo un'occhiata a uno strumento per **disegnare** le decisioni.
+Sei partito da un interruttore che decide e sei arrivato a un circuito che somma: hai salito tutta la scala. Nella prossima settimana ripassiamo il bimestre, dal sistema operativo ai circuiti. Daremo anche un'occhiata a uno strumento per **disegnare** le decisioni.
 
 ## 📚 Fonti e risorse
 

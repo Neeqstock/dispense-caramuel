@@ -13,13 +13,13 @@
 
 ### ✅ Chiudi il quaderno, poi prova
 
-Rileggere dà una bella sensazione: «lo so». Ma spesso è un'illusione, perché **riconoscere** una cosa che vedi è più facile che **ricordarla** da soli. Fissa meglio il contrario: chiudere il quaderno, provare a dire o a scrivere la risposta, e solo dopo controllare.
+Rileggere il quaderno dà una bella sensazione: pensi «questa cosa la so». Ma spesso è un'illusione. **Riconoscere** una risposta che hai davanti è facile; **ricordarla** da solo, senza guardarla, è più difficile. Il ripasso che funziona meglio è quindi questo: chiudi il quaderno, prova a dire o a scrivere la risposta, e solo dopo controlla sul quaderno.
 
-🧠 <u>Prima ricorda, poi controlla.</u> Anche un tentativo sbagliato aiuta: la risposta giusta si nota di più.
+🧠 <u>Prima prova a ricordare da solo, poi controlla la risposta sul quaderno.</u> Anche un tentativo sbagliato aiuta: quando poi leggi la risposta giusta, la noti di più e la ricordi meglio.
 
 ### ✅ Il semaforo
 
-Per ogni riga della lista segna **🟢** (lo so spiegare a un compagno), **🟡** (più o meno) o **🔴** (non ancora). Poi ripassa soltanto i rossi e i gialli: è più veloce che rifare tutto.
+Il semaforo è un modo per scoprire che cosa devi ripassare. Per ogni riga della tabella qui sotto scegli un colore: **🟢** se lo sai spiegare a un compagno, **🟡** se lo sai più o meno, **🔴** se non lo sai ancora. Poi ripassa soltanto le righe rosse e gialle: è più veloce che rifare tutto.
 
 | Argomento | Che cosa sai fare |
 | --- | --- |
@@ -35,34 +35,38 @@ Per ogni riga della lista segna **🟢** (lo so spiegare a un compagno), **🟡*
 
 ### 🔍 Tre giri brevi
 
-Se vuoi ripassare a casa, tre giri da 10 minuti in **giorni diversi** valgono più di un'ora in una sera: la memoria si fissa quando devi fare un piccolo sforzo per ritrovare le cose. Giro 1: soltanto i 🔴. Giro 2: i 🔴 e i 🟡. Giro 3: tutto, chiudendo il quaderno.
+Se vuoi ripassare a casa, fai tre giri da 10 minuti in **giorni diversi**: valgono più di un'ora tutta in una sera. Il motivo è che la memoria si rafforza quando devi fare un piccolo sforzo per ritrovare le cose dopo qualche giorno. I tre giri sono:
+
+1. Giro 1: ripassi soltanto le righe 🔴.
+2. Giro 2: ripassi le righe 🔴 e 🟡.
+3. Giro 3: ripassi tutto, con il quaderno chiuso.
 
 <details>
 <summary>🃏 <b>Perché chiudere il quaderno aiuta a ricordare?</b></summary>
-Perché richiamare le informazioni da soli fissa la memoria più che rileggerle.
+Perché richiamare le informazioni da soli, senza guardarle, fissa la memoria più che rileggerle.
 </details>
 <details>
 <summary>🃏 <b>Che cosa si ripassa nel semaforo?</b></summary>
-Solo le righe segnate in rosso e in giallo.
+Solo le righe segnate in rosso e in giallo, cioè quelle che non sai ancora bene.
 </details>
 
 ## 🗺️ La scala del bimestre
 
-In queste settimane sei sceso, un gradino alla volta, dentro la macchina:
+In queste settimane sei sceso, un gradino alla volta, dentro la macchina. Ogni gradino spiega come funziona quello sopra:
 
 <table>
-  <tr><td>🎛️ <b>Sistema operativo</b></td><td>il regista: processi, memoria, file, periferiche, kernel</td></tr>
-  <tr><td>🔌 <b>Boot</b></td><td>la staffetta: firmware, bootloader, kernel, servizi, accesso</td></tr>
-  <tr><td>💡 <b>Relè e porte</b></td><td>un interruttore decide: NOT, AND, OR</td></tr>
-  <tr><td>🧱 <b>NAND</b></td><td>un solo tipo di porta basta per tutte</td></tr>
-  <tr><td>➕ <b>XOR e somma</b></td><td>un circuito conta: somma e riporto</td></tr>
+  <tr><td>🎛️ <b>Sistema operativo</b></td><td>coordina tutto il computer: gestisce i processi, la memoria, i file e le periferiche, e ha al centro il kernel</td></tr>
+  <tr><td>🔌 <b>Boot</b></td><td>è l'avvio: ogni programma ne fa partire un altro, in ordine (firmware, bootloader, kernel, servizi, accesso)</td></tr>
+  <tr><td>💡 <b>Relè e porte</b></td><td>un interruttore sceglie se far passare la corrente, e così realizza le porte NOT, AND e OR</td></tr>
+  <tr><td>🧱 <b>NAND</b></td><td>con un solo tipo di porta, la NAND, si possono costruire tutte le altre</td></tr>
+  <tr><td>➕ <b>XOR e somma</b></td><td>con poche porte un circuito somma i bit e produce somma e riporto</td></tr>
 </table>
 
 *Didascalia: dal software agli interruttori. Ogni gradino poggia su quello sotto.*
 
 ### ✅ Che cosa devi saper dire a voce
 
-Con un compagno, in due minuti, rispondete **senza guardare** a questa domanda: *«Che cosa succede, dal pulsante di accensione fino a una somma fatta da un circuito?»* Chi parla deve nominare almeno quattro gradini. L'altro conta quanti ne ha detti e aggiunge quello che manca.
+Con un compagno, in due minuti, rispondete **senza guardare gli appunti** a questa domanda: *«Che cosa succede, dal pulsante di accensione fino a una somma fatta da un circuito?»* Chi parla deve nominare almeno quattro gradini della scala. L'altro conta quanti ne ha nominati e aggiunge quelli che mancano.
 
 <details>
 <summary>🃏 <b>Quali sono i cinque gradini del bimestre?</b></summary>
@@ -73,7 +77,7 @@ Sistema operativo, boot, relè e porte, NAND, XOR e somma.
 
 ### ✅ Errori in tabelle e sequenze
 
-In ognuno di questi tre casi **c'è almeno un errore**. Trovalo, scrivilo e correggilo. Spiega con una frase *come* lo hai scoperto.
+In ognuno di questi tre casi **c'è almeno un errore**. Trovalo, scrivilo e correggilo. Poi scrivi una frase che spieghi *come* lo hai scoperto (per esempio: «ho controllato la riga 1 0 con la regola della NAND»).
 
 **Caso 1 · Tabella di NAND.**
 
@@ -90,36 +94,36 @@ In ognuno di questi tre casi **c'è almeno un errore**. Trovalo, scrivilo e corr
 
 ### 🔍 Problemi che uniscono più argomenti
 
-1. **Il circuito dello sblocco.** Il telefono mostra la schermata di accesso solo se il kernel è partito **e** i servizi sono pronti. Disegna il circuito, scrivi la tabella di verità e dimmi quale gradino della staffetta è l'ultimo.
-2. **Chi fa che cosa.** Per ognuna di queste situazioni scrivi se il lavoro è del sistema operativo o di un circuito (e di quale porta): a) due app aperte non si cancellano i dati a vicenda; b) un bit di somma vale 1 quando i due bit sono diversi; c) il computer trova il kernel sul disco.
-3. **Dopo il riavvio.** Il PC si riavvia da solo mentre scrivi un testo non salvato. Che cosa trovi dopo il riavvio, e perché? Usa le parole *RAM* e *disco*.
+1. **Il circuito dello sblocco.** Il telefono mostra la schermata di accesso solo se il kernel è partito **e** i servizi sono pronti. Disegna il circuito con la porta giusta, scrivi la sua tabella di verità e indica quale gradino della sequenza di avvio (firmware, bootloader, kernel, servizi, accesso) è l'ultimo.
+2. **Chi fa che cosa.** Per ognuna di queste situazioni scrivi se il lavoro è fatto dal sistema operativo o da un circuito (e in questo caso da quale porta): a) due app aperte insieme non si cancellano i dati a vicenda; b) il bit di somma vale 1 quando i due bit sommati sono diversi; c) il computer trova il kernel sul disco.
+3. **Dopo il riavvio.** Il PC si riavvia da solo mentre scrivi un testo che non hai salvato. Che cosa trovi dopo il riavvio, e perché? Usa le parole *RAM* e *disco*.
 
 <details>
 <summary>🃏 <b>Come si cerca un errore in una tabella di verità?</b></summary>
-Si controlla riga per riga, con la regola della porta: per esempio la NAND vale 0 solo con tutti gli ingressi a 1.
+Si controlla una riga alla volta, applicando la regola della porta. Per esempio, la NAND dà 0 solo quando tutti gli ingressi valgono 1, e dà 1 in tutti gli altri casi.
 </details>
 
 ## 🎮 Allenamento a coppie
 
 ### ✅ Duello di flashcard
 
-A turno, uno legge una domanda dalle **flashcard** di S1-S5 senza mostrare la risposta; l'altro risponde a voce. Se risponde bene, prende un gettone. Dopo cinque domande si cambia ruolo. Vince chi ha più gettoni, ma soprattutto **vince chi trova le domande che non sa ancora**.
+A turno, uno dei due legge una domanda dalle **flashcard** di S1-S5, senza mostrare la risposta. L'altro risponde a voce. Se risponde bene, prende un gettone. Dopo cinque domande si cambia ruolo. Vince chi ha più gettoni, ma soprattutto **vince chi scopre quali domande non sa ancora**, perché sono quelle da ripassare.
 
 ### 🔍 Costruisci tu l'esercizio
 
-Scrivi su un foglio un esercizio **per il compagno**, su uno degli argomenti dove hai il rosso, con una risposta che conosci. Passalo al compagno: se non è chiaro, riscrivilo meglio. Spiegare bene è la prova più difficile di sapere bene.
+Scrivi su un foglio un esercizio **per il compagno**. Scegli un argomento dove hai segnato il rosso e scrivi anche la risposta giusta, che devi conoscere. Passa il foglio al compagno. Se il compagno non capisce che cosa deve fare, riscrivi la consegna in modo più chiaro. Spiegare bene a un altro è la prova più difficile di sapere bene una cosa.
 
 ## 🛠️ Un assaggio di Flowgorithm
 
 ### 🤓 Disegnare una decisione
 
-Finora i circuiti decidevano con interruttori. Anche un programma decide, e per **raccontare** una decisione un informatico spesso la **disegna**. Il disegno si chiama **diagramma di flusso** (*flowchart*). Oggi ne diamo un assaggio con **Flowgorithm**, un programma gratuito pensato per disegnare diagrammi di flusso e vederli funzionare.
+Finora i circuiti decidevano con gli interruttori. Anche un programma prende decisioni, e per **raccontarle** chi lavora con i programmi spesso le **disegna**. Il disegno si chiama **diagramma di flusso** (*flowchart*): sono forme collegate da frecce, che mostrano i passi da fare e dove si deve scegliere. Oggi ne facciamo un assaggio con **Flowgorithm**, un programma gratuito che serve a disegnare diagrammi di flusso e a vederli funzionare.
 
 <img src="Allegati/flowgorithm-editor.png" width="420" alt="Finestra di Flowgorithm con un diagramma di flusso: rettangoli gialli, parallelogrammi verdi e blu, rombi con le uscite True e False">
 
 *Didascalia: un diagramma di Flowgorithm (un programma che fa indovinare un numero segreto). Il rombo con le uscite True e False è una decisione.*
 
-Poche forme, da conoscere:
+Queste sono le forme che userai:
 
 | Forma | A che cosa serve |
 | --- | --- |
@@ -128,49 +132,59 @@ Poche forme, da conoscere:
 | **Parallelogramma** | Mostrare un messaggio o ricevere un dato. |
 | **Rombo** | Una **decisione**: due uscite, vero e falso. |
 
-*Didascalia: il rombo è la forma che ci interessa, perché è una porta logica disegnata.*
+*Didascalia: il rombo è la forma che ci interessa di più. Come una porta logica, guarda una condizione e fa seguire una strada se è vera e un'altra se è falsa.*
 
-🧪 **Da frase a diagramma.** Nel modello semplificato dell'esercizio, «il Wi-Fi si accende se la modalità aereo non è attiva **e** il router risponde». Si disegna con **due rombi in fila**: il primo chiede «la modalità aereo è spenta?»; se la risposta è sì, passa al secondo, «il router risponde?»; solo se anche questa è sì, il diagramma arriva a «Wi-Fi acceso». È un esempio inventato: i telefoni reali possono comportarsi diversamente.
+🧪 **Da frase a diagramma.** Nel modello semplificato dell'esercizio, la frase è: «il Wi-Fi si accende se la modalità aereo non è attiva **e** il router risponde». La disegni con **due rombi uno dopo l'altro**:
 
-Due decisioni **in fila** lavorano come un **AND**: bisogna superarle tutte e due. Due strade diverse che portano allo stesso risultato lavorano come un **OR**.
+1. Il primo rombo chiede: «la modalità aereo è spenta?». Se la risposta è no, il Wi-Fi resta spento.
+2. Se la risposta è sì, il diagramma passa al secondo rombo, che chiede: «il router risponde?». Se la risposta è no, il Wi-Fi resta spento.
+3. Solo se anche questa risposta è sì, il diagramma arriva al rettangolo «Wi-Fi acceso».
+
+È un esempio inventato: i telefoni reali possono comportarsi diversamente.
+
+Due decisioni **una dopo l'altra** si comportano come un **AND**: per arrivare al risultato bisogna rispondere sì a tutte e due. Due strade diverse che portano allo stesso risultato si comportano come un **OR**: basta che una delle due strade abbia la risposta sì.
 
 <img src="Allegati/flowgorithm-and-or.svg" alt="Due diagrammi di flusso: AND richiede due risposte sì in sequenza; OR raggiunge il risultato se almeno una strada ha risposta sì" width="100%">
 
 *Didascalia: in un diagramma di flusso le domande guidano il percorso; non sono porte fisiche, ma possono esprimere condizioni AND e OR. Schema originale per questa dispensa.*
 
 ✏️ **Disegna (5 min).** Su un foglio disegna il diagramma di flusso del Wi-Fi con due rombi. Poi disegnane un altro per «suona l'allarme se la porta **o** la finestra è aperta»: quanti rombi servono? Dove si incontrano le due strade?
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Wi-Fi: ovale Inizio, rombo «la modalità aereo è spenta?», rombo «il router risponde?», rettangolo «Wi-Fi acceso», ovale Fine. Con una risposta no, in uno qualsiasi dei due rombi, il Wi-Fi resta spento. Allarme: servono due rombi, «la porta è aperta?» e «la finestra è aperta?». Se la risposta al primo è sì, l'allarme suona. Se è no, si passa al secondo, e se la risposta è sì suona. Le due strade con la risposta sì si incontrano nello stesso rettangolo «suona l'allarme».
+</details>
 
-🛠️ **In classe.** Il docente mostra Flowgorithm e prova a disegnare insieme a voi la decisione del Wi-Fi. Se il programma non è disponibile, basta il foglio: **l'assaggio non entra nella verifica**.
+🛠️ **In classe.** Il docente mostra Flowgorithm e disegna insieme a voi la decisione del Wi-Fi. Se il programma non è disponibile, basta il foglio: **l'assaggio non entra nella verifica**.
 
 <details>
 <summary>🃏 <b>Che cos'è un diagramma di flusso?</b></summary>
-Un disegno che racconta i passi di un'azione, con forme collegate da frecce.
+È un disegno che racconta i passi di un'azione, con forme collegate da frecce.
 </details>
 <details>
 <summary>🃏 <b>Che cosa rappresenta il rombo?</b></summary>
 Una decisione, con due uscite: vero e falso.
 </details>
 <details>
-<summary>🃏 <b>Quale porta logica ricordano due rombi in fila?</b></summary>
-L'AND: bisogna superarli tutti e due.
+<summary>🃏 <b>Quale porta logica ricordano due rombi uno dopo l'altro?</b></summary>
+L'AND: per arrivare al risultato bisogna rispondere sì a tutti e due.
 </details>
 
 ## ✏️ Metti alla prova
 
 1. **Dal tuo telefono (✅, 3 min).** Elenca i quattro lavori del sistema operativo e per ciascuno fai un esempio dal tuo telefono.
-2. **La staffetta (✅, 2 min).** Scrivi da memoria i cinque passaggi del boot, in ordine. Controlla poi con la dispensa S2.
+2. **La sequenza di avvio (✅, 2 min).** Scrivi da memoria i cinque passaggi del boot, in ordine. Poi controlla con la dispensa S2.
 3. **Tabelle (✅, 4 min).** Scrivi le tabelle di NOT, AND e OR in una sola volta, partendo dalla riga 00.
 4. **Costruisci (✅, 3 min).** Con sole NAND, disegna un NOT e un AND. Quante NAND ti servono in tutto?
 5. **Somma (✅, 3 min).** Somma `1 + 1` in binario scrivendo S e C. Poi fai `0110 + 0011` in colonna.
-6. **Quattro righe, tre porte (🔍, 5 min).** Una porta ha un ingresso A, uno B e un'uscita che vale 1 solo quando A e B sono diversi. Come si chiama? Costruiscila con porte note e verifica con la tabella.
-7. **Il bug (🔍, 4 min).** Un PC mostra il messaggio «sistema operativo non trovato». Quale gradino della staffetta si è interrotto, e come lo capisci?
+6. **Quattro righe, tre porte (🔍, 5 min).** Una porta ha un ingresso A, un ingresso B e un'uscita. L'uscita vale 1 solo quando A e B sono diversi. Come si chiama questa porta? Costruiscila con porte note (AND, OR, NOT) e controlla con la tabella di verità.
+7. **Il bug (🔍, 4 min).** Un PC mostra il messaggio «sistema operativo non trovato». Quale passaggio dell'avvio si è interrotto, e come lo capisci?
 8. **Spiega a un compagno (🔍, 4 min).** Perché basta un solo tipo di porta, la NAND, per costruire tutti i circuiti? Spiegalo a voce senza guardare gli appunti.
 
-**🚪 Uscita.** Scrivi su un foglietto: 1) un gradino del bimestre che ti è chiaro; 2) uno che vuoi ripassare; 3) una domanda per il docente.
+**🚪 Uscita.** Scrivi su un foglietto: 1) un gradino del bimestre che ti è chiaro; 2) un gradino che vuoi ripassare; 3) una domanda per il docente.
 
 ## 🔗 Dove andiamo
 
-Nella [S5](%28STU%29%201CI%20nov-dic%20S5%20-%20XOR%20e%20la%20somma.md) hai visto un circuito che somma. Qui hai rimesso insieme tutto. La prossima settimana c'è la verifica: ti diciamo come è fatta, che cosa portare e come leggere gli errori. A gennaio l'idea del rombo tornerà protagonista, perché un **algoritmo** è proprio un diagramma di decisioni.
+Nella [S5](%28STU%29%201CI%20nov-dic%20S5%20-%20XOR%20e%20la%20somma.md) hai visto un circuito che somma. In questa dispensa hai rimesso insieme tutto il bimestre. La prossima settimana c'è la verifica: ti spiegheremo come è fatta, che cosa portare e come leggere gli errori. A gennaio il rombo tornerà importante, perché un **algoritmo** è l'elenco dei passi per risolvere un problema, e si può disegnare proprio come un diagramma di decisioni.
 
 ## 📚 Fonti e risorse
 

@@ -23,9 +23,11 @@ Alla fine saprai leggere un IPv6, riconoscere due scritture dello stesso indiriz
 
 Un indirizzo IPv4 ha 32 bit (lo abbiamo visto in S3 di sett-ott). Con 32 bit ci sono 2^32 = 4 294 967 296 indirizzi: circa **4,3 miliardi**.
 
-Non tutti questi valori sono assegnabili come indirizzi pubblici: esistono blocchi privati, riservati e destinazioni speciali. Nel **2011 si esaurisce la riserva centrale IANA** dei blocchi IPv4 da distribuire agli enti regionali. Non significa che gli indirizzi già assegnati smettano di funzionare: significa che non si possono continuare a distribuire nuovi blocchi come prima.
+Non tutti questi 4,3 miliardi di valori si possono usare come indirizzi pubblici: una parte è riservata agli indirizzi privati e ad altri usi speciali.
 
-**IANA** (*Internet Assigned Numbers Authority*) è l'ente che distribuisce i grandi blocchi di indirizzi. Come un ufficio che assegna i numeri civici ai comuni: quando finiscono i numeri, il comune nuovo non ne riceve altri.
+**IANA** (*Internet Assigned Numbers Authority*) è l'ente che custodisce tutti gli indirizzi IPv4 e ne distribuisce i grandi blocchi agli enti regionali, che poi li passano ai fornitori di Internet. Funziona come un ufficio che distribuisce blocchi di numeri di telefono ai gestori: quando i blocchi finiscono, i gestori che arrivano dopo non ne ricevono altri. L'analogia vale per la distribuzione dei blocchi nuovi; non vale per i numeri già in uso, che continuano a funzionare.
+
+Nel **2011 la riserva centrale di IANA si esaurisce**: IANA non ha più blocchi IPv4 da distribuire agli enti regionali. Gli indirizzi già assegnati continuano a funzionare. Cambia solo che chi ha bisogno di indirizzi nuovi non li trova più disponibili come prima.
 
 ✏️ **Prevedi (1 min).** Otto miliardi di persone, ognuna con tre dispositivi connessi. Bastano 4,3 miliardi di indirizzi IPv4? Scrivi la risposta prima di proseguire.
 
@@ -46,11 +48,11 @@ Distribuisce i grandi blocchi di indirizzi IP agli enti che li assegnano.
 ### 🔍 Il NAT tiene in vita IPv4
 #fatto👍 
 
-**NAT** (*Network Address Translation*, traduzione degli indirizzi) permette, nel caso domestico più comune, di condividere un IPv4 pubblico fra dispositivi con indirizzi privati. È il meccanismo già incontrato a settembre-ottobre.
+**NAT** (*Network Address Translation*, traduzione degli indirizzi) è il meccanismo che permette a più dispositivi con indirizzi privati di usare lo stesso IPv4 pubblico. Nel caso domestico più comune lo fa il router di casa. Lo abbiamo già incontrato a settembre-ottobre.
 
-🧪 Il telefono `192.168.1.25` chiede una pagina web. Il router cambia l'indirizzo di partenza in quello pubblico, per esempio `203.0.113.7` (valore inventato), e ricorda chi ha chiesto che cosa. Quando la risposta torna, la rimette al telefono giusto.
+🧪 Il telefono `192.168.1.25` chiede una pagina web. Il router sostituisce l'indirizzo di partenza del telefono con quello pubblico del router, per esempio `203.0.113.7` (valore inventato), e annota quale dispositivo ha fatto quale richiesta. Quando la risposta torna, il router guarda l'annotazione e la consegna al telefono giusto.
 
-⚠️ Il NAT riduce la richiesta di indirizzi pubblici, ma non allarga lo spazio IPv4: mantiene associazioni per le comunicazioni in corso e può complicare i collegamenti avviati dall'esterno. IPv6 affronta invece la scarsità aumentando i bit dell'indirizzo. Le due versioni convivono: un programma e la rete devono supportare quella usata.
+⚠️ Il NAT riduce il numero di indirizzi pubblici necessari, ma non crea nuovi indirizzi: lo spazio IPv4 resta di 4,3 miliardi. Inoltre il router ricorda solo le comunicazioni iniziate dai dispositivi interni; per questo un collegamento iniziato da un computer esterno verso un dispositivo interno è più difficile da realizzare. IPv6 affronta la scarsità in un altro modo: usa indirizzi con più bit. IPv4 e IPv6 convivono: perché una comunicazione usi IPv6, la rete e il programma devono supportarlo entrambi.
 
 <details>
 <summary>🃏 <b>Che cosa fa il NAT?</b></summary>
@@ -68,7 +70,7 @@ Nel 1995 l'IETF, il gruppo che scrive gli standard di Internet, pubblica la prim
 
 Una **RFC** (*Request for Comments*) è un documento tecnico della serie usata per pubblicare specifiche e altri testi di Internet; non tutte le RFC sono standard.
 
-Il 6 giugno 2012 avviene il *World IPv6 Launch*: grandi fornitori attivano IPv6 in modo permanente. Da allora il meme «IPv6 arriverà l'anno prossimo» fa sorridere, ma convive con IPv4: oggi vanno avanti insieme.
+Il 6 giugno 2012 avviene il *World IPv6 Launch*: grandi fornitori attivano IPv6 in modo permanente. Per anni in rete circolava la battuta «IPv6 arriverà l'anno prossimo», perché l'adozione era lenta. Oggi IPv6 c'è davvero, ma non ha sostituito IPv4: le due versioni vengono usate insieme.
 
 <details>
 <summary>🃏 <b>Perché IPv6 si chiama così?</b></summary>
@@ -87,13 +89,13 @@ Se non ha abbastanza IPv4 pubblici per i propri dispositivi, una rete può condi
 ### ✅ 128 bit in otto gruppi
 #fatto👍 
 
-IPv6 usa **128 bit**. Il numero di indirizzi è 2^128: un numero con 39 cifre, circa 3,4 × 10^38.
+Un indirizzo IPv6 è lungo **128 bit**. Gli indirizzi possibili sono quindi 2^128: un numero con 39 cifre, circa 3,4 × 10^38.
 
-Per scriverlo si usano **otto gruppi** di 16 bit. Ogni gruppo si scrive in **esadecimale**: un sistema a 16 cifre (0-9, poi a-f). Una cifra esadecimale vale 4 bit: `f` vale 15, cioè `1111` in binario.
+Scrivere 128 cifre binarie sarebbe impraticabile. Per questo l'indirizzo si divide in **otto gruppi** di 16 bit, separati da due punti. Ogni gruppo si scrive in **esadecimale**, un sistema di numerazione con 16 cifre: da 0 a 9, poi da a a f (dove `a` vale 10 e `f` vale 15). Una cifra esadecimale rappresenta 4 bit: per esempio `f` vale 15, cioè `1111` in binario.
 
-🧪 `2001:0db8:0000:0000:0000:0000:0000:0001`: otto gruppi, separati da due punti.
+🧪 `2001:0db8:0000:0000:0000:0000:0000:0001` contiene otto gruppi separati da due punti. Ogni gruppo ha quattro cifre esadecimali.
 
-⚙️ Quattro cifre esadecimali fanno un gruppo di 16 bit. Otto gruppi fanno 128 bit.
+⚙️ Quattro cifre esadecimali sono 4 × 4 = 16 bit, cioè un gruppo. Otto gruppi sono 8 × 16 = 128 bit, cioè l'indirizzo intero.
 
 <details>
 <summary>🃏 <b>Quanti bit ha un indirizzo IPv6?</b></summary>
@@ -107,24 +109,24 @@ Per scriverlo si usano **otto gruppi** di 16 bit. Ogni gruppo si scrive in **esa
 ### ✅ Compressione con ::
 #fatto👍 
 
-Otto gruppi sono lunghi da scrivere. Due regole lo accorciano:
+Otto gruppi sono lunghi da scrivere. Due regole permettono di accorciare l'indirizzo senza cambiarne il valore:
 
-1. Togli gli zeri iniziali di ogni gruppo: `0db8` diventa `db8`, `0000` diventa `0`.
-2. Una sola sequenza di gruppi tutti a zero si sostituisce con `::`.
+1. Si tolgono gli zeri iniziali di ogni gruppo: `0db8` diventa `db8` e `0000` diventa `0`.
+2. Una sequenza di gruppi tutti a zero, uno dopo l'altro, si sostituisce con `::`.
 
-**Per una scrittura uniforme e più corta** si comprime la sequenza più lunga; a parità si sceglie la prima da sinistra. Un solo gruppo `0` si lascia scritto. Sono regole della forma raccomandata: altre scritture possono comunque rappresentare lo stesso indirizzo.
+Se ci sono più sequenze di gruppi a zero, la forma raccomandata comprime la più lunga; se hanno la stessa lunghezza, comprime la prima da sinistra. Un singolo gruppo `0` isolato si lascia scritto. Anche altre scritture possono rappresentare lo stesso indirizzo; queste regole servono a scriverlo sempre nello stesso modo.
 
-⚠️ Togli soltanto gli zeri **iniziali**: `0042` → `42`, ma `4020` resta `4020`. Cancellare lo zero interno cambia il numero.
+⚠️ Si tolgono soltanto gli zeri **iniziali**: `0042` diventa `42`, ma `4020` resta `4020`. Cancellare uno zero in mezzo o in fondo cambierebbe il numero.
 
-🧪 `2001:0db8:0000:0000:0000:0000:0000:0001` → `2001:db8:0:0:0:0:0:1` → `2001:db8::1`
+🧪 Partiamo da `2001:0db8:0000:0000:0000:0000:0000:0001`. Con la regola 1 otteniamo `2001:db8:0:0:0:0:0:1`. Con la regola 2 sostituiamo i cinque gruppi `0` consecutivi e otteniamo `2001:db8::1`.
 
-Nell'ultimo passaggio `::` vale cinque gruppi a zero: otto gruppi meno i tre che restano (`2001`, `db8`, `1`).
+Per ritrovare quanti zeri nasconde `::` si conta: nell'indirizzo ci devono essere otto gruppi, ne restano scritti tre (`2001`, `db8`, `1`), quindi `::` sostituisce 8 − 3 = 5 gruppi a zero.
 
 <img src="Allegati/s1-ipv6-otto-caselle.svg" width="740" alt="Un indirizzo in otto caselle: 2001, 0db8, cinque gruppi 0000, 0042. I cinque gruppi zero diventano un solo simbolo doppio due punti: 2001:db8::42.">
 
-*Comprimere è chiudere alcune caselle, non eliminarne i bit: espandendo devono tornare sempre otto gruppi.*
+*Comprimere non elimina bit: il simbolo `::` sta al posto dei gruppi a zero. Quando si espande l'indirizzo, si devono sempre ottenere otto gruppi.*
 
-<u>I due punti doppi `::` si usano una sola volta in tutto l'indirizzo.</u>
+<u>In un indirizzo IPv6 si può scrivere il simbolo `::` una sola volta.</u>
 
 <details>
 <summary>🃏 <b>Che cosa sostituisce il simbolo ::?</b></summary>
@@ -139,9 +141,9 @@ Una sola volta in tutto l'indirizzo.
 ### 🔍 Perché :: si usa una sola volta
 #fatto👍 
 
-Immagina un indirizzo `2001:db8::1::5`. Ci sono quattro gruppi scritti e quattro gruppi di zeri da distribuire. Il primo `::` potrebbe avere 1 zero e il secondo 3; oppure 2 e 2; oppure 3 e 1. Non si sa quale sia giusto.
+Immagina di trovare l'indirizzo `2001:db8::1::5`. Sono scritti quattro gruppi (`2001`, `db8`, `1`, `5`), quindi mancano quattro gruppi per arrivare a otto. Questi quattro gruppi a zero vanno divisi fra i due `::`. Il primo `::` potrebbe sostituirne 1 e il secondo 3; oppure 2 e 2; oppure 3 e 1. Chi legge non ha modo di sapere quale divisione è giusta, e ogni divisione darebbe un indirizzo diverso.
 
-⚠️ Per questo il protocollo vieta un secondo `::`: l'indirizzo deve essere **univoco**, cioè avere una sola lettura possibile.
+⚠️ Per questo il protocollo vieta un secondo `::`. L'indirizzo deve essere **univoco**: deve avere una sola lettura possibile.
 
 <details>
 <summary>🃏 <b>Perché non si può scrivere 2001:db8::1::5?</b></summary>
@@ -185,15 +187,15 @@ La forma più corta è <code>2001:db8::42</code>: restano tre gruppi espliciti, 
 ### ✅ Il prefisso separa rete e host
 #fatto👍 
 
-Come in IPv4, il **prefisso** dice quanti bit sono di rete. In IPv6 la rete locale tipica ha prefisso **/64**: i primi 64 bit identificano la rete, gli altri 64 identificano l'interfaccia.
+Come in IPv4, il **prefisso** indica quanti bit iniziali dell'indirizzo identificano la rete; i bit restanti identificano il singolo dispositivo dentro quella rete. In IPv6 la rete locale tipica ha prefisso **/64**: i primi 64 bit identificano la rete e gli altri 64 bit identificano l'interfaccia (la scheda di rete del dispositivo).
 
-🧪 `2001:db8:4f2a:17::/64` indica la rete che inizia con `2001:db8:4f2a:17`. L'indirizzo `2001:db8:4f2a:17:5c1e:9d3b:7a20:4e81` appartiene a quella rete.
+🧪 `2001:db8:4f2a:17::/64` indica la rete i cui indirizzi iniziano con i quattro gruppi `2001:db8:4f2a:17`. L'indirizzo `2001:db8:4f2a:17:5c1e:9d3b:7a20:4e81` appartiene a quella rete, perché i suoi primi quattro gruppi sono uguali.
 
 <img src="Allegati/IPv6-address-structure-en.svg" width="640" alt="Struttura generale di un indirizzo IPv6 unicast">
 
 *Struttura generale di un indirizzo IPv6 unicast: prima il prefisso di rete, poi l'identificatore dell'interfaccia.*
 
-Un operatore (ISP) di solito assegna un blocco più grande (per esempio un prefisso `/48` o `/56`), e la rete di casa ne prende un `/64`. Sono valori tipici, non regole fisse.
+Un operatore (ISP, cioè il fornitore di Internet) di solito assegna a un cliente un blocco più grande, per esempio un prefisso `/48` o `/56`. La rete di casa ne prende una parte con prefisso `/64`. Sono valori tipici, non regole fisse.
 
 <details>
 <summary>🃏 <b>Quanti bit ha il prefisso di una rete locale tipica?</b></summary>
@@ -206,9 +208,9 @@ I primi 64 bit, cioè i primi quattro gruppi: 2001, db8, 4f2a e 17.
 
 ### 🔍 Perché /64 per la rete locale
 
-Con /64 restano 64 bit per le interfacce. È una scelta standard: lascia spazio a tantissimi dispositivi, e permette ai dispositivi di costruirsi da soli il proprio indirizzo partendo dal prefisso. È la prassi comune, non un obbligo dell'intero protocollo.
+Con /64 restano 64 bit per identificare le interfacce, quindi in una rete locale c'è posto per un numero enorme di dispositivi. Inoltre un dispositivo può costruirsi da solo i suoi 64 bit finali e unirli al prefisso della rete, senza che qualcuno li assegni a mano. Questa è la prassi comune; non è un obbligo del protocollo.
 
-⚠️ `/64` non vuol dire «64 host». Vuol dire 64 bit di rete. Gli indirizzi disponibili in una rete /64 sono 2^64, circa 18 miliardi di miliardi.
+⚠️ `/64` non vuol dire «64 host»: vuol dire che 64 bit sono di rete. Gli indirizzi disponibili in una rete /64 sono 2^64, circa 18 miliardi di miliardi.
 
 <details>
 <summary>🃏 <b>Quanti indirizzi ci sono in una rete /64?</b></summary>
@@ -217,9 +219,9 @@ Con /64 restano 64 bit per le interfacce. È una scelta standard: lascia spazio 
 
 ### 🤓 Quanto spazio aggiunge IPv6
 
-Il confronto utile non è «quattro volte gli indirizzi»: passare da 32 a 128 bit moltiplica le possibilità per **2^96**, perché ogni bit aggiunto raddoppia lo spazio.
+Passare da 32 a 128 bit non vuol dire avere quattro volte gli indirizzi. Ogni bit aggiunto raddoppia il numero di indirizzi possibili. Si aggiungono 96 bit (128 − 32), quindi lo spazio si moltiplica per **2^96**.
 
-Nel blocco `2000::/3`, usato per le normali assegnazioni globali unicast, sono fissati 3 bit su 128: comprende **un ottavo** dello spazio totale. Vi stanno `2^(64 − 3) = 2^61` prefissi `/64`. È un'enorme disponibilità, non una promessa di risorse infinite: anche in IPv6 occorre pianificare le assegnazioni. Gli altri blocchi comprendono anche usi speciali, non sono tutti una riserva libera.
+Nel blocco `2000::/3`, usato per le normali assegnazioni globali unicast, i primi 3 bit dell'indirizzo sono fissi e gli altri 125 possono variare. Con 3 bit esistono 2^3 = 8 combinazioni, e il blocco ne usa una: comprende quindi **un ottavo** dello spazio totale. Dentro il blocco, dei 64 bit di rete 3 sono già fissati: ne restano 61 liberi di variare, quindi ci stanno `2^61` reti `/64`. È una disponibilità enorme, ma non infinita: anche in IPv6 le assegnazioni vanno pianificate. Gli altri blocchi comprendono anche usi speciali: non sono tutti una riserva libera.
 
 <img src="Allegati/xkcd-865-nanobots.png" width="740" height="251" alt="Vignetta Nanobots di xkcd: una battuta sulle dimensioni dello spazio di indirizzamento IPv6.">
 
@@ -246,21 +248,21 @@ Rete <code>2001:db8:4f2a:17::/64</code>. I primi quattro gruppi (<code>2001:db8:
 
 ## 🧭 Tre tipi di indirizzo
 
-Un'interfaccia può avere più indirizzi IPv6 con compiti diversi. Le prime cifre aiutano a riconoscerli: un indirizzo per comunicare oltre la rete locale, uno valido solo sul collegamento e indirizzi di gruppo. **Avere IPv6 non implica avere già un indirizzo globale o una connessione Internet funzionante.**
+Un'interfaccia può avere più indirizzi IPv6 insieme, ciascuno con un compito diverso. Dalle prime cifre di un indirizzo si capisce di che tipo è. I tre tipi che vediamo servono a: comunicare oltre la rete locale (globale unicast), comunicare solo sul collegamento locale (link-local) e parlare a un gruppo di dispositivi (multicast). **Avere IPv6 non significa avere già un indirizzo globale o una connessione a Internet che funziona.**
 
 ### ✅ Globale unicast: l'indirizzo pubblico
 
-**Unicast** indica una singola interfaccia. Un indirizzo **globale unicast** è destinato alla comunicazione oltre il collegamento locale, anche su Internet. Le normali assegnazioni attuali sono nel blocco `2000::/3`, riconoscibile dall'iniziale `2` o `3`. Il blocco contiene anche eccezioni riservate, come quello dei nostri esempi.
+**Unicast** significa che l'indirizzo identifica una sola interfaccia. Un indirizzo **globale unicast** serve a comunicare oltre il collegamento locale, anche su Internet. Le normali assegnazioni attuali stanno nel blocco `2000::/3`: gli indirizzi iniziano con `2` o con `3`. Dentro questo blocco ci sono anche eccezioni riservate, come quella dei nostri esempi.
 
-**Che cosa ci fa davvero il tuo dispositivo:**
-- **Navigare:** se rete e servizio supportano IPv6, il dispositivo può usarlo per raggiungere il server; altrimenti può usare IPv4, se disponibile.
-- **Ospitare un servizio:** un server può avere un proprio indirizzo globale senza condividere quello del router tramite NAT. Ma deve esistere una rotta e il **firewall**, cioè il filtro del traffico, deve consentire la comunicazione.
+**Che cosa fa davvero il tuo dispositivo con un indirizzo globale:**
+- **Navigare:** se la rete e il servizio supportano IPv6, il dispositivo usa IPv6 per raggiungere il server; altrimenti può usare IPv4, se disponibile.
+- **Ospitare un servizio:** un server può avere un proprio indirizzo globale, senza condividere quello del router tramite NAT. Però, perché i client lo raggiungano, devono esistere i percorsi (le rotte) che portano fino a lui, e il **firewall**, cioè il filtro del traffico, deve lasciare passare la comunicazione.
 
-<u>Un indirizzo globale non è un permesso d'ingresso: indirizzamento, instradamento e filtri sono tre cose diverse.</u>
+<u>Avere un indirizzo globale non basta per essere raggiungibili da Internet: serve anche una rotta fino al dispositivo, e il firewall deve permettere il traffico.</u> Indirizzamento, instradamento e filtri sono tre cose diverse.
 
-🧪 `2001:db8::1` ha la forma usata per gli esempi globali unicast, ma **non è un indirizzo pubblico operativo**: la RFC 3849 riserva `2001:db8::/32` alla documentazione. È una scelta degli standard tecnici, non una legge.
+🧪 `2001:db8::1` ha la forma di un indirizzo globale unicast, ma **non è un indirizzo pubblico operativo**: la RFC 3849 riserva `2001:db8::/32` alla documentazione. È una scelta degli standard tecnici, non una legge.
 
-Come un numero di telefono internazionale: è unico nel mondo, ma da solo non dice in quale città si trova la persona; servono i router per instradare la chiamata.
+Un indirizzo globale è come un numero di telefono internazionale: è unico nel mondo, ma il numero da solo non porta la chiamata a destinazione; servono le centrali telefoniche, che per Internet sono i router. L'analogia non dice che un numero può essere bloccato da chi lo riceve: in IPv6 lo fa il firewall.
 
 <details>
 <summary>🃏 <b>Che cosa vuol dire globale unicast?</b></summary>
@@ -269,17 +271,17 @@ Un indirizzo per una singola interfaccia, destinato alla comunicazione globale; 
 
 ### ✅ Link-local fe80::/10: solo sul cavo
 
-Un indirizzo **link-local** vale solo sullo stesso collegamento: per esempio i dispositivi della stessa LAN, anche attraverso switch o un punto di accesso Wi-Fi. **I router non inoltrano pacchetti con indirizzi link-local verso altri collegamenti**, nemmeno verso un'altra LAN della stessa azienda. Un'interfaccia IPv6 ne configura normalmente uno anche senza accesso a Internet. Il blocco è `fe80::/10`.
+Un indirizzo **link-local** vale solo sullo stesso collegamento: per esempio i dispositivi della stessa LAN, anche se sono collegati attraverso switch o un punto di accesso Wi-Fi. **I router non inoltrano i pacchetti con indirizzi link-local verso altri collegamenti**, nemmeno verso un'altra LAN della stessa azienda. Un'interfaccia IPv6 ne configura normalmente uno anche senza accesso a Internet. Il blocco è `fe80::/10`.
 
-Questo indirizzo non lo digiti quasi mai a mano: i dispositivi lo usano **dietro le quinte** ancora prima di avere Internet funzionante.
+Questo indirizzo non lo scrivi quasi mai a mano: i dispositivi lo usano **dietro le quinte**, prima ancora di avere un collegamento a Internet funzionante.
 
-**Che cosa ci fa davvero il tuo dispositivo:**
-- **Chiedere «chi è il router?» (Gateway predefinito):** appena ti colleghi al Wi-Fi, il PC non ha ancora il suo indirizzo globale. Usa il suo `fe80::...` per parlare con il router di casa (che ha anche lui un `fe80::...`). Se controlli `ipconfig` sul PC, vedrai che il **Gateway predefinito** IPv6 è quasi sempre un indirizzo `fe80::...`!
-- **Comunicare con un vicino:** due PC sullo stesso collegamento possono usare indirizzi link-local anche senza Internet, purché il servizio e i filtri lo permettano. Lo stesso valore può comparire su collegamenti diversi: nei comandi può quindi servire anche indicare l'interfaccia, per esempio il suffisso di zona visto in `fe80::1%12` su Windows.
+**Che cosa fa davvero il tuo dispositivo con un link-local:**
+- **Trovare il router:** appena ti colleghi al Wi-Fi, il PC non ha ancora un indirizzo globale. Usa il suo indirizzo `fe80::...` per parlare con il router di casa, che ha a sua volta un indirizzo `fe80::...`. Se esegui `ipconfig` sul PC, vedrai che il **Gateway predefinito** IPv6 (il router a cui il PC manda il traffico diretto fuori dalla rete locale) è quasi sempre un indirizzo `fe80::...`.
+- **Comunicare con un vicino:** due PC sullo stesso collegamento possono scambiarsi dati con indirizzi link-local anche senza Internet, purché il servizio e i filtri lo permettano. Lo stesso indirizzo link-local può comparire su collegamenti diversi, perché vale solo dentro ciascuno. Per questo, in alcuni comandi, bisogna indicare anche quale interfaccia usare: su Windows si scrive un suffisso dopo il simbolo `%`, come in `fe80::1%12`, dove `12` è il numero dell'interfaccia.
 
-🧪 `fe80::211:22ff:fe33:4455` è un esempio inventato. È come chiamare un compagno solo per nome: funziona finché siete nella stessa aula, ma fuori dall'aula non basta più.
+🧪 `fe80::211:22ff:fe33:4455` è un esempio inventato. Funziona come chiamare un compagno solo per nome: se siete nella stessa aula, il nome basta; fuori dall'aula non basta più, perché nessuno sa a quale compagno ti riferisci.
 
-⚠️ `fe80` non è un indirizzo «privato» come `192.168`: `192.168` può attraversare più router interni di un'azienda, mentre `fe80` non supera nemmeno il primo router.
+⚠️ `fe80` non è un indirizzo «privato» come `192.168`. Un indirizzo `192.168` può passare attraverso più router interni di un'azienda. Un indirizzo `fe80` non passa nemmeno oltre il primo router.
 
 <details>
 <summary>🃏 <b>Dove vale un indirizzo link-local, e dove lo vedi spesso su un PC?</b></summary>
@@ -292,15 +294,15 @@ Quelli che iniziano con un valore da fe80 a febf.
 
 ### 🔍 Multicast: un gruppo, non tutta Internet
 
-**Multicast** significa inviare a un **gruppo di interfacce**, non a una singola destinazione. Il blocco è `ff00::/8`. IPv4 ha sia multicast sia **broadcast** (invio a tutti sul collegamento); <u>IPv6 non ha indirizzi broadcast e usa gruppi multicast per le funzioni che lo richiedono</u>.
+**Multicast** significa inviare un messaggio a un **gruppo di interfacce**, non a una sola destinazione. Il blocco è `ff00::/8`. IPv4 ha sia il multicast sia il **broadcast**, cioè l'invio a tutti i dispositivi del collegamento. <u>IPv6 non ha indirizzi broadcast: quando serve parlare a più dispositivi, usa gruppi multicast.</u>
 
-**Che cosa ci fa davvero il tuo dispositivo:**
-- **Parlare a tutti i nodi locali:** `ff02::1` identifica quel gruppo. Il `2` in `ff02` indica l'ambito del collegamento: il router non porta il messaggio su un'altra rete.
-- **Cercare i router locali:** `ff02::2` identifica soltanto i router del collegamento. Il dispositivo può usarlo per chiedere informazioni di configurazione; i dettagli si vedranno più avanti.
+**Che cosa fa davvero il tuo dispositivo con il multicast:**
+- **Parlare a tutti i dispositivi locali:** `ff02::1` è il gruppo che contiene tutti i dispositivi del collegamento. Il `2` in `ff02` indica l'ambito «collegamento locale»: il router non porta il messaggio su un'altra rete.
+- **Cercare i router locali:** `ff02::2` è il gruppo che contiene soltanto i router del collegamento. Il dispositivo lo usa per chiedere ai router le informazioni di configurazione; i dettagli si vedranno più avanti.
 
 <img src="Allegati/s1-ipv6-ambiti.svg" width="740" alt="Due reti locali separate da un router: fe80 e ff02 restano nella prima LAN; un indirizzo globale può raggiungere l'altra rete solo se ci sono rotte e filtri permissivi.">
 
-*Non basta leggere «IPv6»: tipo e ambito dicono quali comunicazioni sono possibili. Un gruppo locale non diventa globale perché il router ha Internet.*
+*Non basta leggere «IPv6»: il tipo e l'ambito di un indirizzo dicono quali comunicazioni sono possibili. Un gruppo multicast locale non diventa globale solo perché il router è collegato a Internet.*
 
 <details>
 <summary>🃏 <b>Che cos'è ff02::1, e che differenza c'è con ff02::2?</b></summary>
@@ -311,15 +313,15 @@ Quelli che iniziano con un valore da fe80 a febf.
 Il multicast (blocco <code>ff00::/8</code>), che permette di parlare solo al gruppo interessato.
 </details>
 
-🧠 **Riferimento reale:** nelle proprietà di rete del tuo dispositivo puoi trovare un link-local anche quando manca l'accesso a Internet. È coerente: quel valore serve al collegamento locale, non dimostra che il provider offra connettività IPv6.
+🧠 **Riferimento reale:** nelle proprietà di rete del tuo dispositivo puoi trovare un indirizzo link-local anche quando manca l'accesso a Internet. È normale: quell'indirizzo serve solo per il collegamento locale e non dimostra che il provider offra IPv6.
 
 ### 🤓 Loopback e unique local
 
-`::1` è il **loopback**: il dispositivo parla con se stesso, esattamente come `127.0.0.1` in IPv4 (utile per provare un programma di rete sul proprio PC anche senza Wi-Fi).
+`::1` è il **loopback**: il dispositivo parla con se stesso, proprio come `127.0.0.1` in IPv4. È utile per provare un programma di rete sul proprio PC anche senza Wi-Fi.
 
-Gli **unique local** appartengono a `fc00::/7`; quelli assegnati localmente iniziano con `fd` (`fd00::/8`). Sono destinati all'uso interno e possono attraversare router interni, ma non sono destinati all'instradamento sulla rete Internet pubblica.
+Gli **unique local** appartengono al blocco `fc00::/7`; quelli assegnati localmente iniziano con `fd` (`fd00::/8`). Sono pensati per l'uso interno di una rete: possono passare attraverso i router interni, ma non devono essere instradati su Internet.
 
-Esiste infine l'**anycast**: più interfacce in luoghi diversi condividono un indirizzo; il routing sceglie quale raggiungere secondo i propri percorsi, non necessariamente secondo la distanza geografica.
+Esiste infine l'**anycast**: lo stesso indirizzo è assegnato a più interfacce in luoghi diversi. Quando un dispositivo scrive a quell'indirizzo, il routing consegna il pacchetto a una sola di quelle interfacce, scelta in base ai percorsi della rete. Non è detto che sia la più vicina in chilometri.
 
 <details>
 <summary>🃏 <b>🤓 Che cosa indica ::1?</b></summary>
