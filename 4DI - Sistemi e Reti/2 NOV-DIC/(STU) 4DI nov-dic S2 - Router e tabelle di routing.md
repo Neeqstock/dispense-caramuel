@@ -324,9 +324,9 @@ Quella con il prefisso più lungo, cioè la più stretta.
 256, perché restano 8 bit liberi (2^8).
 </details>
 
-🎮 **Il centralino dei pacchetti:** inserisci una destinazione e avanza fra confronto, scelta e consegna. Aggiungi o togli la rotta di riepilogo `/16`, oppure togli la predefinita: la destinazione non cambia, ma possono cambiare le informazioni disponibili a R.
+🎮 **Il centralino dei pacchetti:** scegli un indirizzo e premi «Passo» tre volte: vedrai quali righe lo contengono, quale vince e dove esce il pacchetto. Prova a togliere la riga «tutto il resto»: per alcuni indirizzi non c'è più nessuna strada.
 
-<iframe src="Allegati/s2-scelta-rotta.html" title="Scelta della rotta: prefissi corrispondenti, riga più specifica e prossimo passo" width="100%" height="1350" style="border:0;max-width:760px" loading="lazy"></iframe>
+<iframe src="Allegati/s2-scelta-rotta.html" title="Scelta della rotta: righe che contengono l'indirizzo, riga più precisa e uscita" width="100%" height="900" style="border:0;max-width:760px" loading="lazy"></iframe>
 
 🎮 [Apri il centralino dei pacchetti](https://neeqstock.github.io/dispense-caramuel/4DI%20-%20Sistemi%20e%20Reti/2%20NOV-DIC/Allegati/s2-scelta-rotta.html) — confronta `172.20.2.9`, `172.20.4.10`, `203.0.113.1` e `8.8.8.8`.
 
