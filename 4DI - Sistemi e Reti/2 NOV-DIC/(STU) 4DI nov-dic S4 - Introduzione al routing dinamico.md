@@ -61,9 +61,9 @@ Perché A confronta i costi totali dei due percorsi: passando da B il totale è 
 
 Supponiamo che i router abbiano **solo rotte statiche scritte a mano**, senza rotte di riserva e senza sistemi automatici di controllo. Per raggiungere la LAN, la tabella di A indica **B** come prossimo passo; quella di B indica **C**.
 
-<iframe src="Allegati/s4-rotte-statiche-guasto.html" title="Un pacchetto e un guasto con rotte statiche" width="100%" height="820" style="border:0;max-width:640px" loading="lazy"></iframe>
+<iframe src="Allegati/s4-rotte-statiche-guasto.html" title="Un pacchetto e un guasto con rotte statiche" width="100%" height="1100" style="border:0;max-width:640px" loading="lazy"></iframe>
 
-🎮 **Prova:** invia il pacchetto, interrompi B–C e invialo di nuovo. Osserva le tabelle e il collegamento A–C. [Apri la visualizzazione a pagina intera](https://neeqstock.github.io/dispense-caramuel/4DI%20-%20Sistemi%20e%20Reti/2%20NOV-DIC/Allegati/s4-rotte-statiche-guasto.html).
+🎮 **Prova:** segui il pulsante: invia il pacchetto, interrompi B–C e invialo di nuovo. [Apri la visualizzazione a pagina intera](https://neeqstock.github.io/dispense-caramuel/4DI%20-%20Sistemi%20e%20Reti/2%20NOV-DIC/Allegati/s4-rotte-statiche-guasto.html).
 
 Quando B–C si guasta, **B se ne accorge**: il collegamento guasto è suo e non può più usarlo. **A, invece, vede ancora funzionare A–B** e continua a mandare i pacchetti a B. B non ha un'altra rotta configurata per la LAN e li scarta. Il collegamento A–C funziona, ma A non ha una rotta configurata che lo usi.
 

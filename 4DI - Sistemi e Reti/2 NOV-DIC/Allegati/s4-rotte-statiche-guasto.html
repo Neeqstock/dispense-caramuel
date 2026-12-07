@@ -12,85 +12,80 @@
   h1 { margin: 0; font-size: 1.3rem; }
   p { margin: 6px 0; }
   .intro { color: #48566b; }
-  .map { margin: 10px 0; padding: 4px; background: #fff; border: 2px solid #d5dadc; border-radius: 15px; }
+  .map { max-width: 340px; margin: 10px auto; padding: 4px; background: #fff; border: 2px solid #d5dadc; border-radius: 15px; }
   svg { display: block; width: 100%; height: auto; }
   svg text { fill: #263345; font-family: system-ui, sans-serif; }
   .link { fill: none; stroke: #658476; stroke-width: 5; stroke-linecap: round; }
   .link.down { stroke: #a63e47; stroke-dasharray: 9 7; }
   .router { stroke: #465368; stroke-width: 2.5; stroke-linejoin: round; }
-  .routes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .route { padding: 8px 10px; border: 2px solid #d5dadc; border-radius: 10px; background: #f7f9fc; }
-  .route strong { display: block; }
-  .route code { font-size: .9em; overflow-wrap: anywhere; }
+  .routes { padding: 8px 10px; border: 2px solid #d5dadc; border-radius: 10px; background: #f7f9fc; }
+  .routes p { margin: 2px 0; }
+  .routes code { overflow-wrap: anywhere; }
   .controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
   button { min-height: 44px; padding: 8px 12px; border: 2px solid #687386; border-radius: 9px; color: inherit; background: #edf2fb; font: 600 1rem system-ui, sans-serif; cursor: pointer; }
   button.primary { background: #dcefdc; }
   button:disabled { opacity: .55; cursor: default; }
   :focus-visible { outline: 3px solid #325ba0; outline-offset: 3px; }
-  #message { min-height: 4.5em; padding: 9px 12px; border-left: 4px solid #6888b6; border-radius: 7px; background: #edf2fb; }
+  #message { padding: 9px 12px; border-left: 4px solid #6888b6; border-radius: 7px; background: #edf2fb; }
   .note { font-size: .88rem; color: #48566b; }
   @media (max-width: 420px) {
     body { padding: 10px; font-size: 15px; }
-    .routes { grid-template-columns: 1fr; }
-    .route strong { display: inline; }
-    #message { min-height: 5em; }
   }
 </style>
 </head>
 <body>
 <main>
   <h1>Un guasto, due rotte statiche</h1>
-  <p class="intro">Il pallino è un pacchetto diretto alla LAN di Pavia. Prova a inviarlo prima e dopo il guasto.</p>
+  <p class="intro">Il pallino è un pacchetto diretto alla LAN di Pavia. Seguilo prima e dopo un guasto.</p>
   <div class="map">
-    <svg viewBox="0 0 600 265" role="img" aria-labelledby="map-title map-desc">
+    <svg viewBox="0 0 420 420" role="img" aria-labelledby="map-title map-desc">
       <title id="map-title">Tre router e un percorso alternativo</title>
       <desc id="map-desc">A è collegato a B e a C; B è collegato a C. La LAN di destinazione si trova dietro C. Tutti i collegamenti funzionano.</desc>
-      <path class="link" d="M92 130 L300 65"/>
-      <path id="bc" class="link" d="M300 65 L505 130"/>
-      <path class="link" d="M92 130 Q290 275 505 130"/>
-      <path class="link" d="M505 130 L561 205"/>
+      <path class="link" d="M105 75 L105 255"/>
+      <path id="bc" class="link" d="M105 255 L310 255"/>
+      <path class="link" d="M105 75 L310 255"/>
+      <path class="link" d="M310 255 L310 365"/>
       <g id="fault" hidden aria-hidden="true">
-        <circle cx="404" cy="98" r="15" fill="#fffdf8" stroke="#a63e47" stroke-width="2"/>
-        <path d="M398 92 L410 104 M410 92 L398 104" stroke="#a63e47" stroke-width="3"/>
-        <text x="404" y="130" text-anchor="middle" font-size="17" font-weight="700">guasto</text>
+        <circle cx="207" cy="255" r="15" fill="#fffdf8" stroke="#a63e47" stroke-width="2"/>
+        <path d="M201 249 L213 261 M213 249 L201 261" stroke="#a63e47" stroke-width="3"/>
+        <text x="207" y="290" text-anchor="middle" font-size="17" font-weight="700">guasto</text>
       </g>
-      <text x="300" y="228" text-anchor="middle" font-size="17">A–C funziona</text>
+      <text x="286" y="142" text-anchor="middle" font-size="17">A–C funziona</text>
       <g class="router">
-        <rect x="64" y="108" width="56" height="44" rx="12" fill="#dbeaf8" transform="rotate(-2 92 130)"/>
-        <rect x="272" y="43" width="56" height="44" rx="12" fill="#e1edce" transform="rotate(2 300 65)"/>
-        <rect x="477" y="108" width="56" height="44" rx="12" fill="#eaddf4" transform="rotate(-2 505 130)"/>
-        <rect x="530" y="186" width="62" height="40" rx="8" fill="#f3e7d0"/>
+        <rect x="77" y="53" width="56" height="44" rx="12" fill="#dbeaf8" transform="rotate(-2 105 75)"/>
+        <rect x="77" y="233" width="56" height="44" rx="12" fill="#e1edce" transform="rotate(2 105 255)"/>
+        <rect x="282" y="233" width="56" height="44" rx="12" fill="#eaddf4" transform="rotate(-2 310 255)"/>
+        <rect x="278" y="345" width="64" height="40" rx="8" fill="#f3e7d0"/>
       </g>
       <g text-anchor="middle" font-weight="700" font-size="23">
-        <text x="92" y="138">A</text><text x="300" y="73">B</text><text x="505" y="138">C</text>
-        <text x="561" y="213" font-size="17">LAN</text>
+        <text x="105" y="83">A</text><text x="105" y="263">B</text><text x="310" y="263">C</text>
+        <text x="310" y="373" font-size="17">LAN</text>
       </g>
       <g text-anchor="middle" font-size="16">
-        <text x="92" y="176">Vigevano</text><text x="300" y="109">Mortara</text><text x="505" y="176">Pavia</text>
+        <text x="105" y="35">Vigevano</text><text x="105" y="300">Mortara</text><text x="350" y="260" text-anchor="start">Pavia</text>
       </g>
-      <text id="dropped" x="300" y="25" text-anchor="middle" font-size="17" font-weight="700" hidden>scartato!</text>
+      <text id="dropped" x="105" y="215" text-anchor="middle" font-size="17" font-weight="700" hidden>scartato!</text>
       <circle id="packet" r="9" fill="#e78c2d" stroke="#fff" stroke-width="3" visibility="hidden"/>
     </svg>
   </div>
   <div class="routes" aria-label="Rotte per la LAN di destinazione">
-    <div class="route"><strong>Tabella di A</strong> <code>192.168.30.0/24 → B</code></div>
-    <div class="route"><strong>Tabella di B</strong> <span id="route-b"><code>192.168.30.0/24 → C</code></span></div>
+    <p>Per la LAN <code>192.168.30.0/24</code>:</p>
+    <p><strong>A</strong> invia a <strong>B</strong> · <strong>B</strong> <span id="route-b">invia a C</span></p>
   </div>
+  <p id="message" role="status" aria-live="polite" aria-atomic="true">Tutte le linee funzionano. Dove arriverà il pacchetto?</p>
   <div class="controls">
-    <button id="send" class="primary" type="button" disabled>Invia pacchetto</button>
-    <button id="break" type="button" disabled>Interrompi B–C</button>
-    <button id="reset" type="button" disabled>Ricomincia</button>
+    <button id="action" class="primary" type="button" disabled>Invia pacchetto</button>
+    <button id="reset" type="button" hidden>Ricomincia</button>
   </div>
-  <p id="message" role="status" aria-live="polite" aria-atomic="true">Tutte le linee funzionano. A manda il pacchetto a B; B lo manda a C.</p>
   <p class="note">Modello: rotte statiche senza riserva né controlli automatici. Il pallino rappresenta il viaggio di andata, non la risposta.</p>
   <noscript>Per usare la visualizzazione serve JavaScript. Nel testo della dispensa trovi gli stessi passaggi.</noscript>
 </main>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
-const points = [[92, 130], [300, 65], [505, 130], [561, 205]];
+const points = [[105, 75], [105, 255], [310, 255], [310, 365]];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let broken = false;
+let phase = 'before';
 let animation = 0;
 
 function showPacket(point) {
@@ -99,45 +94,53 @@ function showPacket(point) {
   $('packet').setAttribute('visibility', 'visible');
 }
 
-function setBusy(busy) {
-  $('send').disabled = busy;
-  $('break').disabled = busy || broken;
+function controls(busy = false) {
+  const labels = {
+    before: 'Invia pacchetto',
+    break: 'Interrompi B–C',
+    after: 'Invia di nuovo',
+    done: 'Ricomincia'
+  };
+  $('action').textContent = labels[phase];
+  $('action').disabled = busy;
+  $('reset').hidden = phase === 'before' || phase === 'done';
 }
 
 function reset() {
   animation++;
-  broken = false;
+  phase = 'before';
   $('bc').classList.remove('down');
   $('fault').setAttribute('hidden', '');
   $('dropped').setAttribute('hidden', '');
   $('packet').setAttribute('visibility', 'hidden');
-  $('route-b').innerHTML = '<code>192.168.30.0/24 → C</code>';
+  $('route-b').textContent = 'invia a C';
   $('map-desc').textContent = 'A è collegato a B e a C; B è collegato a C. La LAN di destinazione si trova dietro C. Tutti i collegamenti funzionano.';
-  $('message').textContent = 'Tutte le linee funzionano. A manda il pacchetto a B; B lo manda a C.';
-  setBusy(false);
+  $('message').textContent = 'Tutte le linee funzionano. Dove arriverà il pacchetto?';
+  controls();
 }
 
-$('break').addEventListener('click', () => {
-  broken = true;
+function breakLink() {
+  phase = 'after';
   $('bc').classList.add('down');
   $('fault').removeAttribute('hidden');
   $('packet').setAttribute('visibility', 'hidden');
   $('dropped').setAttribute('hidden', '');
-  $('route-b').textContent = 'Nessuna rotta utilizzabile verso la LAN';
+  $('route-b').textContent = 'non ha più una rotta utilizzabile';
   $('map-desc').textContent = 'Il collegamento B–C è guasto. A–B e A–C funzionano ancora; la LAN si trova dietro C.';
-  $('message').textContent = 'B rileva il guasto a B–C e non può più usare la sua rotta. A vede ancora funzionare A–B e continua a scegliere B.';
-  setBusy(false);
-});
+  $('message').textContent = 'B rileva il guasto. A vede ancora funzionare A–B e continua a scegliere B.';
+  controls();
+}
 
-$('send').addEventListener('click', () => {
+function sendPacket() {
   const run = ++animation;
+  const broken = phase === 'after';
   const last = broken ? 1 : 3;
   const messages = [
     'A consulta la sua tabella e manda il pacchetto a B.',
     'B consulta la sua tabella e manda il pacchetto a C.',
     'C consegna il pacchetto alla LAN collegata direttamente.'
   ];
-  setBusy(true);
+  controls(true);
   $('dropped').setAttribute('hidden', '');
   showPacket(points[0]);
 
@@ -147,9 +150,10 @@ $('send').addEventListener('click', () => {
       $('packet').setAttribute('visibility', 'hidden');
       if (broken) $('dropped').removeAttribute('hidden');
       $('message').textContent = broken
-        ? 'Il pacchetto arriva a B e viene scartato: B non ha una rotta utilizzabile. A–C funziona, ma A non ha una rotta configurata che lo usi.'
-        : 'Il pacchetto è arrivato alla LAN: A lo ha passato a B, poi B a C.';
-      setBusy(false);
+        ? 'B scarta il pacchetto: non ha una rotta utilizzabile. A–C funziona, ma A non ha una rotta che lo usi.'
+        : 'Il pacchetto arriva alla LAN passando da A, B e C. Ora interrompi B–C.';
+      phase = broken ? 'done' : 'break';
+      controls();
       return;
     }
     $('message').textContent = messages[index];
@@ -172,10 +176,17 @@ $('send').addEventListener('click', () => {
     requestAnimationFrame(frame);
   }
   travel(0);
-});
+}
 
-$('reset').addEventListener('click', reset);
-$('reset').disabled = false;
+$('action').addEventListener('click', () => {
+  if (phase === 'break') breakLink();
+  else if (phase === 'done') reset();
+  else sendPacket();
+});
+$('reset').addEventListener('click', () => {
+  reset();
+  $('action').focus();
+});
 reset();
 </script>
 </body>
