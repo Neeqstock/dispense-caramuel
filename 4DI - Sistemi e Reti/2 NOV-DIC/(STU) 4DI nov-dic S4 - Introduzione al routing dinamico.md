@@ -59,11 +59,13 @@ Perché A confronta i costi totali dei due percorsi: passando da B il totale è 
 
 ### ✅ Che cosa manca alle rotte statiche
 
-Supponiamo che i router abbiano **solo rotte statiche scritte a mano**, senza rotte di riserva e senza sistemi automatici di controllo. La tabella di A contiene la riga «`192.168.30.0/24` → B». La tabella di B contiene la riga «`192.168.30.0/24` → C». Dopo la caduta di B–C succede questo:
+Supponiamo che i router abbiano **solo rotte statiche scritte a mano**, senza rotte di riserva e senza sistemi automatici di controllo. Per raggiungere la LAN, la tabella di A indica **B** come prossimo passo; quella di B indica **C**.
 
-1. **B si accorge** che il proprio collegamento con C non funziona e non può più usarlo.
-2. **A continua a vedere funzionare il collegamento A–B**. Questo non gli dice nulla su B–C, perché B–C non è un collegamento di A.
-3. A continua a consegnare a B i pacchetti per la LAN. B non ha più una rotta utilizzabile verso la LAN e **scarta i pacchetti**, anche se il collegamento A–C è ancora disponibile.
+<iframe src="Allegati/s4-rotte-statiche-guasto.html" title="Un pacchetto e un guasto con rotte statiche" width="100%" height="820" style="border:0;max-width:640px" loading="lazy"></iframe>
+
+🎮 **Prova:** invia il pacchetto, interrompi B–C e invialo di nuovo. Osserva le tabelle e il collegamento A–C. [Apri la visualizzazione a pagina intera](https://neeqstock.github.io/dispense-caramuel/4DI%20-%20Sistemi%20e%20Reti/2%20NOV-DIC/Allegati/s4-rotte-statiche-guasto.html).
+
+Quando B–C si guasta, **B se ne accorge**: il collegamento guasto è suo e non può più usarlo. **A, invece, vede ancora funzionare A–B** e continua a mandare i pacchetti a B. B non ha un'altra rotta configurata per la LAN e li scarta. Il collegamento A–C funziona, ma A non ha una rotta configurata che lo usi.
 
 ⚠️ Non è vero che «un router con rotte statiche non si accorge dei guasti»: si accorge dei guasti ai propri collegamenti. Il limite è un altro: <u>un router con sole rotte statiche non scopre da solo un nuovo percorso quando la rete cambia.</u> Esistono configurazioni statiche con rotte di riserva e controlli automatici. Qui le abbiamo escluse per mettere in evidenza il problema.
 
