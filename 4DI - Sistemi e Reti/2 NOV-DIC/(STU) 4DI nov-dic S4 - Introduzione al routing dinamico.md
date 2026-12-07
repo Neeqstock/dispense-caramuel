@@ -4,7 +4,7 @@
 
 **4DI · Novembre-Dicembre · S4 · Teoria**
 
-⏱️ **Tempo di studio: circa 40 minuti**, comprese le attività brevi. ✅ essenziale: 25 min. 🔍 per capire fino in fondo: 15 min. 🤓 facoltativo. Nessun compito a casa obbligatorio.
+⏱️ **Tempo di studio: circa 45 minuti**, comprese le attività brevi. ✅ essenziale: 30 min. 🔍 per capire fino in fondo: 15 min. 🤓 facoltativo. Nessun compito a casa obbligatorio.
 
 > **Legenda:** ✅ da sapere · 🔍 per capire fino in fondo · 🤓 facoltativo · 🧪 esempio · ⚠️ errore comune · 🧠 da ricordare · ✏️ da fare · 🃏 flashcard · 🎮 interazione · 🗺️ mappa
 
@@ -97,13 +97,13 @@ Ecco come A costruisce la propria rotta **prima del guasto**. A riceve due annun
 | B annuncia: «LAN, costo 2»; il collegamento A–B costa 1 | Passando da B: **1 + 2 = 3** |
 | A confronta 5 e 3 e preferisce 3 | A inserisce nella tabella **LAN → B, costo 3** |
 
+<iframe src="Allegati/s4-annunci-routing.html?metodo=distance" title="Distance Vector: annunci e calcolo delle distanze" width="100%" height="850" style="border:0;max-width:640px" loading="lazy"></iframe>
+
+🎮 **Prova:** premi «Prossimo passo» e segui i messaggi fino al guasto e alla nuova rotta. Il pallino rappresenta un messaggio di routing. [Apri Distance Vector a pagina intera](https://neeqstock.github.io/dispense-caramuel/4DI%20-%20Sistemi%20e%20Reti/2%20NOV-DIC/Allegati/s4-annunci-routing.html?metodo=distance).
+
 <u>Per calcolare il costo passando da un vicino, il router somma il costo del collegamento fino a quel vicino e la distanza che il vicino annuncia.</u>
 
 Il **next hop** è il mittente dell'annuncio che A ha scelto: A sceglie B perché è B a offrirgli il costo 3, quindi consegna a B i pacchetti per la LAN. A non ha bisogno di sapere come B arrivi alla LAN, né che B passi da C: gli basta sapere che B offre quel costo.
-
-<img src="Allegati/s4-messaggi-routing.svg" alt="Confronto: nel Distance Vector B comunica ad A la distanza 2 dalla LAN e A aggiunge il costo 1 per arrivare a B; nel Link State B annuncia i propri collegamenti A costo 1 e C costo 2, da diffondere per costruire la mappa." width="740">
-
-*Il contenuto dei messaggi cambia: nel Distance Vector il messaggio dice «quanto dista la destinazione», nel Link State dice «quali collegamenti ho». I pacchetti degli utenti sono un'altra cosa.*
 
 ✏️ **Completa il calcolo (2 min).** Un altro vicino, D, annuncia la stessa LAN con costo 4, e il collegamento A–D costa 2. Completa la frase «passando da D il costo è …». Poi rispondi: A deve sostituire la rotta di costo 3 che passa da B?
 
@@ -121,7 +121,7 @@ B annuncia una destinazione e la distanza da lui. Se l'offerta conviene, A somma
 
 Dopo il guasto B–C, la tabella di A contiene ancora **LAN → B, costo 3**. Questa riga è vera prima del guasto ma ormai è un'informazione vecchia: A sta decidendo con una notizia che non è più valida, finché non ne riceve una nuova.
 
-Vediamo una sequenza possibile degli annunci. Facciamo un'ipotesi: B non accetta da A l'offerta per una strada che A ha imparato proprio da B.
+Nella visualizzazione precedente puoi seguire una sequenza possibile degli annunci. Facciamo un'ipotesi: B non accetta da A l'offerta per una strada che A ha imparato proprio da B.
 
 | Passo | Informazione nuova | Effetto |
 |---|---|---|
@@ -155,6 +155,8 @@ Impedisce che B scelga A per una destinazione che A raggiunge passando proprio d
 
 Nel **Link State** ogni router descrive i propri collegamenti e i loro costi, e manda questa descrizione a tutti gli altri router. Gli annunci vengono **diffusi**: un router che riceve un annuncio lo inoltra ai propri vicini, e così via, finché l'annuncio arriva a tutti i router del dominio. Il **dominio** è la parte di rete che i router considerano insieme, per esempio la rete di un'azienda. Non è la mappa di tutta Internet.
 
+La differenza rispetto a Distance Vector sta nella **notizia**. Prima B diceva ad A: «da me la LAN costa 2». Ora B dice: «sono collegato ad A con costo 1 e a C con costo 2». A raccoglie anche gli annunci degli altri router, ricostruisce la rete e calcola da sé come raggiungere la LAN.
+
 Prima del guasto, gli annunci del nostro esempio sono questi:
 
 | Chi origina l'annuncio | Contenuto sui collegamenti fra router |
@@ -170,6 +172,10 @@ Ogni router esegue poi tre operazioni:
 1. **Raccoglie gli annunci** e con quelli ricostruisce la mappa: router, collegamenti e reti.
 2. **Calcola i percorsi partendo da sé stesso**. Per esempio A confronta il percorso A–C, costo 5, con il percorso A–B–C, costo 3.
 3. **Ricava il primo passo** di ogni percorso scelto e aggiorna la propria tabella. Per A, la riga diventa LAN → B.
+
+<iframe src="Allegati/s4-annunci-routing.html?metodo=link" title="Link State: diffusione degli annunci e costruzione della mappa" width="100%" height="850" style="border:0;max-width:640px" loading="lazy"></iframe>
+
+🎮 **Prova:** segui un annuncio di C inoltrato da B e osserva la mappa di A prima e dopo il guasto. [Apri Link State a pagina intera](https://neeqstock.github.io/dispense-caramuel/4DI%20-%20Sistemi%20e%20Reti/2%20NOV-DIC/Allegati/s4-annunci-routing.html?metodo=link).
 
 <u>Quando tutti i router hanno ricevuto tutti gli annunci, hanno la stessa mappa ma non la stessa tabella.</u> Ogni router calcola i percorsi partendo da sé stesso: A parte da A, B parte da B, quindi i loro next hop possono essere diversi.
 
@@ -188,6 +194,8 @@ Perché ogni router calcola i percorsi partendo da sé stesso. Prima del guasto,
 ### 🔍 Il guasto cambia la mappa
 
 Quando B e C si accorgono che il loro collegamento è caduto, ciascuno manda un nuovo annuncio. Per esempio B annuncia ora **«ho soltanto il collegamento con A, costo 1»**: rispetto all'annuncio precedente non c'è più il collegamento con C.
+
+Puoi rivedere il guasto negli ultimi passi della visualizzazione Link State qui sopra.
 
 1. A riceve il nuovo annuncio e toglie il collegamento B–C dalla propria mappa.
 2. Il percorso A–B–C ora non esiste più. A ricalcola e sceglie il percorso **A–C, costo 5**.
@@ -216,6 +224,10 @@ Usa il Link State: ogni router calcola i percorsi dalle informazioni sui collega
 ### ✅ Informazioni diverse, stessa destinazione
 
 Dopo la caduta di B–C, i tre metodi lavorano con informazioni diverse, ma A deve arrivare alla stessa destinazione, la LAN.
+
+<img src="Allegati/s4-messaggi-routing.svg" alt="Confronto: nel Distance Vector B comunica ad A la distanza 2 dalla LAN e A aggiunge il costo 1 per raggiungere B; nel Link State B annuncia i propri collegamenti A costo 1 e C costo 2, da diffondere per costruire la mappa." width="740">
+
+*Nel Distance Vector il messaggio dice «quanto dista la destinazione»; nel Link State dice «quali collegamenti ho». I pacchetti degli utenti sono un'altra cosa.*
 
 | Aspetto | Statico del nostro caso | Distance Vector | Link State |
 |---|---|---|---|
@@ -270,7 +282,7 @@ Metti alla prova le tue scelte di instradamento: completa le rotte e verifica se
 - [RFC 1058, §2 e §2.2](https://www.rfc-editor.org/rfc/rfc1058.html#section-2): principio Distance Vector e problemi del passaparola; §2.2.1 per split horizon e poison reverse. Documento di consultazione, non da studiare integralmente.
 - [RFC 2328, §1.1](https://www.rfc-editor.org/rfc/rfc2328.html#section-1.1): panoramica Link State, diffusione degli annunci e calcolo dei percorsi in OSPF; [appendice C.3](https://www.rfc-editor.org/rfc/rfc2328.html#appendix-C.3) per il costo configurabile delle interfacce.
 - Foto [Router Cisco 1900 series](https://commons.wikimedia.org/wiki/File:Router_Cisco_1900_series.jpg), **Maraguache**, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), ridimensionata; nessun rapporto con l'azienda immaginaria.
-- Schemi originali per questa dispensa. L'interazione è un modello didattico, non un'emulazione di RIP o OSPF: una sola LAN osservata, collegamenti bidirezionali, rete inizialmente stabile, rilevamento locale immediato al clic, consegna ordinata dei messaggi e poison reverse nel Distance Vector.
+- Schemi e visualizzazioni originali per questa dispensa. Le sequenze sono modelli didattici, non emulazioni complete di RIP o OSPF. Il simulatore finale osserva una sola LAN, con collegamenti bidirezionali, rete inizialmente stabile, rilevamento locale immediato al clic, consegna ordinata dei messaggi e poison reverse nel Distance Vector.
 
 ---
 

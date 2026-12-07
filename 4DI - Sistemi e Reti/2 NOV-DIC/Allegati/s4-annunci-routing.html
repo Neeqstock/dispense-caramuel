@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Come viaggiano gli annunci di routing</title>
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none; }
+  body { margin: 0; padding: 12px; background: #fffdf8; color: #263345; font: 16px/1.4 system-ui, sans-serif; }
+  main { max-width: 610px; margin: auto; }
+  h1 { margin: 0; font-size: 1.25rem; }
+  p { margin: 5px 0; }
+  .intro, .note { color: #48566b; font-size: .9rem; }
+  .map { margin: 8px 0; padding: 4px; background: #fff; border: 2px solid #d5dadc; border-radius: 14px; }
+  svg { display: block; width: 100%; height: auto; }
+  svg text { fill: #263345; font-family: system-ui, sans-serif; }
+  .link { fill: none; stroke: #658476; stroke-width: 4; stroke-linecap: round; }
+  .link.down { stroke: #a63e47; stroke-dasharray: 8 6; }
+  .router { stroke: #465368; stroke-width: 2; stroke-linejoin: round; }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .card { padding: 7px 10px; border: 2px solid #d5dadc; border-radius: 10px; background: #f7f9fc; }
+  .card strong { display: block; }
+  .knowledge { margin-top: 8px; background: #f0f5e9; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
+  button { min-height: 44px; padding: 8px 12px; border: 2px solid #687386; border-radius: 9px; color: inherit; background: #edf2fb; font: 600 1rem system-ui, sans-serif; cursor: pointer; }
+  button.primary { background: #dcefdc; }
+  button:disabled { opacity: .55; cursor: default; }
+  :focus-visible { outline: 3px solid #325ba0; outline-offset: 3px; }
+  #message { min-height: 5.5em; padding: 9px 12px; border-left: 4px solid #6888b6; border-radius: 7px; background: #edf2fb; }
+  #count { font-weight: 600; }
+  @media (max-width: 420px) {
+    body { padding: 10px; font-size: 15px; }
+    .cards { grid-template-columns: 1fr; }
+    .card strong { display: inline; }
+    #message { min-height: 6em; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Come viaggiano gli annunci di routing</h1>
+  <p id="intro" class="intro"></p>
+  <div class="map">
+    <svg viewBox="0 0 600 240" role="img" aria-labelledby="map-title map-desc">
+      <title id="map-title">Rete fisica delle tre sedi</title>
+      <desc id="map-desc">A–B costa 1, B–C costa 2 e A–C costa 5. La LAN è collegata a C.</desc>
+      <path class="link" d="M92 135 L300 55"/>
+      <path id="bc" class="link" d="M300 55 L505 135"/>
+      <path class="link" d="M92 135 L505 135"/>
+      <path class="link" d="M505 135 L558 199"/>
+      <g text-anchor="middle" font-size="17" font-weight="600">
+        <text x="185" y="71">1</text><text x="415" y="71">2</text><text x="300" y="160">5</text>
+      </g>
+      <g id="fault" hidden aria-hidden="true">
+        <circle cx="405" cy="96" r="15" fill="#fffdf8" stroke="#a63e47" stroke-width="2"/>
+        <path d="M399 90 L411 102 M411 90 L399 102" stroke="#a63e47" stroke-width="3"/>
+        <text x="405" y="122" text-anchor="middle" font-size="16" font-weight="700">guasto</text>
+      </g>
+      <g class="router">
+        <rect x="64" y="113" width="56" height="44" rx="12" fill="#dbeaf8" transform="rotate(-2 92 135)"/>
+        <rect x="272" y="33" width="56" height="44" rx="12" fill="#e1edce" transform="rotate(2 300 55)"/>
+        <rect x="477" y="113" width="56" height="44" rx="12" fill="#eaddf4" transform="rotate(-2 505 135)"/>
+        <rect x="528" y="180" width="62" height="38" rx="8" fill="#f3e7d0"/>
+      </g>
+      <g text-anchor="middle" font-weight="700" font-size="23">
+        <text x="92" y="143">A</text><text x="300" y="63">B</text><text x="505" y="143">C</text>
+        <text x="559" y="205" font-size="17">LAN</text>
+      </g>
+      <g text-anchor="middle" font-size="15">
+        <text x="92" y="181">Vigevano</text><text x="300" y="101">Mortara</text><text x="505" y="169">Pavia</text>
+      </g>
+      <circle id="packet" r="9" fill="#db8830" stroke="#fff" stroke-width="3" visibility="hidden"/>
+    </svg>
+  </div>
+  <p class="note">Linee: collegamenti fisici · numeri: costi inventati · pallino: <strong>messaggio di routing</strong>, non pacchetto dell'utente.</p>
+  <div class="cards" aria-label="Rotte verso la LAN">
+    <div class="card"><strong>Rotta di A</strong> <span id="route-a"></span></div>
+    <div class="card"><strong>Rotta di B</strong> <span id="route-b"></span></div>
+  </div>
+  <div class="card knowledge"><strong id="knowledge-title"></strong> <span id="knowledge"></span></div>
+  <div class="controls">
+    <button id="next" class="primary" type="button" disabled>Prossimo passo</button>
+    <button id="reset" type="button" disabled>Ricomincia</button>
+    <span id="count"></span>
+  </div>
+  <p id="message" role="status" aria-live="polite" aria-atomic="true"></p>
+  <p class="note">Una possibile sequenza semplificata: i clic non rappresentano tempi reali.</p>
+  <noscript>Per usare la visualizzazione serve JavaScript. I passaggi sono spiegati anche nella dispensa.</noscript>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const points = {A: [92, 135], B: [300, 55], C: [505, 135]};
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const mode = new URLSearchParams(location.search).get('metodo') || 'distance';
+
+const examples = {
+  distance: {
+    title: 'Distance Vector: messaggi e distanze',
+    intro: 'Segui gli annunci che A riceve dai vicini, poi interrompiamo B–C.',
+    knowledgeTitle: 'Annunci ricevuti da A',
+    steps: [
+      {a: 'Non ancora calcolata', b: 'via C · costo 2', knowledge: 'Nessuno, per ora.', text: 'Prima degli annunci, B conosce già la LAN tramite C. A non ha ancora ricevuto le offerte di B e C.'},
+      {from: 'C', to: 'A', a: 'via C · costo 5', b: 'via C · costo 2', knowledge: 'C: LAN costo 0.', text: 'C annuncia ad A «LAN, costo 0». A aggiunge il costo A–C: 5 + 0 = 5, quindi sceglie C.'},
+      {from: 'B', to: 'A', a: 'via B · costo 3', b: 'via C · costo 2', knowledge: 'C: LAN costo 0; B: LAN costo 2.', text: 'B annuncia «LAN, costo 2». A aggiunge il costo A–B: 1 + 2 = 3. È meno di 5, quindi A sceglie B.'},
+      {broken: true, a: 'via B · costo 3 (vecchia)', b: 'Nessuna rotta utilizzabile', knowledge: 'C: LAN costo 0; B: LAN costo 2 (notizia vecchia).', text: 'B–C si guasta. B perde la sua rotta e non usa come alternativa il vecchio annuncio di A, perché quella strada passava proprio da B. A conserva ancora la vecchia rotta.'},
+      {broken: true, from: 'B', to: 'A', a: 'via C · costo 5', b: 'Nessuna rotta utilizzabile', knowledge: 'C: LAN costo 0; B: LAN irraggiungibile.', text: 'B annuncia ad A che la LAN è irraggiungibile da B. A scarta quella offerta e torna a scegliere C: 5 + 0 = 5.'},
+      {broken: true, from: 'A', to: 'B', a: 'via C · costo 5', b: 'via A · costo 6', knowledge: 'C: LAN costo 0; B: LAN irraggiungibile.', text: 'A annuncia a B la sua nuova distanza, 5. B aggiunge il costo B–A: 1 + 5 = 6. Ora B passa da A.'}
+    ]
+  },
+  link: {
+    title: 'Link State: annunci e mappa',
+    intro: 'Segui le notizie sui collegamenti e osserva la mappa che A costruisce.',
+    knowledgeTitle: 'Annunci nella mappa di A',
+    steps: [
+      {a: 'Non ancora calcolata', b: 'via C · costo 2', knowledge: 'Solo A: collegamenti A–B (1) e A–C (5); LAN non ancora nota.', text: 'Seguiamo A mentre raccoglie gli annunci. Per semplicità, B e C conoscono già la rete e la LAN.'},
+      {from: 'B', to: 'A', a: 'Non ancora calcolata', b: 'via C · costo 2', knowledge: 'A: B (1), C (5); B: A (1), C (2); LAN non ancora nota.', text: 'B annuncia ad A i propri collegamenti: «A costo 1, C costo 2». Non gli manda una rotta già pronta.'},
+      {from: 'C', to: 'B', a: 'Non ancora calcolata', b: 'via C · costo 2', knowledge: 'A: B (1), C (5); B: A (1), C (2); LAN non ancora nota.', text: 'C invia a B un annuncio più recente: collegamenti con A e B, e LAN locale. La rete non è cambiata, ma la versione è nuova. A non ha ancora ricevuto questa copia.'},
+      {from: 'B', to: 'A', a: 'via B · costo 3', b: 'via C · costo 2', knowledge: 'Annunci di A, B e C: A–B (1), B–C (2), A–C (5); LAN dietro C.', text: 'B inoltra ad A l’annuncio più recente originato da C. A completa la mappa e calcola: via B costa 1 + 2 = 3, via C costa 5.'},
+      {broken: true, a: 'via B · costo 3 (vecchia)', b: 'via A · costo 6', knowledge: 'A vede ancora la vecchia mappa, con B–C (2).', text: 'B–C si guasta. B rileva il guasto e ricalcola via A. La mappa e la rotta di A sono ancora vecchie.'},
+      {broken: true, from: 'B', to: 'A', a: 'via C · costo 5', b: 'via A · costo 6', knowledge: 'A–B (1), A–C (5); B–C non più utilizzabile; LAN dietro C.', text: 'B annuncia «ho il collegamento con A, non più con C». A aggiorna la mappa e calcola da sé la rotta diretta via C, costo 5.'}
+    ]
+  }
+};
+
+const example = Object.prototype.hasOwnProperty.call(examples, mode) ? examples[mode] : null;
+let index = 0;
+let animation = 0;
+
+function render() {
+  const step = example.steps[index];
+  $('route-a').textContent = step.a;
+  $('route-b').textContent = step.b;
+  $('knowledge').textContent = step.knowledge;
+  $('message').textContent = step.text;
+  $('count').textContent = `Passo ${index + 1} di ${example.steps.length}`;
+  $('next').disabled = index === example.steps.length - 1;
+  $('next').textContent = index === example.steps.length - 1 ? 'Sequenza completata' : 'Prossimo passo';
+  $('bc').classList.toggle('down', Boolean(step.broken));
+  if (step.broken) $('fault').removeAttribute('hidden');
+  else $('fault').setAttribute('hidden', '');
+  $('map-desc').textContent = `A–B costa 1, B–C costa 2 e A–C costa 5. La LAN è collegata a C. ${step.broken ? 'B–C è guasto.' : 'Tutti i collegamenti funzionano.'}`;
+}
+
+function reset() {
+  animation++;
+  index = 0;
+  $('packet').setAttribute('visibility', 'hidden');
+  render();
+}
+
+function advance() {
+  if (index >= example.steps.length - 1) return;
+  const next = example.steps[index + 1];
+  if (!next.from) {
+    index++;
+    render();
+    return;
+  }
+  const run = ++animation;
+  $('next').disabled = true;
+  $('message').textContent = `Messaggio di routing in viaggio: ${next.from} → ${next.to}.`;
+  function finish() {
+    if (run !== animation) return;
+    $('packet').setAttribute('visibility', 'hidden');
+    index++;
+    render();
+  }
+  if (reducedMotion.matches) {
+    finish();
+    return;
+  }
+  const from = points[next.from];
+  const to = points[next.to];
+  let start;
+  function frame(time) {
+    if (run !== animation) return;
+    if (start === undefined) start = time;
+    const progress = Math.min((time - start) / 1000, 1);
+    $('packet').setAttribute('cx', from[0] + (to[0] - from[0]) * progress);
+    $('packet').setAttribute('cy', from[1] + (to[1] - from[1]) * progress);
+    $('packet').setAttribute('visibility', 'visible');
+    if (progress < 1) requestAnimationFrame(frame);
+    else finish();
+  }
+  requestAnimationFrame(frame);
+}
+
+if (example) {
+  document.title = example.title;
+  $('title').textContent = example.title;
+  $('intro').textContent = example.intro;
+  $('knowledge-title').textContent = example.knowledgeTitle + ':';
+  $('reset').disabled = false;
+  $('next').addEventListener('click', advance);
+  $('reset').addEventListener('click', reset);
+  reset();
+} else {
+  $('message').textContent = 'Metodo non riconosciuto. Apri la visualizzazione dal collegamento nella dispensa.';
+}
+</script>
+</body>
+</html>
