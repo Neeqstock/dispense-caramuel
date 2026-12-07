@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distance Vector: la scelta di A</title>
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none; }
+  body { margin: 0; padding: 14px; color: #263345; background: #fffdf8; font: 16px/1.45 system-ui, sans-serif; }
+  main { max-width: 610px; margin: auto; }
+  h1 { font-size: 1.25rem; margin: 0; }
+  h2 { font-size: 1rem; margin: 0 0 4px; }
+  p { margin: 5px 0; }
+  .intro, .note { color: #48566b; font-size: .9rem; }
+  .map, .card { margin: 10px 0; padding: 10px 12px; border: 2px solid #d5dadc; border-radius: 12px; background: #fff; }
+  .map { max-width: 460px; margin: 10px auto; padding: 4px; }
+  svg { display: block; width: 100%; height: auto; }
+  svg text { fill: #263345; font-family: system-ui, sans-serif; }
+  .link { fill: none; stroke: #658476; stroke-width: 4; stroke-linecap: round; }
+  .link.down { stroke: #a63e47; stroke-dasharray: 8 6; }
+  .router { stroke: #465368; stroke-width: 2; stroke-linejoin: round; }
+  .announcement { background: #fff4d8; border-color: #e2c681; }
+  .choice { background: #edf5e6; border-color: #b6d2a4; }
+  .explanation { background: #edf2fb; border-color: #b8c9e6; }
+  .options { display: grid; gap: 6px; }
+  .option { padding: 6px 8px; border: 1px solid #d5dadc; border-radius: 8px; }
+  .option strong { display: block; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+  button { min-height: 44px; padding: 8px 12px; border: 2px solid #687386; border-radius: 9px; color: inherit; background: #edf2fb; font: 600 1rem system-ui, sans-serif; cursor: pointer; }
+  button.primary { background: #dcefdc; }
+  button:disabled { opacity: .55; cursor: default; }
+  :focus-visible { outline: 3px solid #325ba0; outline-offset: 3px; }
+  #count { font-weight: 600; }
+  @media (max-width: 420px) { body { padding: 10px; font-size: 15px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Distance Vector: come sceglie A?</h1>
+  <p class="intro">Destinazione: la LAN <strong>192.168.30.0/24</strong>, collegata a C. Segui gli annunci che arrivano ad A.</p>
+  <div class="controls">
+    <button id="back" type="button" disabled>Indietro</button>
+    <button id="next" class="primary" type="button" disabled>Prossimo passo</button>
+    <button id="reset" type="button" disabled>Ricomincia</button>
+    <span id="count"></span>
+  </div>
+  <div class="map">
+    <svg viewBox="0 0 600 240" role="img" aria-labelledby="map-title map-desc">
+      <title id="map-title">Collegamenti fra A, B, C e la LAN</title>
+      <desc id="map-desc">A–B costa 1, B–C costa 2, A–C costa 5. La LAN è collegata a C. Tutti i collegamenti funzionano.</desc>
+      <path class="link" d="M92 135 L300 55"/>
+      <path id="bc" class="link" d="M300 55 L505 135"/>
+      <path class="link" d="M92 135 L505 135"/>
+      <path class="link" d="M505 135 L558 199"/>
+      <g text-anchor="middle" font-size="17" font-weight="600">
+        <text x="185" y="71">costo 1</text><text x="415" y="71">costo 2</text><text x="300" y="160">costo 5</text>
+      </g>
+      <g id="fault" hidden aria-hidden="true">
+        <circle cx="405" cy="96" r="15" fill="#fffdf8" stroke="#a63e47" stroke-width="2"/>
+        <path d="M399 90 L411 102 M411 90 L399 102" stroke="#a63e47" stroke-width="3"/>
+        <text x="405" y="122" text-anchor="middle" font-size="16" font-weight="700">guasto</text>
+      </g>
+      <g class="router">
+        <rect x="64" y="113" width="56" height="44" rx="12" fill="#dbeaf8"/>
+        <rect x="272" y="33" width="56" height="44" rx="12" fill="#e1edce"/>
+        <rect x="477" y="113" width="56" height="44" rx="12" fill="#eaddf4"/>
+        <rect x="528" y="180" width="62" height="38" rx="8" fill="#f3e7d0"/>
+      </g>
+      <g text-anchor="middle" font-weight="700" font-size="23">
+        <text x="92" y="143">A</text><text x="300" y="63">B</text><text x="505" y="143">C</text>
+        <text x="559" y="205" font-size="17">LAN</text>
+      </g>
+      <circle id="packet" r="9" fill="#db8830" stroke="#fff" stroke-width="3" visibility="hidden"/>
+    </svg>
+  </div>
+  <p class="note">La figura mostra tutta la rete a noi. A, invece, riceve dai vicini i loro costi per la LAN. Il pallino rappresenta un annuncio.</p>
+  <section class="card announcement">
+    <h2 id="event-title">Si parte</h2>
+    <p id="event"></p>
+  </section>
+  <section class="card">
+    <h2>Come A calcola il costo verso la LAN</h2>
+    <p class="note">Costo per arrivare al vicino + costo annunciato dal vicino.</p>
+    <div class="options">
+      <div class="option"><strong>Passando da C</strong><span id="via-c"></span></div>
+      <div class="option"><strong>Passando da B</strong><span id="via-b"></span></div>
+    </div>
+  </section>
+  <section class="card choice">
+    <h2>La rotta scelta da A</h2>
+    <p id="route"></p>
+  </section>
+  <section class="card explanation" role="status" aria-live="polite" aria-atomic="true">
+    <h2>Che cosa succede</h2>
+    <p id="explanation"></p>
+  </section>
+  <p class="note">Modello semplificato: costi inventati, LAN a costo 0 da C. I clic non misurano il tempo reale.</p>
+  <noscript>Per usare la visualizzazione serve JavaScript. I passaggi sono spiegati anche nella dispensa.</noscript>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const points = {A: [92, 135], B: [300, 55], C: [505, 135]};
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const steps = [
+  {
+    title: '1 · Aspettiamo gli annunci',
+    event: 'A non ha ancora ricevuto annunci sulla LAN da B o da C.',
+    c: null, b: null,
+    route: 'A non ha ancora una rotta calcolata in questo esempio.',
+    explanation: 'A conosce i costi per raggiungere i propri vicini: 1 fino a B e 5 fino a C. Gli manca il costo da ciascun vicino alla LAN.',
+    next: 'Ricevi l’annuncio di C'
+  },
+  {
+    title: '2 · C scrive ad A',
+    event: 'C → A: «La LAN, da me, costa 0».',
+    from: 'C', to: 'A', c: 0, b: null,
+    route: 'LAN → C, costo 5.',
+    explanation: 'La LAN è collegata a C. Nel nostro modello il tratto da C alla LAN costa 0. Per A, passando da C, il totale è 5 + 0 = 5.',
+    next: 'Ricevi l’annuncio di B'
+  },
+  {
+    title: '3 · B scrive ad A',
+    event: 'B → A: «La LAN, da me, costa 2».',
+    from: 'B', to: 'A', c: 0, b: 2,
+    route: 'LAN → B, costo 3.',
+    explanation: 'A confronta i due totali: via B costa 3, via C costa 5. A sceglie B come prossimo passo. Il 2 annunciato da B è il costo da B, non da A.',
+    next: 'Interrompi B–C'
+  },
+  {
+    title: '4 · B–C si guasta',
+    event: 'B rileva il guasto; A non ha ancora ricevuto la notizia.',
+    broken: true, c: 0, b: 2, stale: true,
+    route: 'LAN → B, costo 3: la rotta di A è ancora quella vecchia.',
+    explanation: 'B perde la strada diretta verso la LAN. A vede ancora funzionare A–B e continua a usare il vecchio annuncio di B. Per ora B non usa la vecchia rotta di A, perché passava proprio da B.',
+    next: 'Ricevi la notizia da B'
+  },
+  {
+    title: '5 · B avvisa A',
+    event: 'B → A: «Da me la LAN non è raggiungibile».',
+    from: 'B', to: 'A', broken: true, c: 0, b: 'unreachable',
+    route: 'LAN → C, costo 5.',
+    explanation: 'A non può più usare l’offerta di B. Confronta le informazioni rimaste e sceglie C: il costo è ancora 5 + 0 = 5.',
+    next: 'A avvisa B'
+  },
+  {
+    title: '6 · A avvisa B',
+    event: 'A → B: «La LAN, da me, costa 5».',
+    from: 'A', to: 'B', broken: true, c: 0, b: 'unreachable',
+    route: 'LAN → C, costo 5.',
+    explanation: 'B aggiunge il costo per arrivare ad A: 1 + 5 = 6. B sceglie A, quindi il percorso è B → A → C. B non offre questa strada ad A: la strada tornerebbe indietro proprio ad A.',
+    next: null
+  }
+];
+let index = 0;
+let animation = 0;
+
+function option(neighbor, linkCost, announced, stale) {
+  if (announced === null) return `${linkCost} fino a ${neighbor} + costo da ${neighbor} alla LAN: non ancora ricevuto.`;
+  if (announced === 'unreachable') return `Ultimo annuncio di ${neighbor} ricevuto da A: LAN non raggiungibile. A non può scegliere ${neighbor}.`;
+  return `${linkCost} fino a ${neighbor} + ${announced} da ${neighbor} alla LAN = ${linkCost + announced}${stale ? ' (annuncio vecchio)' : ''}.`;
+}
+
+function render() {
+  const step = steps[index];
+  $('event-title').textContent = step.title;
+  $('event').textContent = step.event;
+  $('via-c').textContent = option('C', 5, step.c, false);
+  $('via-b').textContent = option('B', 1, step.b, Boolean(step.stale));
+  $('route').textContent = step.route;
+  $('explanation').textContent = step.explanation;
+  $('count').textContent = `Passo ${index + 1} di ${steps.length}`;
+  $('next').textContent = step.next || 'Sequenza completata';
+  $('next').disabled = !step.next;
+  $('back').disabled = index === 0;
+  $('bc').classList.toggle('down', Boolean(step.broken));
+  if (step.broken) $('fault').removeAttribute('hidden');
+  else $('fault').setAttribute('hidden', '');
+  $('map-desc').textContent = `A–B costa 1, B–C costa 2, A–C costa 5. La LAN è collegata a C. ${step.broken ? 'B–C è guasto.' : 'Tutti i collegamenti funzionano.'}`;
+}
+
+function reset() {
+  animation++;
+  index = 0;
+  $('packet').setAttribute('visibility', 'hidden');
+  $('reset').disabled = false;
+  render();
+}
+
+function advance() {
+  if (index >= steps.length - 1) return;
+  const next = steps[index + 1];
+  if (!next.from) {
+    index++;
+    render();
+    return;
+  }
+  const run = ++animation;
+  $('next').disabled = true;
+  $('back').disabled = true;
+  $('event-title').textContent = 'Annuncio in viaggio';
+  $('event').textContent = next.event;
+  $('explanation').textContent = `${next.from} invia il messaggio a ${next.to}.`;
+  function finish() {
+    if (run !== animation) return;
+    $('packet').setAttribute('visibility', 'hidden');
+    index++;
+    render();
+  }
+  if (reducedMotion.matches) {
+    finish();
+    return;
+  }
+  const from = points[next.from];
+  const to = points[next.to];
+  let start;
+  function frame(time) {
+    if (run !== animation) return;
+    if (start === undefined) start = time;
+    const progress = Math.min((time - start) / 1000, 1);
+    $('packet').setAttribute('cx', from[0] + (to[0] - from[0]) * progress);
+    $('packet').setAttribute('cy', from[1] + (to[1] - from[1]) * progress);
+    $('packet').setAttribute('visibility', 'visible');
+    if (progress < 1) requestAnimationFrame(frame);
+    else finish();
+  }
+  requestAnimationFrame(frame);
+}
+
+$('next').addEventListener('click', advance);
+$('back').addEventListener('click', () => {
+  if (index > 0) {
+    index--;
+    render();
+  }
+});
+$('reset').addEventListener('click', reset);
+reset();
+</script>
+</body>
+</html>

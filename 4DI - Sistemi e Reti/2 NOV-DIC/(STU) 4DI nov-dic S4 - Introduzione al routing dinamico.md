@@ -101,9 +101,9 @@ Ecco come A costruisce la propria rotta **prima del guasto**. A riceve due annun
 | B annuncia: «LAN, costo 2»; il collegamento A–B costa 1 | Passando da B: **1 + 2 = 3** |
 | A confronta 5 e 3 e preferisce 3 | A inserisce nella tabella **LAN → B, costo 3** |
 
-<iframe src="Allegati/s4-annunci-routing.html?metodo=distance" title="Distance Vector: annunci e calcolo delle distanze" width="100%" height="850" style="border:0;max-width:640px" loading="lazy"></iframe>
+<iframe src="Allegati/s4-distance-vector.html" title="Distance Vector: annunci e calcolo delle distanze" width="100%" height="1400" style="border:0;max-width:640px" loading="lazy"></iframe>
 
-🎮 **Prova:** premi «Prossimo passo» e segui i messaggi fino al guasto e alla nuova rotta. Il pallino rappresenta un messaggio di routing. [Apri Distance Vector a pagina intera](https://neeqstock.github.io/dispense-caramuel/4DI%20-%20Sistemi%20e%20Reti/2%20NOV-DIC/Allegati/s4-annunci-routing.html?metodo=distance).
+🎮 **Prova:** segui gli annunci e confronta i due calcoli di A. Poi interrompi B–C e osserva che cosa cambia. [Apri Distance Vector a pagina intera](https://neeqstock.github.io/dispense-caramuel/4DI%20-%20Sistemi%20e%20Reti/2%20NOV-DIC/Allegati/s4-distance-vector.html).
 
 <u>Per calcolare il costo passando da un vicino, il router somma il costo del collegamento fino a quel vicino e la distanza che il vicino annuncia.</u>
 
