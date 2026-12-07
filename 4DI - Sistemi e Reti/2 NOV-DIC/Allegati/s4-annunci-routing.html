@@ -73,7 +73,7 @@
       <circle id="packet" r="9" fill="#db8830" stroke="#fff" stroke-width="3" visibility="hidden"/>
     </svg>
   </div>
-  <p class="note">Linee: collegamenti fisici · numeri: costi inventati · pallino: <strong>messaggio di routing</strong>, non pacchetto dell'utente.</p>
+  <p class="note">I numeri sono costi inventati. Il pallino rappresenta un <strong>messaggio di routing</strong>.</p>
   <div class="cards" aria-label="Rotte verso la LAN">
     <div class="card"><strong>Rotta di A</strong> <span id="route-a"></span></div>
     <div class="card"><strong>Rotta di B</strong> <span id="route-b"></span></div>
@@ -112,11 +112,11 @@ const examples = {
   link: {
     title: 'Link State: annunci e mappa',
     intro: 'Segui le notizie sui collegamenti e osserva la mappa che A costruisce.',
-    knowledgeTitle: 'Annunci nella mappa di A',
+    knowledgeTitle: 'Informazioni disponibili ad A',
     steps: [
       {a: 'Non ancora calcolata', b: 'via C · costo 2', knowledge: 'Solo A: collegamenti A–B (1) e A–C (5); LAN non ancora nota.', text: 'Seguiamo A mentre raccoglie gli annunci. Per semplicità, B e C conoscono già la rete e la LAN.'},
       {from: 'B', to: 'A', a: 'Non ancora calcolata', b: 'via C · costo 2', knowledge: 'A: B (1), C (5); B: A (1), C (2); LAN non ancora nota.', text: 'B annuncia ad A i propri collegamenti: «A costo 1, C costo 2». Non gli manda una rotta già pronta.'},
-      {from: 'C', to: 'B', a: 'Non ancora calcolata', b: 'via C · costo 2', knowledge: 'A: B (1), C (5); B: A (1), C (2); LAN non ancora nota.', text: 'C invia a B un annuncio più recente: collegamenti con A e B, e LAN locale. La rete non è cambiata, ma la versione è nuova. A non ha ancora ricevuto questa copia.'},
+      {from: 'C', to: 'B', a: 'Non ancora calcolata', b: 'via C · costo 2', knowledge: 'A: B (1), C (5); B: A (1), C (2); LAN non ancora nota.', text: 'C invia a B una nuova versione del suo annuncio: collegamenti con A e B, e LAN locale. A non l’ha ancora ricevuta.'},
       {from: 'B', to: 'A', a: 'via B · costo 3', b: 'via C · costo 2', knowledge: 'Annunci di A, B e C: A–B (1), B–C (2), A–C (5); LAN dietro C.', text: 'B inoltra ad A l’annuncio più recente originato da C. A completa la mappa e calcola: via B costa 1 + 2 = 3, via C costa 5.'},
       {broken: true, a: 'via B · costo 3 (vecchia)', b: 'via A · costo 6', knowledge: 'A vede ancora la vecchia mappa, con B–C (2).', text: 'B–C si guasta. B rileva il guasto e ricalcola via A. La mappa e la rotta di A sono ancora vecchie.'},
       {broken: true, from: 'B', to: 'A', a: 'via C · costo 5', b: 'via A · costo 6', knowledge: 'A–B (1), A–C (5); B–C non più utilizzabile; LAN dietro C.', text: 'B annuncia «ho il collegamento con A, non più con C». A aggiorna la mappa e calcola da sé la rotta diretta via C, costo 5.'}
