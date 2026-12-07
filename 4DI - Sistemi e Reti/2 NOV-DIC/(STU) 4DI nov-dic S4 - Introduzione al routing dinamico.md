@@ -8,6 +8,10 @@
 
 > **Legenda:** ✅ da sapere · 🔍 per capire fino in fondo · 🤓 facoltativo · 🧪 esempio · ⚠️ errore comune · 🧠 da ricordare · ✏️ da fare · 🃏 flashcard · 🎮 interazione · 🗺️ mappa
 
+Quando apri un sito dal telefono, i pacchetti attraversano diversi router per raggiungere il server. Se un collegamento della rete si guasta, può esistere un altro percorso: i router devono però scoprirlo e aggiornare le proprie tabelle di routing.
+
+Il **routing dinamico** permette ai router di scambiarsi informazioni sulla rete e di aggiornare automaticamente le rotte quando la rete cambia. Per farlo usano un **protocollo di routing**: un insieme di regole che stabilisce quali messaggi scambiare e come usarli per scegliere le rotte. L'aggiornamento non è istantaneo e non può inventare un percorso se non ne esiste uno funzionante.
+
 ## 🗺️ Mappa
 
 <img src="Allegati/4di-nov-dic-s4-introduzione-al-routing-dinamico-mappa-1.svg" alt="Mappa degli argomenti: routing dinamico" width="100%">
@@ -22,7 +26,11 @@
 
 *Scenario e costi inventati. Le linee rappresentano collegamenti fra router, non necessariamente singoli cavi stesi fra le città.*
 
-Il **costo** è un numero che i router usano per confrontare i percorsi. Per ogni percorso sommano i costi dei collegamenti che attraversa, poi scelgono il percorso con il totale più basso. Il costo non misura chilometri né secondi, e un costo basso non garantisce una velocità maggiore. Per concentrarci sui collegamenti fra le sedi, assegniamo costo **0** al tratto fra C e la sua LAN (*Local Area Network*, rete locale).
+Il **costo** è un numero che il protocollo di routing usa per confrontare i percorsi: non è una quantità di denaro da pagare né una proprietà fisica del cavo. Per esempio, il router A può avere associato il valore **5** alla propria interfaccia verso C. Un'**interfaccia** è il punto di collegamento con una rete, come una porta di rete del router. Il valore è un dato usato dal software del router nei suoi calcoli e può essere comunicato agli altri router nei messaggi di routing.
+
+Da dove arriva il numero? Dipende dal protocollo e dalla configurazione. Per esempio, con **OSPF** (*Open Shortest Path First*) il costo di un'interfaccia può essere impostato da chi gestisce la rete oppure calcolato dal dispositivo in base alla capacità configurata del collegamento: una capacità maggiore può corrispondere a un costo minore. Con **RIP** (*Routing Information Protocol*), invece, si conta il numero di salti fra router. Il costo quindi non è necessariamente una misura della velocità effettiva: un collegamento può essere congestionato anche se ha un costo basso.
+
+Nel nostro modello i costi **1, 2 e 5 sono assegnati per l'esempio**: non indicano velocità o caratteristiche reali delle linee. Per confrontare i percorsi, sommiamo i costi dei collegamenti attraversati e scegliamo il totale più basso. Per concentrarci sui collegamenti fra le sedi, assegniamo costo **0** al tratto fra C e la sua LAN (*Local Area Network*, rete locale).
 
 Da A, per arrivare alla LAN, ci sono due percorsi possibili:
 
@@ -40,6 +48,11 @@ Alle 10:15 il collegamento B–C si interrompe. Gli altri due collegamenti, A–
 *Un router reale in un armadio di rete: il Cisco è l'apparato largo in basso. Nello schema ogni cerchio sostituisce un apparato di questo tipo, non un'intera città. La foto non rappresenta le sedi del caso inventato.*
 
 <details>
+<summary>🃏 <b>Che cos'è il costo di un collegamento nel nostro esempio?</b></summary>
+È un numero associato al collegamento che i router usano per confrontare i percorsi; i valori 1, 2 e 5 sono inventati, non misure di velocità o prezzi.
+</details>
+
+<details>
 <summary>🃏 <b>Perché A preferisce passare da B, pur avendo un collegamento diretto con C?</b></summary>
 Perché A confronta i costi totali dei due percorsi: passando da B il totale è 3, mentre il collegamento diretto con C costa 5. Un percorso con meno collegamenti non ha sempre il costo minore.
 </details>
@@ -54,7 +67,7 @@ Supponiamo che i router abbiano **solo rotte statiche scritte a mano**, senza ro
 
 ⚠️ Non è vero che «un router con rotte statiche non si accorge dei guasti»: si accorge dei guasti ai propri collegamenti. Il limite è un altro: <u>un router con sole rotte statiche non scopre da solo un nuovo percorso quando la rete cambia.</u> Esistono configurazioni statiche con rotte di riserva e controlli automatici. Qui le abbiamo escluse per mettere in evidenza il problema.
 
-Il **routing dinamico** risolve il problema facendo scambiare informazioni ai router. Un **protocollo di routing** è l'insieme di regole che stabilisce quali messaggi i router si scambiano e come li usano per aggiornare le proprie rotte. Vedremo due metodi. Nel **Distance Vector** i router si scambiano le distanze verso le destinazioni. Nel **Link State** i router diffondono lo stato dei propri collegamenti.
+Il routing dinamico affronta questo problema facendo scambiare informazioni ai router. Vedremo due metodi. Nel **Distance Vector** i router si scambiano le distanze verso le destinazioni. Nel **Link State** i router diffondono lo stato dei propri collegamenti.
 
 ✏️ **Trova l'errore (2 min).** Uno studente scrive: «A sa subito che B–C è rotto, perché A è vicino a B». Correggi la frase: scrivi che cosa A può osservare da solo e che cosa invece deve venire a sapere da qualcun altro.
 
@@ -125,7 +138,7 @@ Perché la strada di A passava proprio da B. Se B scegliesse A, i pacchetti torn
 
 ### 🤓 RIP e la protezione dal passaparola circolare
 
-**RIP**, *Routing Information Protocol*, è un protocollo Distance Vector descritto nella **RFC 1058**, un documento tecnico della IETF (*Internet Engineering Task Force*, la comunità che sviluppa gli standard di Internet). RIP usa come costo il numero di salti fra router, quindi **i nostri costi 1, 2 e 5 non sono una simulazione fedele di RIP**.
+**RIP** è un protocollo Distance Vector descritto nella **RFC 1058**, un documento tecnico della IETF (*Internet Engineering Task Force*, la comunità che sviluppa gli standard di Internet). RIP usa come costo il numero di salti fra router, quindi **i nostri costi 1, 2 e 5 non sono una simulazione fedele di RIP**.
 
 Il «passaparola circolare» è il problema appena visto: due router si rimandano a vicenda un'informazione vecchia. Una protezione si chiama **poison reverse**. Se A raggiunge una destinazione passando da B, A annuncia a B quella destinazione come irraggiungibile, invece di offrirgliela come alternativa. Nel nostro scenario A dice a B: «io non raggiungo la LAN». La simulazione qui sotto usa questa regola. Il poison reverse impedisce il ciclo fra due router descritto qui, ma **non impedisce tutti i cicli possibili in reti più grandi**. Non occorre imparare le configurazioni.
 
@@ -189,7 +202,7 @@ A riceve un annuncio sui collegamenti, per esempio che B non è più collegato a
 
 ### 🤓 OSPF nella pratica
 
-**OSPF**, *Open Shortest Path First*, è un protocollo Link State usato nelle reti aziendali e descritto nella **RFC 2328**. I router OSPF si scambiano informazioni sullo stato dei collegamenti, e ogni router calcola da sé i propri percorsi a costo minore. Le reti reali possono essere divise in aree, quindi non è vero che «ogni router conosce tutta Internet». Qui basta riconoscere il principio, senza imparare le configurazioni.
+**OSPF** è un protocollo Link State usato nelle reti aziendali e descritto nella **RFC 2328**. I router OSPF si scambiano informazioni sullo stato dei collegamenti, e ogni router calcola da sé i propri percorsi a costo minore. Le reti reali possono essere divise in aree, quindi non è vero che «ogni router conosce tutta Internet». Qui basta riconoscere il principio, senza imparare le configurazioni.
 
 <details>
 <summary>🃏 <b>Quale metodo usa OSPF e su quale informazione lavora?</b></summary>
@@ -253,7 +266,7 @@ Metti alla prova le tue scelte di instradamento: completa le rotte e verifica se
 ## 📚 Fonti e risorse
 
 - [RFC 1058, §2 e §2.2](https://www.rfc-editor.org/rfc/rfc1058.html#section-2): principio Distance Vector e problemi del passaparola; §2.2.1 per split horizon e poison reverse. Documento di consultazione, non da studiare integralmente.
-- [RFC 2328, §1.1](https://www.rfc-editor.org/rfc/rfc2328.html#section-1.1): panoramica Link State, diffusione degli annunci e calcolo dei percorsi in OSPF.
+- [RFC 2328, §1.1](https://www.rfc-editor.org/rfc/rfc2328.html#section-1.1): panoramica Link State, diffusione degli annunci e calcolo dei percorsi in OSPF; [appendice C.3](https://www.rfc-editor.org/rfc/rfc2328.html#appendix-C.3) per il costo configurabile delle interfacce.
 - Foto [Router Cisco 1900 series](https://commons.wikimedia.org/wiki/File:Router_Cisco_1900_series.jpg), **Maraguache**, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), ridimensionata; nessun rapporto con l'azienda immaginaria.
 - Schemi originali per questa dispensa. L'interazione è un modello didattico, non un'emulazione di RIP o OSPF: una sola LAN osservata, collegamenti bidirezionali, rete inizialmente stabile, rilevamento locale immediato al clic, consegna ordinata dei messaggi e poison reverse nel Distance Vector.
 

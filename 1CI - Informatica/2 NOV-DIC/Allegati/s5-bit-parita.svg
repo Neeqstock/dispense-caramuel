@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 570" role="img" aria-labelledby="titolo descrizione">
+  <title id="titolo">Il bit di parità: un controllo con lo XOR</title>
+  <desc id="descrizione">Con parità pari, il messaggio 1011 contiene tre bit a uno. Lo XOR dei quattro bit dà uno, che viene aggiunto come bit di parità. Nel messaggio trasmesso 10111 ci sono quattro bit a uno e lo XOR di tutti i bit dà zero. Se il terzo bit cambia da uno a zero, si riceve 10011: ci sono tre bit a uno e lo XOR dà uno, segnalando un errore. Un numero pari di bit cambiati può non essere rilevato.</desc>
+  <defs>
+    <style>
+      text { font-family: "Trebuchet MS", Arial, sans-serif; fill: #314155; }
+      .title { font-size: 30px; font-weight: 700; }
+      .section { font-size: 23px; font-weight: 700; }
+      .label { font-size: 19px; }
+      .small { font-size: 17px; }
+      .bits { font-family: "DejaVu Sans Mono", monospace; font-size: 29px; font-weight: 700; }
+      .accent { fill: #a55324; font-weight: 700; }
+      .good { fill: #26734d; font-weight: 700; }
+      .bad { fill: #a84439; font-weight: 700; }
+      .card { stroke: #53667c; stroke-width: 3; stroke-linejoin: round; }
+      .arrow { fill: none; stroke: #657789; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <marker id="freccia" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#657789"/>
+    </marker>
+  </defs>
+  <rect x="2" y="2" width="996" height="566" rx="28" fill="#f8f6f0" stroke="#e4ddd2" stroke-width="2"/>
+  <text class="title" x="500" y="44" text-anchor="middle">Il bit di parità fa la guardia</text>
+  <text class="small" x="500" y="71" text-anchor="middle">Esempio con parità pari: il numero totale di 1 deve essere pari.</text>
+
+  <text class="section" x="40" y="112">1 · Prima di spedire</text>
+  <rect class="card" x="42" y="128" width="286" height="138" rx="20" fill="#dceef3" transform="rotate(-0.4 185 197)"/>
+  <text class="label" x="185" y="158" text-anchor="middle">Messaggio: tre 1</text>
+  <text class="bits" x="185" y="201" text-anchor="middle">1 0 1 1</text>
+  <text class="small" x="185" y="237" text-anchor="middle">1 XOR 0 XOR 1 XOR 1 = 1</text>
+
+  <path class="arrow" d="M338 195 H378" marker-end="url(#freccia)"/>
+  <rect class="card" x="390" y="128" width="275" height="138" rx="20" fill="#fff0d9" transform="rotate(0.35 527 197)"/>
+  <text class="label" x="527" y="158" text-anchor="middle">Aggiungo il bit di parità</text>
+  <text class="bits" x="505" y="201" text-anchor="middle">1 0 1 1</text>
+  <text class="bits accent" x="600" y="201" text-anchor="middle">1</text>
+  <text class="small accent" x="600" y="225" text-anchor="middle">parità</text>
+  <text class="small" x="527" y="248" text-anchor="middle">ora gli 1 sono quattro</text>
+
+  <path class="arrow" d="M677 195 H717" marker-end="url(#freccia)"/>
+  <rect class="card" x="730" y="128" width="227" height="138" rx="20" fill="#e9e3f6" transform="rotate(-0.35 843 197)"/>
+  <text class="label" x="843" y="158" text-anchor="middle">Messaggio inviato</text>
+  <text class="bits" x="843" y="201" text-anchor="middle">1 0 1 1 <tspan class="accent">1</tspan></text>
+  <text class="small" x="843" y="238" text-anchor="middle">dati + bit di parità</text>
+
+  <text class="section" x="40" y="310">2 · All'arrivo: XOR di tutti i bit, compreso quello di parità</text>
+  <rect class="card" x="42" y="330" width="440" height="155" rx="20" fill="#e6f4e9" transform="rotate(0.3 262 407)"/>
+  <text class="label" x="262" y="363" text-anchor="middle">Nessun bit cambiato</text>
+  <text class="bits" x="262" y="403" text-anchor="middle">1 0 1 1 1</text>
+  <text class="small" x="262" y="433" text-anchor="middle">quattro 1: numero pari</text>
+  <text class="label good" x="262" y="465" text-anchor="middle">XOR = 0 · nessun errore rilevato</text>
+
+  <rect class="card" x="518" y="330" width="440" height="155" rx="20" fill="#fde9e1" transform="rotate(-0.3 738 407)"/>
+  <text class="label" x="738" y="363" text-anchor="middle">Un bit è cambiato: 1 diventa 0</text>
+  <text class="bits" x="738" y="403" text-anchor="middle">1 0 <tspan class="bad">0</tspan> 1 1</text>
+  <text class="small" x="738" y="433" text-anchor="middle">tre 1: numero dispari</text>
+  <text class="label bad" x="738" y="465" text-anchor="middle">XOR = 1 · errore rilevato!</text>
+
+  <path d="M54 520 q16 -16 32 0 q-2 17 -16 25 q-14 -8 -16 -25z" fill="#fff0d9" stroke="#b87346" stroke-width="2.5" stroke-linejoin="round"/>
+  <text class="small accent" x="70" y="535" text-anchor="middle">!</text>
+  <text class="small" x="102" y="534">Attenzione: se cambiano due bit, il controllo può non accorgersene.</text>
+</svg>

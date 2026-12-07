@@ -180,39 +180,22 @@ Il risultato è `1001`, cioè 9 in decimale: 6 + 3 = 9.
 
 ### 🔍 Il riporto che viaggia
 
-Il semisommatore basta per la colonna di destra, perché quella colonna non riceve nessun riporto. Le altre colonne ricevono invece **tre** bit: i due bit da sommare e il riporto che arriva dalla colonna di destra. Per queste colonne serve un **sommatore completo** (*full adder*): è un circuito che somma tre bit e ha due uscite, la somma e il riporto.
+Un semisommatore accetta due bit. Ma una colonna può riceverne **tre**: A, B e il riporto **R** dalla colonna a destra. Serve quindi un **sommatore completo** (*full adder*), che possiamo costruire così:
 
-**Il problema:** sommare A, B e il riporto in ingresso, che chiamiamo **R**. Un semisommatore accetta solo due bit. Facciamo quindi **due somme una dopo l'altra**, con due semisommatori:
+1. Il primo semisommatore somma **A + B**: produce la cifra provvisoria **T** e il riporto **C₁**.
+2. Il secondo somma **T + R**: produce la cifra finale **S** e il riporto **C₂**.
+3. Una porta **OR** raccoglie i due riporti: **C = C₁ OR C₂** va alla colonna a sinistra.
 
-1. **Primo semisommatore:** somma A e B. Produce una cifra provvisoria **T = A XOR B** e un riporto **C₁ = A AND B**.
-2. **Secondo semisommatore:** somma T e R. Produce la cifra finale **S = T XOR R** e un secondo riporto **C₂ = T AND R**.
-3. **OR finale:** una porta OR guarda i due riporti e manda alla colonna a sinistra **C = C₁ OR C₂**. Il riporto vale 1 se almeno una delle due somme ne ha prodotto uno.
+<iframe src="Allegati/s5-sommatore-completo.html" title="Simulazione guidata del sommatore completo: prevedi somma e riporto, poi segui i segnali" width="100%" height="1400" style="border:0;max-width:680px" loading="lazy"></iframe>
 
-<iframe src="Allegati/s5-sommatore-completo.html" title="Simulazione guidata del sommatore completo: prevedi somma e riporto, poi segui i segnali" width="100%" height="800" style="border:0;max-width:680px" loading="lazy"></iframe>
+🎮 **Prova:** [apri la staffetta del riporto](https://neeqstock.github.io/dispense-caramuel/1CI%20-%20Informatica/2%20NOV-DIC/Allegati/s5-sommatore-completo.html). Prevedi S e C, controlla la risposta e segui i tre passaggi: osserva in quale semisommatore nasce il riporto. Puoi usare l'indizio e riprovare il livello.
 
-🎮 **Prova:** [apri la staffetta del riporto](https://neeqstock.github.io/dispense-caramuel/1CI%20-%20Informatica/2%20NOV-DIC/Allegati/s5-sommatore-completo.html). In ciascun livello prevedi S e C, poi premi *Mostra il primo passaggio* per seguire il riporto.
+<u>Il riporto può nascere nella prima oppure nella seconda somma: l'OR lo raccoglie in entrambi i casi.</u> Collegando più sommatori in fila si possono sommare numeri con più bit.
 
-*Didascalia: lo schema del sommatore completo. I due semisommatori sono in fila e un OR raccoglie i loro due riporti.*
-
-🧪 **Due modi di generare un riporto.** Nella tabella vediamo due esempi con A + B + R. In entrambi il riporto finale vale 1, ma nasce in due punti diversi:
-
-| A + B + R | Prima somma: A + B | Seconda somma: T + R | C₁ OR C₂ | Risultato CS |
-| --- | --- | --- | --- | --- |
-| 1 + 1 + 0 | 1 + 1 → T = 0, C₁ = 1 | 0 + 0 → S = 0, C₂ = 0 | 1 OR 0 = 1 | **10** |
-| 1 + 0 + 1 | 1 + 0 → T = 1, C₁ = 0 | 1 + 1 → S = 0, C₂ = 1 | 0 OR 1 = 1 | **10** |
-
-Nel primo esempio il riporto nasce nella prima somma (1 + 1). Nel secondo nasce nella seconda somma (T + R = 1 + 1). In tutti e due i casi il risultato è `10`, cioè due: infatti la somma di tre bit con due 1 vale proprio 2.
-
-**Perché proprio quelle porte?**
-
-- Gli XOR calcolano la cifra che resta nella colonna. Quando sommi due 1 deve uscire **0**, non 1, e lo XOR fa proprio questo.
-- Gli AND riconoscono quando nasce un riporto. Con due bit, il riporto nasce solo se sono tutti e due 1.
-- L'OR finale non somma bit: raccoglie i due segnali «è nato un riporto» e ne fa uno solo.
-- Un AND al posto dell'OR perderebbe il riporto in entrambi gli esempi, perché in ciascuno uno dei due riporti vale 0. Un OR al posto di uno XOR sbaglierebbe già `1 + 1`, perché darebbe 1 al posto di 0.
-
-🔍 **E se entrambe le somme generassero un riporto?** Non può succedere. Se C₁ = 1, allora A e B sono entrambi 1. In quel caso T = A XOR B = 0, e quindi C₂ = T AND R = 0. I due riporti non valgono mai 1 insieme. Per questo, nell'ultimo passaggio, anche uno XOR al posto dell'OR darebbe sempre lo stesso risultato. <u>Due porte diverse possono essere equivalenti in un circuito, se certe combinazioni di ingressi non si presentano mai.</u>
-
-Con quattro sommatori completi collegati in fila (il riporto di uno entra nel successivo) si sommano numeri a quattro bit. È lo stesso principio del sommatore a relè di Stibitz: pochi mattoni uguali, ripetuti e collegati. È anche l'idea alla base dei computer: <u>la CPU somma con circuiti di questo tipo, ripetuti per quanti bit servono</u>.
+<details>
+<summary>🤓 <b>Perché qui anche uno XOR può sostituire l'OR?</b></summary>
+I due riporti non possono valere 1 insieme: se C₁ = 1, allora A e B sono entrambi 1, quindi T = A XOR B = 0 e C₂ = T AND R = 0. Su queste combinazioni OR e XOR danno lo stesso risultato.
+</details>
 
 <details>
 <summary>🃏 <b>Perché per le colonne a sinistra non basta un semisommatore?</b></summary>
@@ -233,7 +216,15 @@ Da destra: `0 + 1 = 1` (nessun riporto); `1 + 1 = 10` (scrivo 0, riporto 1); `1 
 
 ### 🤓 Il bit di parità
 
-Prendi i bit di un messaggio e combinali con lo XOR uno dopo l'altro. Il risultato vale 1 se nel messaggio i bit a 1 sono in numero **dispari**. Per esempio, per `1011` ottieni 1, perché ci sono tre 1. Aggiungi quel bit al messaggio. Chi lo riceve rifà lo stesso calcolo e capisce se un bit è stato cambiato durante il viaggio. Questo bit si chiama bit di parità, e l'hai visto a settembre-ottobre.
+Il **bit di parità** è un bit aggiunto a un messaggio per controllare se è cambiato durante la trasmissione. Con la **parità pari**, lo scegliamo in modo che il numero totale di bit a 1 sia pari.
+
+Per trovarlo basta combinare i bit del messaggio con lo XOR: `1 XOR 0 XOR 1 XOR 1 = 1`. Aggiungiamo quindi `1` a `1011` e inviamo `10111`.
+
+<img src="Allegati/s5-bit-parita.svg" alt="Parità pari: a 1011 si aggiunge il bit 1. Il ricevente calcola lo XOR di tutti i bit: per 10111 ottiene 0; se un bit cambia e riceve 10011, ottiene 1 e rileva l'errore." width="100%">
+
+*Didascalia: lo XOR controlla tutti i bit ricevuti, compreso quello di parità. Schema originale per questa dispensa.*
+
+Se cambia **un solo bit**, il controllo rileva l'errore, ma non dice quale bit è cambiato. Se cambiano due bit, l'errore può passare inosservato.
 
 ### 🤓 XOR come interruttore che inverte
 
@@ -249,7 +240,9 @@ Nel novembre 1937, al Bell Labs, George Stibitz costruì un sommatore binario a 
 
 ### 🤓 Chi scrive le regole
 
-Un sommatore non decide niente di importante: somma e basta. Ma la stessa idea, ripetuta molte volte, calcola punteggi, medie e probabilità. Quando una macchina trasforma una persona in un numero (un voto, un punteggio, un rischio), le regole di quel calcolo sono state scritte da esseri umani. 💭 Chi dovrebbe controllare quelle regole? Che cosa non si lascia ridurre a un numero?
+Immagina un programma che usa la media dei voti per ordinare le candidature a una borsa di studio. Il computer esegue il calcolo, ma sono le persone a scegliere quali voti considerare e quanto pesa ciascuno.
+
+💭 Che cosa racconta quella media di una persona? Che cosa lascia fuori? Chi dovrebbe controllare se le regole sono giuste?
 
 ## 🎮 Nandgame
 
