@@ -188,16 +188,7 @@ Il semisommatore basta per la colonna di destra, perché quella colonna non rice
 2. **Secondo semisommatore:** somma T e R. Produce la cifra finale **S = T XOR R** e un secondo riporto **C₂ = T AND R**.
 3. **OR finale:** una porta OR guarda i due riporti e manda alla colonna a sinistra **C = C₁ OR C₂**. Il riporto vale 1 se almeno una delle due somme ne ha prodotto uno.
 
-```text
-A ──┐
-    ├─[ semisommatore 1 ]── T ──┐
-B ──┘            │              ├─[ semisommatore 2 ]── S
-                 C₁        R ──┘            │
-                 │                          C₂
-                 └────────[ OR ]────────────┘
-                             │
-                             C → colonna a sinistra
-```
+<img src="Allegati/s5-sommatore-completo.svg" alt="Sommatore completo: A e B entrano nel primo semisommatore, T e R nel secondo; i riporti C₁ e C₂ entrano nella porta OR, che produce C per la colonna a sinistra." width="100%">
 
 *Didascalia: lo schema del sommatore completo. I due semisommatori sono in fila e un OR raccoglie i loro due riporti.*
 
