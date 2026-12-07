@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staffetta del riporto · Sommatore completo</title>
+<style>
+:root{color-scheme:light;--ink:#2b2d42;--paper:#fffdf5;--blue:#dceef3;--violet:#e9e3f6;--orange:#ffd8a8;--green:#2f855a;--muted:#758195}
+*{box-sizing:border-box}
+body{margin:0;padding:12px;background:var(--paper);color:var(--ink);font:15px/1.4 "Segoe Print","Bradley Hand","Comic Sans MS","Chalkboard SE",cursive,system-ui}
+main{max-width:680px;margin:auto}
+h1{font-size:1.35rem;line-height:1.2;margin:0 0 3px}
+.intro{margin:0 0 8px}
+details{margin:7px 0;padding:6px 9px;border:1.5px solid #d5cdbf;border-radius:12px;background:#fff}
+summary{cursor:pointer;font-weight:700}
+.progress{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:10px 0 4px;font-weight:700}
+.track{height:9px;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;background:#fff}
+.fill{height:100%;width:25%;background:#a5d8ff;transition:width .25s ease}
+.challenge{margin:8px 0 5px}
+svg{display:block;width:100%;height:auto;border:2px solid #e4ddd2;border-radius:18px;background:#fbfaf6}
+svg text{font-family:inherit;fill:var(--ink)}
+.wire{fill:none;stroke:#b7bfca;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s}
+.wire.on{stroke:#3b82a0}
+.carry{stroke:#d5a176}
+.carry.on{stroke:#bd6d36}
+.box{stroke:#53667c;stroke-width:2.5}
+.node{font-size:15px;font-weight:700}
+.small{font-size:12px}
+.bit{font-size:17px;font-weight:700}
+.value{font-size:15px;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:9px 0}
+.bits{display:flex;flex-wrap:wrap;gap:7px}
+button{font:inherit;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:11px 8px 12px 9px;padding:6px 10px;box-shadow:2px 2px 0 var(--ink);cursor:pointer}
+button:hover:not(:disabled){filter:brightness(.97)}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,summary:focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
+button.choice[aria-pressed="true"]{background:#ffec99}
+button.primary{background:#a5d8ff;font-weight:700}
+button.bitbutton{min-width:50px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:9px 0}
+.control{padding:7px;border:1.5px dashed #9aa5b1;border-radius:12px;background:#fff}
+.control strong{display:block;margin-bottom:4px}
+.feedback{min-height:42px;margin:8px 0;padding:7px 10px;border-left:4px solid #7da8b5;border-radius:6px;background:#f1f7f8}
+.feedback.good{border-color:var(--green);background:#eef8f0}
+.feedback.bad{border-color:#c5723d;background:#fff4e8}
+.step{min-height:43px;margin:7px 0}
+.reset{padding:5px 9px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:480px){body{padding:9px}.controls{grid-template-columns:1fr}.small{font-size:11px}.row{gap:6px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <h1>🚚 Staffetta del riporto</h1>
+  <p class="intro">Tre bit entrano, due bit escono. <strong>Prima prevedi</strong> la somma S e il riporto C; poi segui i segnali nel circuito.</p>
+  <details>
+    <summary>Come funziona</summary>
+    <p>Un semisommatore somma due bit: lo XOR produce la cifra, l'AND il riporto. R è il riporto arrivato dalla colonna a destra; il secondo semisommatore somma R alla cifra provvisoria T. Alla fine una porta OR raccoglie i riporti. Scegli le previsioni, controllale e poi avanza un passaggio alla volta. Se sbagli, puoi comunque vedere e riprovare.</p>
+  </details>
+  <div class="progress"><span id="levelName"></span><span id="score"></span></div>
+  <div class="track" role="progressbar" aria-label="Avanzamento dei livelli" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1"><div class="fill" id="fill"></div></div>
+  <p class="challenge" id="challenge"></p>
+
+  <svg id="circuit" viewBox="0 0 700 330" role="img" aria-labelledby="circuitTitle circuitDesc">
+    <title id="circuitTitle">Circuito di un sommatore completo</title>
+    <desc id="circuitDesc">Il primo semisommatore calcola T e C uno da A e B. Il secondo calcola S e C due da T e R. Una porta OR combina C uno e C due per ottenere C.</desc>
+    <defs>
+      <filter id="hand" x="-4%" y="-8%" width="108%" height="116%">
+        <feTurbulence baseFrequency=".025" numOctaves="2" seed="8" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5"/>
+      </filter>
+      <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+        <path d="M0 0L8 4L0 8Z" fill="#53667c"/>
+      </marker>
+      <marker id="arrowCarry" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+        <path d="M0 0L8 4L0 8Z" fill="#bd6d36"/>
+      </marker>
+    </defs>
+    <g filter="url(#hand)">
+      <path id="wireA" class="wire" d="M57 83H128"/>
+      <path id="wireB" class="wire" d="M57 137H128"/>
+      <path id="wireT" class="wire" d="M308 83H405" marker-end="url(#arrow)"/>
+      <path id="wireR" class="wire" d="M350 137H405"/>
+      <path id="wireS" class="wire" d="M585 83H665" marker-end="url(#arrow)"/>
+      <path id="wireC1" class="wire carry" d="M218 164V219H283" marker-end="url(#arrowCarry)"/>
+      <path id="wireC2" class="wire carry" d="M495 164V266H417" marker-end="url(#arrowCarry)"/>
+      <path id="wireC" class="wire carry" d="M350 274V305H88" marker-end="url(#arrowCarry)"/>
+      <rect class="box" x="128" y="39" width="180" height="125" rx="19" fill="#dceef3"/>
+      <rect class="box" x="405" y="39" width="180" height="125" rx="19" fill="#e9e3f6"/>
+      <rect class="box" x="283" y="219" width="134" height="55" rx="17" fill="#fff0d9" stroke="#b87346"/>
+    </g>
+    <text class="node" x="218" y="66" text-anchor="middle">Semisommatore 1</text>
+    <text class="small" x="218" y="105" text-anchor="middle">T = A XOR B</text>
+    <text class="small" x="218" y="137" text-anchor="middle">C₁ = A AND B</text>
+    <text class="node" x="495" y="66" text-anchor="middle">Semisommatore 2</text>
+    <text class="small" x="495" y="105" text-anchor="middle">S = T XOR R</text>
+    <text class="small" x="495" y="137" text-anchor="middle">C₂ = T AND R</text>
+    <text class="node" x="350" y="244" text-anchor="middle">OR</text>
+    <text class="small" x="350" y="264" text-anchor="middle">C = C₁ OR C₂</text>
+    <text class="bit" x="35" y="89" text-anchor="end">A</text>
+    <text class="bit" x="35" y="143" text-anchor="end">B</text>
+    <text class="bit" x="335" y="143" text-anchor="end">R</text>
+    <text class="bit" x="349" y="75" text-anchor="middle">T</text>
+    <text class="bit" x="674" y="89">S</text>
+    <text class="bit" x="241" y="205">C₁</text>
+    <text class="bit" x="507" y="205">C₂</text>
+    <text class="bit" x="220" y="299">C</text>
+    <text class="small" x="350" y="324" text-anchor="middle">riporto alla colonna a sinistra</text>
+    <text class="value" id="valA" x="74" y="89">·</text>
+    <text class="value" id="valB" x="74" y="143">·</text>
+    <text class="value" id="valR" x="369" y="143">·</text>
+    <text class="value" id="valT" x="365" y="75">·</text>
+    <text class="value" id="valS" x="651" y="75">·</text>
+    <text class="value" id="valC1" x="253" y="205">·</text>
+    <text class="value" id="valC2" x="530" y="205">·</text>
+    <text class="value" id="valC" x="241" y="299">·</text>
+  </svg>
+
+  <div class="controls">
+    <div class="control">
+      <strong>Previsione: somma S</strong>
+      <div class="bits" role="group" aria-label="Previsione della somma S">
+        <button class="choice" data-output="S" data-value="0" aria-pressed="false">S = 0</button>
+        <button class="choice" data-output="S" data-value="1" aria-pressed="false">S = 1</button>
+      </div>
+    </div>
+    <div class="control">
+      <strong>Previsione: riporto C</strong>
+      <div class="bits" role="group" aria-label="Previsione del riporto C">
+        <button class="choice" data-output="C" data-value="0" aria-pressed="false">C = 0</button>
+        <button class="choice" data-output="C" data-value="1" aria-pressed="false">C = 1</button>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <button class="primary" id="check">Controlla previsione</button>
+    <button id="step" disabled>Mostra il primo passaggio</button>
+    <button class="reset" id="restart">↺ Ricomincia</button>
+  </div>
+  <p class="feedback" id="feedback" aria-live="polite">Parti da A, B e R: prevedi quali bit usciranno, prima di guardare i passaggi.</p>
+</main>
+<script>
+const levels=[
+  {name:"1/4 · La cifra della somma",a:1,b:0,r:0,goal:"Guarda prima la somma: riesci a prevedere S anche senza alcun riporto?"},
+  {name:"2/4 · Il riporto nasce da A e B",a:1,b:1,r:0,goal:"Questa volta A e B possono generare un riporto già nel primo semisommatore."},
+  {name:"3/4 · Il riporto arriva da destra",a:1,b:0,r:1,goal:"A e B non generano il riporto: controlla che cosa succede quando arriva R."},
+  {name:"4/4 · Tutti e tre valgono 1",a:1,b:1,r:1,goal:"Ultima prova: tre bit valgono 1. Quali sono la cifra S e il riporto C?"}
+];
+let level=0,guess={S:null,C:null},phase=0,checked=false,correct=0;
+const $=id=>document.getElementById(id);
+const circuitValues={
+  A:$("valA"),B:$("valB"),R:$("valR"),T:$("valT"),S:$("valS"),
+  C1:$("valC1"),C2:$("valC2"),C:$("valC")
+};
+function result(input){
+  const T=input.a^input.b;
+  const C1=input.a&input.b;
+  const S=T^input.r;
+  const C2=T&input.r;
+  return{T,C1,S,C2,C:C1|C2};
+}
+function setGuess(output,value){
+  guess[output]=value;
+  document.querySelectorAll(`[data-output="${output}"]`).forEach(button=>{
+    button.setAttribute("aria-pressed",String(Number(button.dataset.value)===value));
+  });
+  $("check").disabled=guess.S===null||guess.C===null;
+}
+function resetSignals(){
+  const input=levels[level];
+  const values=result(input);
+  for(const key of ["A","B","R"])circuitValues[key].textContent=input[key.toLowerCase()];
+  for(const key of ["T","C1"])circuitValues[key].textContent=phase>=1?values[key]:"·";
+  for(const key of ["S","C2"])circuitValues[key].textContent=phase>=2?values[key]:"·";
+  circuitValues.C.textContent=phase>=3?values.C:"·";
+  ["wireA","wireB"].forEach(id=>$(id).classList.toggle("on",phase>=1));
+  $("wireT").classList.toggle("on",phase>=2);
+  $("wireR").classList.toggle("on",phase>=2);
+  $("wireS").classList.toggle("on",phase>=2);
+  $("wireC1").classList.toggle("on",phase>=1);
+  $("wireC2").classList.toggle("on",phase>=2);
+  $("wireC").classList.toggle("on",phase>=3);
+}
+function draw(){
+  const current=levels[level];
+  $("levelName").textContent=current.name;
+  $("score").textContent=`Previsioni corrette: ${correct}/${levels.length}`;
+  $("fill").style.width=`${((level+1)/levels.length)*100}%`;
+  $("challenge").textContent=current.goal;
+  $("circuit").setAttribute("aria-label",`Sommatore completo. A vale ${current.a}, B vale ${current.b}, R vale ${current.r}. Passaggio mostrato: ${phase} di 3.`);
+  $("fill").parentElement.setAttribute("aria-valuenow",level+1);
+  resetSignals();
+  $("check").disabled=checked||guess.S===null||guess.C===null;
+  $("step").disabled=!checked||(phase>=3&&level===levels.length-1);
+  $("step").textContent=phase===0?"Mostra il primo passaggio":phase===1?"Mostra il secondo passaggio":phase===2?"Mostra la porta OR":level===levels.length-1?"Staffetta completata":"Prossimo livello →";
+  document.querySelectorAll(".choice").forEach(button=>button.disabled=checked);
+}
+function check(){
+  if(guess.S===null||guess.C===null)return;
+  const input=levels[level],answer=result(input);
+  checked=true;
+  const rightS=guess.S===answer.S,rightC=guess.C===answer.C;
+  if(rightS&&rightC){
+    correct++;
+    $("feedback").textContent=`Previsione esatta! S = ${answer.S} e C = ${answer.C}. Ora segui i segnali nel circuito.`;
+    $("feedback").className="feedback good";
+  }else{
+    const notes=[];
+    notes.push(rightS?"S è corretta.":`S non torna: si calcola con T XOR R; qui vale ${answer.S}.`);
+    notes.push(rightC?"C è corretto.":`C non torna: basta che C₁ oppure C₂ valga 1 (C₁ OR C₂); qui vale ${answer.C}.`);
+    $("feedback").textContent=notes.join(" ");
+    $("feedback").className="feedback bad";
+  }
+  draw();
+}
+function advance(){
+  if(!checked||phase>=3)return;
+  phase++;
+  const input=levels[level],answer=result(input);
+  if(phase===1){
+    $("feedback").textContent=`Primo semisommatore: A XOR B dà T = ${answer.T}; A AND B dà C₁ = ${answer.C1}.`;
+  }else if(phase===2){
+    $("feedback").textContent=`Secondo semisommatore: T XOR R dà S = ${answer.S}; T AND R dà C₂ = ${answer.C2}.`;
+  }else{
+    $("feedback").textContent=`La porta OR combina C₁ = ${answer.C1} e C₂ = ${answer.C2}: C = ${answer.C}. Se almeno uno è 1, il riporto viaggia alla colonna a sinistra.`;
+    if(level===levels.length-1){
+      $("step").textContent="Hai completato la staffetta!";
+    }
+  }
+  $("feedback").className="feedback";
+  draw();
+  if(phase===3&&level===levels.length-1){
+    $("step").disabled=true;
+    $("feedback").textContent+=" Hai completato tutti e quattro i casi: la somma completa è S = (A XOR B) XOR R; il riporto è C = (A AND B) OR ((A XOR B) AND R).";
+  }
+}
+function nextLevel(){
+  if(level>=levels.length-1){
+    level=0;correct=0;
+  }else level++;
+  phase=0;checked=false;guess={S:null,C:null};
+  $("feedback").textContent="Prevedi prima S e C. Poi accompagna i segnali, un passaggio alla volta.";
+  $("feedback").className="feedback";
+  draw();
+}
+document.querySelectorAll(".choice").forEach(button=>{
+  button.addEventListener("click",()=>setGuess(button.dataset.output,Number(button.dataset.value)));
+});
+$("check").addEventListener("click",check);
+$("step").addEventListener("click",()=>{
+  if(phase===3)nextLevel();
+  else advance();
+});
+$("restart").addEventListener("click",()=>{
+  level=0;phase=0;checked=false;correct=0;guess={S:null,C:null};
+  $("feedback").textContent="Parti da A, B e R: prevedi quali bit usciranno, prima di guardare i passaggi.";
+  $("feedback").className="feedback";
+  draw();
+});
+draw();
+</script>
+</body>
+</html>
