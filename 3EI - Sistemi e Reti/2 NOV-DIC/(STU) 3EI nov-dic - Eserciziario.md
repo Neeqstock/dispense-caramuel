@@ -10,7 +10,7 @@
 
 **Filo rosso.** Sei alle prese con il tuo PC (e con quelli di alcuni amici) per risolvere problemi reali: un disco lento o quasi pieno, l'installazione di Linux accanto a Windows, una macchina virtuale che scatta, uno script Python che non accelera. Tutti i nomi (Marco, PC-Casa, Disco-A) e i valori degli scenari sono **inventati e dichiarati come tali**.
 
-**Nota.** Questo eserciziario è allineato alle dispense **S1–S4** del bimestre. La verifica docente non è ancora stata redatta: quando sarà pronta, eventuali dettagli potranno essere aggiornati.
+**Nota.** Questo eserciziario copre le unità **S1–S4** del bimestre. Nella verifica di dicembre entrano solo **S1 (Dossier 1)** e **S2 (Dossier 2)**; i dossier su S3 e S4 restano utili per approfondire e per il proseguimento del programma.
 
 ---
 

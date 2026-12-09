@@ -69,6 +69,10 @@ Partiamo da **REPL e script**, variabili e tipi, input/output, operatori, errori
 - [ ] **S7 - Verifica** — Mostrare che cosa hai capito: prevedere, correggere e scrivere programmi Python.
 - [SX - Extra: Ambiente, pip e pacchetti](2%20NOV-DIC/%28STU%29%204CI%20nov-dic%20SX%20-%20Extra%20-%20Ambiente%2C%20pip%20e%20pacchetti.md) — Facoltativo: libreria standard, `pip`, `venv` e installazione di librerie come `blessed`.
 
+### ✏️ Esercizi
+
+- [Eserciziario di Python (novembre-dicembre)](2%20NOV-DIC/%28STU%29%204CI%20nov-dic%20-%20Eserciziario.md) — Casi svolti e da provare su traceback, flusso, funzioni, liste/matrici, dizionari e progettazione.
+
 ### 📓 Quaderni Jupyter e roguelike
 
 I quaderni interattivi che svolgiamo insieme in classe (proposta 2+1: due ore consecutive di programmazione sui portatili e un'ora di teoria senza portatili). Le istruzioni di avvio stanno nella [guida dei quaderni](2%20NOV-DIC/Jupyter/README.md).

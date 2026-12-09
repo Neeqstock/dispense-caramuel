@@ -219,6 +219,16 @@ Nel menu di configurazione della UEFI c'è l'**ordine di avvio** (*boot order*):
 <img src="Allegati/s2-screen-msinfo32-uefi.svg" alt="Confronto tra la finestra Informazioni di sistema (msinfo32) e la schermata Boot Order nel setup UEFI" width="100%">
 *Ricostruzione illustrativa, non uno screenshot reale: a sinistra `msinfo32` su Windows, a destra un possibile ordine di avvio UEFI.*
 
+✏️ **Prova sul telefono (solo lettura): entra nel bootloader Android.** Anche lo smartphone ha un bootloader prima di Android. Se hai un telefono Android (oppure osserva con un compagno), prova a entrarci **senza modificare nulla**:
+1. Spegni del tutto il telefono.
+2. Accendilo tenendo premuti insieme **Accensione + Volume Giù** (su alcuni modelli cambia la combinazione, per esempio **Volume Su** oppure su Samsung i due tasti volume collegando il cavo USB al PC).
+3. Quando compare la schermata nera del bootloader (*Fastboot / Bootloader mode*), **non selezionare** voci di cancellazione o sblocco (*Wipe*, *Factory reset*, *Unlock*). Leggi due informazioni sullo schermo (per esempio il nome del modello o lo stato `Device state: locked`), poi scegli **Start** / **Reboot** con i tasti volume e conferma con **Accensione** (oppure tieni premuto Accensione per circa 10–15 secondi) per tornare normalmente ad Android.
+
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+La schermata iniziale che vedi è proprio il <b>bootloader</b> del telefono (spesso in modalità <i>Fastboot</i>), equivalente per ruolo a quello che abbiamo visto sul PC: si avvia prima del sistema operativo e mostra se il bootloader è bloccato (<code>locked</code>, impostazione normale di sicurezza) e quale voce serve per avviare Android (<code>Start</code>) o entrare in <i>Recovery</i>. Uscendo con <code>Start</code>/<code>Reboot</code> non modifichi alcun dato.
+</details>
+
 <details>
 <summary>🃏 <b>A che cosa serve cambiare l'ordine di avvio nella UEFI?</b></summary>
 Serve a dire al firmware di provare prima un altro dispositivo (per esempio una chiavetta USB) invece del disco interno.
