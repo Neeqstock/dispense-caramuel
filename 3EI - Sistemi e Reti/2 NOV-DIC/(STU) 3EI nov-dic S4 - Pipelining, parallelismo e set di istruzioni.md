@@ -10,7 +10,8 @@
 
 <img src="Allegati/3ei-nov-dic-s4-pipelining-parallelismo-e-set-di-istruzioni-mappa-html-1.svg" alt="Mappa mentale: Pipelining, parallelismo e set di istruzioni" width="100%">
 
-## 📜 Dal muro dei GHz ai molti core
+<a id="dal-muro-dei-ghz-ai-molti-core"></a>
+## 📜 Il muro dei GHz del 2004 spinge i processori verso il parallelismo
 
 Per trent'anni l'industria dei computer ha seguito una ricetta semplice: rendere i transistor più piccoli e alzare la frequenza di clock (i gigahertz). Ogni due anni il processore nuovo andava al doppio della frequenza, e tutti i programmi diventavano più veloci da soli, senza cambiare una riga di codice.
 
@@ -23,9 +24,11 @@ Da allora la regola è cambiata: <u>per andare più veloce, un dispositivo fa pi
 
 ---
 
-## Set di istruzioni: CISC e RISC
+<a id="set-di-istruzioni-cisc-e-risc"></a>
+## I set di istruzioni CISC e RISC scelgono tra compattezza e semplicità
 
-### ✅ Istruzioni potenti o semplici
+<a id="istruzioni-potenti-o-semplici"></a>
+### ✅ Le architetture CISC usano istruzioni complesse, le RISC istruzioni semplici e uniformi
 
 Il **set di istruzioni** (*instruction set*) è il vocabolario dei comandi che una CPU sa eseguire (`ADD`, `LOAD`, `STORE`, ecc.). Quanti e quali comandi mettere in quel vocabolario è una scelta di progetto:
 
@@ -51,7 +54,13 @@ Il CISC usa poche istruzioni complesse che possono accedere direttamente alla me
 
 ✏️ **Prova tu.** Riscrivi in stile RISC l'istruzione CISC `ADD [30], R4` usando i registri `R1` e `R4`. Quante istruzioni servono?
 
-### 🔍 Il prezzo di ogni scelta
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Servono <b>tre istruzioni</b>:<br><code>LOAD R1, [30]</code><br><code>ADD R1, R1, R4</code><br><code>STORE [30], R1</code><br>In stile RISC la somma avviene solo tra registri, quindi prima si legge la cella <code>[30]</code> in <code>R1</code> e alla fine si riscrive il risultato in memoria.
+</details>
+
+<a id="il-prezzo-di-ogni-scelta"></a>
+### 🔍 Ogni approccio bilancia dimensione del codice e semplicità dell'hardware
 
 | Aspetto | CISC (es. famiglia x86) | RISC (es. ARM, RISC-V) |
 |---|---|---|
@@ -67,7 +76,8 @@ Il CISC usa poche istruzioni complesse che possono accedere direttamente alla me
 Di più, perché ogni singola istruzione fa un passo più piccolo.
 </details>
 
-### ✅ Perché RISC apre al parallelismo
+<a id="perché-risc-apre-al-parallelismo"></a>
+### ✅ Le istruzioni regolari RISC facilitano la catena di montaggio della CPU
 
 Ecco il ponte verso il resto della lezione. Se ogni istruzione ha **lunghezza fissa** (come in quasi tutti i RISC), il processore sa esattamente dove inizia l'istruzione successiva *ancora prima di aver finito di decifrare quella prima*.
 
@@ -80,15 +90,18 @@ In un CISC a lunghezza variabile, invece, finché non decifri i primi byte di un
 Perché la CPU sa subito dove inizia l'istruzione successiva senza dover prima decifrare tutta l'istruzione corrente.
 </details>
 
-### 🤓 CISC e RISC nei processori moderni
+<a id="cisc-e-risc-nei-processori-moderni"></a>
+### 🤓 I processori x86 moderni traducono le istruzioni CISC in micro-operazioni RISC
 
 I confini oggi sono sfumati. Un processore x86 moderno di Intel o AMD accetta dall'esterno istruzioni CISC (per compatibilità con tutto il software esistente), ma al suo interno le spezza al volo in micro-operazioni semplici, molto simili a un RISC. Allo stesso tempo, i chip ARM moderni hanno aggiunto centinaia di istruzioni specializzate. Quindi «CISC contro RISC» non è una guerra con un vincitore: è un compromesso storico che si è fuso.
 
 ---
 
-## Pipelining
+<a id="pipelining"></a>
+## La pipeline sovrappone più istruzioni in cinque stadi
 
-### ✅ Lavanderia a catena e cinque stadi
+<a id="lavanderia-a-catena-e-cinque-stadi"></a>
+### ✅ La pipeline funziona come una catena di montaggio in cinque stadi
 
 A ottobre abbiamo visto il ciclo macchina in tre passi: *fetch, decode, execute*. Se la CPU aspetta che un'istruzione finisca tutto il giro prima di iniziare la successiva, gran parte dei circuiti resta ferma ad aspettare.
 
@@ -115,7 +128,8 @@ Nel modello classico la pipeline ha **cinque stadi**:
 Una catena in cui più istruzioni avanzano in fasi diverse nello stesso ciclo; i cinque stadi sono IF, ID, EX, MEM e WB.
 </details>
 
-### ✅ Latenza e throughput
+<a id="latenza-e-throughput"></a>
+### ✅ La pipeline aumenta il throughput anche se non riduce la latenza del singolo lavoro
 
 - **Latenza:** il tempo che passa dall'inizio alla fine di **una singola istruzione**. Con 5 stadi da 1 ciclo, la latenza è 5 cicli: **la pipeline non la riduce**.
 - **Throughput:** quante istruzioni **completano** in un'unità di tempo. Senza pipeline esce 1 istruzione ogni 5 cicli; con la pipeline piena, a regime, esce **1 istruzione ogni ciclo**.
@@ -129,7 +143,8 @@ Una catena in cui più istruzioni avanzano in fasi diverse nello stesso ciclo; i
 Aumenta il throughput (più istruzioni completate nello stesso tempo); la latenza della singola istruzione non diminuisce.
 </details>
 
-### 🔍 Contare i cicli
+<a id="contare-i-cicli"></a>
+### 🔍 Nel modello ideale servono k + (n − 1) cicli per n istruzioni su k stadi
 
 Nel **modello ideale** (stadi tutti lunghi 1 ciclo, nessuna pausa):
 
@@ -138,6 +153,11 @@ Nel **modello ideale** (stadi tutti lunghi 1 ciclo, nessuna pausa):
 🧪 **Esempio.** 4 istruzioni su 5 stadi: $5 + (4 - 1) = 8\text{ cicli}$. Senza pipeline sarebbero serviti $4 \times 5 = 20\text{ cicli}$.
 
 ✏️ **Prevedi, poi disegna.** Con 3 istruzioni su 5 stadi nel modello ideale, quanti cicli prevedi? Scrivi il numero, poi disegna la griglia 3×7 sul quaderno per verificarlo.
+
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+<b>7 cicli</b>: 5 + (3 − 1) = 7 (contro 3 × 5 = 15 cicli senza pipeline). La prima istruzione finisce al ciclo 5, la seconda al 6 e la terza al 7.
+</details>
 
 ### ✅ I tre hazard della pipeline
 
@@ -150,25 +170,34 @@ Un **hazard** è un intoppo che impedisce all'istruzione successiva di avanzare 
 ✏️ **Classifica.** Indica il tipo di hazard: (a) `LOAD R1, [10]` seguito da `ADD R2, R1, R3`; (b) un `if` salta a un'altra riga del programma; (c) due istruzioni chiedono l'accesso all'unica memoria nello stesso ciclo.
 
 <details>
+<summary>🃏 <b>Soluzione</b></summary>
+(a) <b>Hazard di dati</b> (<code>ADD</code> dipende da <code>R1</code> che <code>LOAD</code> sta ancora leggendo); (b) <b>Hazard di controllo</b> (il salto rende incerte le istruzioni già prelevate); (c) <b>Hazard strutturale</b> (due istruzioni contendono la stessa risorsa hardware).
+</details>
+
+<details>
 <summary>🃏 <b>Quali sono i tre tipi di hazard in una pipeline?</b></summary>
 Hazard strutturale (risorsa contesa), hazard di dati (risultato non ancora pronto) e hazard di controllo (salto con istruzione successiva ancora incerta).
 </details>
 
-### 🔍 Stalli e forwarding
+<a id="stalli-e-forwarding"></a>
+### 🔍 Stalli e forwarding risolvono le dipendenze senza rompere il risultato
 
 Quando nasce un hazard, la CPU inserisce uno **stallo**: una pausa di uno o più cicli finché il dato o la risorsa sono pronti. Per ridurre gli stalli sui dati si usa il **forwarding** (inoltro): passare il risultato appena calcolato dalla ALU direttamente allo stadio che ne ha bisogno, senza aspettare che venga scritto nel registro.
 
-### 🤓 Predizione dei salti e superscalari
+<a id="predizione-dei-salti-e-superscalari"></a>
+### 🤓 Predizione dei salti e architetture superscalari spingono oltre la pipeline
 
 Per evitare di fermarsi a ogni `if`, le CPU moderne fanno **predizione dei salti** (*branch prediction*): indovinano in anticipo quale strada prenderà il programma e cominciano a eseguirla. Inoltre i processori moderni sono **superscalari**: hanno più pipeline parallele dentro lo stesso core, così possono iniziare più istruzioni nello stesso ciclo di clock.
 
 ---
 
-## Basi di parallelismo
+<a id="basi-di-parallelismo"></a>
+## Multi-core e thread eseguono più compiti insieme
 
 Finora siamo rimasti dentro un singolo core. Ma la tua CPU oggi ha 4, 8, 16 core. Che cosa cambia?
 
-### ✅ Concorrenza e parallelismo
+<a id="concorrenza-e-parallelismo"></a>
+### ✅ La concorrenza alterna i compiti, il parallelismo li esegue nello stesso istante
 
 Due parole spesso usate come sinonimi, ma diverse:
 
@@ -182,7 +211,8 @@ Due parole spesso usate come sinonimi, ma diverse:
 La concorrenza alterna più attività a turno su una risorsa; il parallelismo le esegue davvero nello stesso istante su più unità di calcolo.
 </details>
 
-### ✅ Multi-core e thread
+<a id="multi-core-e-thread"></a>
+### ✅ I core sono unità fisiche, i thread sono flussi di esecuzione software
 
 - **Core:** una vera e propria CPU completa (con la sua ALU, i suoi registri e la sua pipeline) dentro lo stesso chip. Un processore *quad-core* ha 4 core fisici.
 - **Processo:** un programma in esecuzione, con il proprio spazio di memoria isolato (es. il browser, Python, Spotify).
@@ -195,14 +225,16 @@ La concorrenza alterna più attività a turno su una risorsa; il parallelismo le
 Il core è l'unità hardware fisica che esegue istruzioni; il thread è un flusso di esecuzione software che il sistema operativo assegna a un core.
 </details>
 
-### ✅ Dati e compiti in parallelo
+<a id="dati-e-compiti-in-parallelo"></a>
+### ✅ Il parallelismo divide gli stessi calcoli sui dati o compiti diversi sui core
 
 Quando scrivi un programma parallelo, dividi il lavoro in due modi classici:
 
 - **Parallelismo sui dati (*data parallelism*):** fai la **stessa operazione** su tanti dati diversi nello stesso momento. *Esempio:* applicare un filtro bianco e nero a 1000 foto: ogni core elabora 250 foto.
 - **Parallelismo sui compiti (*task parallelism*):** fai **operazioni diverse** nello stesso momento. *Esempio:* in un gioco, un thread calcola la fisica, uno disegna l'audio, uno gestisce la rete.
 
-### ✅ Perché più core non bastano sempre
+<a id="perché-più-core-non-bastano-sempre"></a>
+### ✅ La parte sequenziale limita il guadagno di più core (legge di Amdahl)
 
 ⚠️ **Errore comune:** «se un programma ci mette 10 secondi su 1 core, su 10 core ci mette 1 secondo».
 
@@ -213,11 +245,17 @@ Questa idea è nota come **legge di Amdahl**: la parte che non si può paralleli
 ✏️ **Prevedi.** Un programma impiega 100 secondi: 80 secondi sono una parte obbligatoriamente sequenziale, 20 secondi si possono dividere tra più core. Passando da 1 core a 4 core, il tempo totale scende a 25 secondi oppure resta sopra gli 80 secondi? Spiega in una frase.
 
 <details>
+<summary>🃏 <b>Soluzione</b></summary>
+Resta <b>sopra gli 80 secondi</b> (circa 85 secondi: 80 + 20 / 4): la parte obbligatoriamente sequenziale da 80 secondi non si può dividere tra i core e fissa il limite minimo.
+</details>
+
+<details>
 <summary>🃏 <b>Perché raddoppiare i core non raddoppia quasi mai la velocità di un programma?</b></summary>
 Perché resta sempre una parte sequenziale del lavoro che non può essere divisa fra più core e fa da collo di bottiglia (legge di Amdahl).
 </details>
 
-### 🔍 Race condition e lock
+<a id="race-condition-e-lock"></a>
+### 🔍 Le race condition si evitano proteggendo i dati condivisi con un lock
 
 Quando due thread lavorano in parallelo sugli stessi dati in memoria, può nascere un bug subdolo chiamato **race condition** («corsa critica»).
 
@@ -227,11 +265,13 @@ Per evitarlo si usa un **lock** (o *mutex*, lucchetto): un thread blocca quel da
 
 ---
 
-## Parallelismo in Python
+<a id="parallelismo-in-python"></a>
+## Il GIL di Python separa l'attesa I/O dal calcolo su più core
 
 Ora portiamo tutto sul terreno che conosci già: **Python**. Se lanci un programma Python sul tuo PC con 8 o 16 core, li sta usando tutti? Quasi sempre la risposta è **no**.
 
-### ✅ Il GIL di Python
+<a id="il-gil-di-python"></a>
+### ✅ Il GIL fa eseguire un solo thread Python alla volta nello stesso processo
 
 Nella versione standard di Python (**CPython**), esiste un lucchetto globale chiamato **GIL** (*Global Interpreter Lock*).
 
@@ -244,7 +284,11 @@ Il GIL permette a **un solo thread alla volta** di eseguire codice Python dentro
 Il Global Interpreter Lock è un lucchetto che in CPython lascia eseguire istruzioni Python a un solo thread alla volta, impedendo ai thread di accelerare i calcoli puri su più core.
 </details>
 
-### ✅ Thread per l'attesa, processi per il calcolo
+<a id="thread-per-lattesa-processi-per-il-calcolo"></a>
+### ✅ Si usano thread per le attese I/O e processi per il calcolo pesante
+
+<img src="Allegati/s4-gil-thread-processi.svg" alt="Schema del GIL in Python: ThreadPoolExecutor per attese di rete/disco contro ProcessPoolExecutor su più core" width="100%">
+*Schema originale per questa dispensa: i thread condividono un solo GIL e accelerano le attese I/O, mentre i processi separati usano più core reali.*
 
 Come si sceglie lo strumento giusto in Python? Dipende da che cosa fa il programma:
 
@@ -256,11 +300,17 @@ Come si sceglie lo strumento giusto in Python? Dipende da che cosa fa il program
 ✏️ **Scegli lo strumento.** Devi scrivere in Python: (a) uno script che controlla lo stato di 50 siti web; (b) uno script che calcola i numeri primi fino a 10 milioni. In quale usi `threading` (o `asyncio`) e in quale `multiprocessing`?
 
 <details>
+<summary>🃏 <b>Soluzione</b></summary>
+(a) <b><code>threading</code></b> (o <code>asyncio</code>), perché controllare siti web è un lavoro <i>I/O-bound</i> dominato dall'attesa di rete; (b) <b><code>multiprocessing</code></b>, perché calcolare numeri primi è <i>CPU-bound</i> e richiede più processi con GIL separati per usare più core.
+</details>
+
+<details>
 <summary>🃏 <b>Quando conviene usare multiprocessing invece di threading in Python?</b></summary>
 Per lavori di calcolo pesante (CPU-bound), perché multiprocessing crea processi separati ognuno con il proprio GIL e sfrutta davvero più core.
 </details>
 
-### 🔍 Esempio eseguibile con concurrent.futures
+<a id="esempio-eseguibile-con-concurrentfutures"></a>
+### 🔍 Esempio eseguibile con `concurrent.futures` per confrontare thread e processi
 
 Il modulo standard `concurrent.futures` offre un modo pulito per usare sia i thread (`ThreadPoolExecutor`) sia i processi (`ProcessPoolExecutor`). Salva questo codice in un file `.py` (su Windows il blocco `if __name__ == "__main__":` è obbligatorio per i processi) ed eseguilo:
 
@@ -294,9 +344,11 @@ Le quattro attese da `0,1 s` con i thread finiscono tutte insieme in circa `0,10
 
 ---
 
-## Oltre la CPU
+<a id="oltre-la-cpu"></a>
+## OpenMP e GPU mostrano come si parallelizza oltre la CPU standard
 
-### 🤓 OpenMP in C e C++
+<a id="openmp-in-c-e-c"></a>
+### 🤓 OpenMP parallelizza i cicli C e C++ con una direttiva del compilatore
 
 Prima che esistessero librerie comode in Python, nei linguaggi compilati come C, C++ e Fortran nacque **OpenMP** (1997): uno standard che permette di parallelizzare un ciclo `for` aggiungendo una sola riga di commento speciale al compilatore:
 
@@ -309,7 +361,8 @@ for (int i = 0; i < 1000000; i++) {
 
 Il compilatore divide automaticamente il milione di iterazioni fra i core della CPU, senza che il programmatore debba gestire i thread a mano. È il motivo per cui OpenMP è rimasto un classico nel calcolo scientifico, e anche il motivo per cui in Python (che è interpretato e ha il GIL) le cose funzionano diversamente.
 
-### 🤓 GPU e calcolo parallelo
+<a id="gpu-e-calcolo-parallelo"></a>
+### 🤓 Le GPU usano migliaia di core semplici per elaborare dati in parallelo
 
 Una **CPU** moderna ha pochi core (8–16) molto grandi, veloci e bravissimi a gestire salti, `if` e programmi complessi. Una **GPU** (scheda video) fa l'opposto: ha **migliaia di core piccolissimi e semplici**, progettati per fare la stessa operazione matematica su milioni di pixel nello stesso istante (parallelismo puro sui dati).
 

@@ -8,9 +8,11 @@
 
 <img src="Allegati/3ei-nov-dic-s5-ripasso-e-collegamenti-mappa-html-1.svg" alt="Mappa mentale: Ripasso e collegamenti" width="100%">
 
-## Il filo del bimestre
+<a id="il-filo-del-bimestre"></a>
+## Il filo del bimestre collega memoria, avvio, VM e parallelismo
 
-### ✅ Tre domande, un solo percorso
+<a id="tre-domande-un-solo-percorso"></a>
+### ✅ Tre domande pratiche collegano tutto il bimestre
 
 Ottobre ha costruito la macchina di Von Neumann dentro la CPU. Novembre e dicembre hanno risposto a tre domande pratiche:
 
@@ -20,7 +22,8 @@ Ottobre ha costruito la macchina di Von Neumann dentro la CPU. Novembre e dicemb
 
 📜 Dalla prima tessera perforata del telaio di Jacquard al PC multi-core con due sistemi operativi, l'idea di fondo non è cambiata: **organizzare lavoro e memoria con compromessi chiari**.
 
-### ✅ Tre strade per mettere Linux sul PC
+<a id="tre-strade-per-mettere-linux-sul-pc"></a>
+### ✅ Live USB, macchina virtuale e dual boot sono tre strade per usare Linux
 
 | Strada | Come funziona | Rischio sui dati | Prestazioni | Unità |
 |---|---|---|---|---|
@@ -30,9 +33,11 @@ Ottobre ha costruito la macchina di Von Neumann dentro la CPU. Novembre e dicemb
 
 ---
 
-## Sintesi rapida delle quattro unità
+<a id="sintesi-rapida-delle-quattro-unità"></a>
+## Sintesi rapida delle quattro unità del bimestre
 
-### ✅ S1: Memorie di massa
+<a id="s1-memorie-di-massa"></a>
+### ✅ S1: Le memorie di massa conservano i dati con tecnologie e rischi diversi
 
 <img src="Allegati/nov-dic-s6-gerarchia-memorie.png" width="560" alt="Gerarchia delle memorie: dai registri alla memoria di massa">
 
@@ -44,20 +49,23 @@ Ottobre ha costruito la macchina di Von Neumann dentro la CPU. Novembre e dicemb
 - **Frammentazione e TRIM:** su HDD i file sparsi rallentano la testina (serve deframmentare); su SSD non si deframmenta mai, si usa **TRIM**.
 - **Danneggiamento:** settori danneggiati (fisici o logici), settori riallocati (di riserva), **SMART** (autodiagnosi, utile ma non infallibile: serve il backup).
 
-### ✅ S2: Accensione, partizioni e dual boot
+<a id="s2-accensione-partizioni-e-dual-boot"></a>
+### ✅ S2: Firmware, partizioni GPT/EFI e bootloader avviano i sistemi operativi
 
 - **Staffetta del boot:** Accensione → Firmware (BIOS/UEFI su scheda madre) → POST → Bootloader (es. GRUB) → Kernel e servizi in RAM.
 - **MBR vs GPT:** MBR sta in 512 byte, massimo 4 partizioni primarie e **2 TB**; GPT supera i 2 TB e ha copia di sicurezza.
 - **Partizioni di avvio:** **EFI (ESP)** contiene i bootloader; poi partizione di sistema e partizione di ripristino.
 - **UEFI e Linux:** ordine di avvio per partire da live USB; dual boot richiede spazio libero, condivisione della EFI e GRUB.
 
-### ✅ S3: Virtualizzazione
+<a id="s3-virtualizzazione"></a>
+### ✅ S3: L'hypervisor isola le macchine virtuali spartendo CPU, RAM e disco dell'host
 
 - **Host** (PC vero), **Guest** (VM con il suo SO), **Hypervisor** (il gestore: Tipo 1 sull'hardware, Tipo 2 sopra il SO dell'host).
 - **Risorse:** CPU a turni (*time-sharing*), RAM a fette fisse, disco virtuale come un file.
 - **Isolamento vs limite:** i guest non si vedono fra loro, ma dipendono tutti dalla RAM e dalla CPU dell'host.
 
-### ✅ S4: Pipelining e parallelismo
+<a id="s4-pipelining-e-parallelismo"></a>
+### ✅ S4: CISC/RISC, pipeline e più core accelerano l'esecuzione entro il limite di Amdahl e del GIL
 
 - **CISC vs RISC:** istruzioni potenti vs istruzioni semplici; la lunghezza fissa RISC facilita la pipeline e il parallelismo.
 - **Pipelining:** 5 stadi (`IF`, `ID`, `EX`, `MEM`, `WB`); non riduce la latenza della singola istruzione, aumenta il **throughput**. Nel modello ideale: $\text{cicli} = \text{stadi} + (\text{istruzioni} - 1)$.
@@ -67,13 +75,16 @@ Ottobre ha costruito la macchina di Von Neumann dentro la CPU. Novembre e dicemb
 
 ---
 
-## Collegamenti fra unità
+<a id="collegamenti-fra-unità"></a>
+## I collegamenti fra unità mostrano come lavorano insieme disco, VM e CPU
 
-### ✅ Disco, partizioni e boot
+<a id="disco-partizioni-e-boot"></a>
+### ✅ Un disco danneggiato o senza partizione EFI impedisce il boot del sistema
 
 Un PC non si avvia se il disco non ha una mappa leggibile: il firmware UEFI cerca una tabella **GPT** e dentro di essa una **partizione EFI** in FAT32. Se sull'SSD si guasta il settore dove sta la tabella (e non c'è copia) o cancelli per sbaglio la partizione EFI, il sistema operativo è ancora intatto nella sua partizione, ma il PC dice *«No bootable device»*.
 
-### 🔍 VM, concorrenza e Python
+<a id="vm-concorrenza-e-python"></a>
+### 🔍 La concorrenza su un solo core spiega sia le VM sia i thread sotto GIL Python
 
 La parola **concorrenza** compare due volte con lo stesso principio:
 - In **S3**, l'hypervisor fa avanzare due VM su un solo core alternandole migliaia di volte al secondo (*tempo condiviso*).
@@ -81,7 +92,8 @@ La parola **concorrenza** compare due volte con lo stesso principio:
 
 In entrambi i casi, finché aspetti qualcosa (rete o disco) l'alternanza sembra velocissima; quando tutti chiedono calcolo puro insieme, il limite di un singolo core o del GIL si vede subito.
 
-### 🔍 Un sintomo, quattro unità
+<a id="un-sintomo-quattro-unità"></a>
+### 🔍 Un sintomo lento sul PC può nascere dal disco, dalla RAM o dalla CPU
 
 🧪 **Caso.** Avvii il PC e noti due problemi: ci mette due minuti ad aprire i file e quando apri una VM Linux dentro Windows tutto scatta.
 
@@ -91,26 +103,49 @@ In entrambi i casi, finché aspetti qualcosa (rete o disco) l'alternanza sembra 
 
 ---
 
-## Esercizi per fissare
+<a id="esercizi-per-fissare"></a>
+## Esercizi per fissare i concetti prima della verifica
 
-### ✅ Riordina e diagnostica
+<a id="riordina-e-diagnostica"></a>
+### ✅ Riordina il boot e diagnostica disco o virtualizzazione
 
 1. **✏️ Riordina il boot (S2).** Scrivi nella giusta sequenza: *GRUB mostra il menu · Il kernel avvia la rete · Premi il pulsante · Il firmware esegue il POST · Il bootloader carica il kernel in RAM*.
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+1) Premi il pulsante · 2) Il firmware esegue il POST · 3) GRUB mostra il menu · 4) Il bootloader carica il kernel in RAM · 5) Il kernel avvia la rete.
+</details>
 2. **✏️ Diagnostica il disco (S1).** Un amico vuole deframmentare il suo nuovo SSD NVMe perché «così va più veloce». Spiegagli in tre righe perché è una cattiva idea e che cosa fa invece il sistema operativo.
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Un SSD non ha testine meccaniche che si spostano: leggere celle non contigue non lo rallenta quasi per nulla. Deframmentare riscriverebbe gigabyte di dati consumando inutilmente le celle flash. Il sistema operativo usa invece il comando <b>TRIM</b> per avvisare il controllore di quali blocchi sono liberi.
+</details>
 3. **✏️ Scegli per Linux (S2–S3).** Un compagno ha un portatile con 8 GB di RAM e vuole provare Linux per un mese senza rischiare i suoi file di scuola. Confronta dual boot e macchina virtuale su rischio, prestazioni e facilità di rimozione.
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Consiglio la <b>macchina virtuale</b> (con 2–3 GB di RAM assegnati): il disco è un singolo file isolato, quindi il rischio per i file di Windows è nullo e per rimuoverla basta chiuderla e cancellare il file. Il dual boot offrirebbe prestazioni piene ma tocca le partizioni del disco ed è più delicato da rimuovere.
+</details>
 
-### 🔍 Prevedi e scegli
+<a id="prevedi-e-scegli"></a>
+### 🔍 Prevedi cicli, hazard, legge di Amdahl e strumenti Python
 
 4. **✏️ Pipeline e hazard (S4).** Data la sequenza `LOAD R1, [20]` seguita da `ADD R2, R1, R3` e `BEQ R2, R0, fine`: individua quali hazard compaiono e calcola quanti cicli richiederebbero 4 istruzioni su 5 stadi nel modello ideale (senza hazard).
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Compaiono un <b>hazard di dati</b> tra <code>LOAD R1</code> e <code>ADD R2, R1, R3</code> (e di nuovo su <code>R2</code> tra <code>ADD</code> e <code>BEQ</code>), più un <b>hazard di controllo</b> sul salto condizionato <code>BEQ</code>. Nel modello ideale, 4 istruzioni su 5 stadi richiedono <code>5 + (4 - 1) = 8 cicli</code>.
+</details>
 5. **✏️ Python e Amdahl (S4).** Uno script Python deve scaricare 100 file da internet e poi sommare tutti i risultati in un'unica lista finale. Quale parte conviene parallelizzare con `ThreadPoolExecutor`? E perché aggiungere 16 core non azzera comunque il tempo totale?
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Conviene parallelizzare con <code>ThreadPoolExecutor</code> lo <b>scaricamento dei 100 file</b>, perché è un lavoro <i>I/O-bound</i> dominato dall'attesa di rete. Aggiungere 16 core non azzera il tempo totale per la <b>legge di Amdahl</b>: la fase sequenziale finale di raccolta e somma resta comunque un limite minimo non comprimibile (oltre ai limiti della rete).
+</details>
 
----
-
-## Mazzo misto finale
+<a id="mazzo-misto-finale"></a>
+## Mazzo misto finale per ripassare tutto il bimestre
 
 *Le domande qui sotto mescolano apposta S1, S2, S3 e S4: rispondi a voce prima di aprire.*
 
-### ✅ Giro veloce: basi
+<a id="giro-veloce-basi"></a>
+### ✅ Giro veloce sulle basi delle quattro unità
 
 <details>
 <summary>🃏 <b>1. Che differenza c'è fra memoria volatile e memoria persistente?</b></summary>
@@ -202,7 +237,8 @@ Il bootloader usato da molte distribuzioni Linux che permette di scegliere quale
 Il core è l'unità di calcolo hardware nella CPU; il thread è un flusso di esecuzione software dentro un programma.
 </details>
 
-### 🔍 Giro misto: tutto il bimestre
+<a id="giro-misto-tutto-il-bimestre"></a>
+### 🔍 Giro misto su dettagli, casi pratici e collegamenti
 
 <details>
 <summary>🃏 <b>19. Perché un SSD da 512 GB viene mostrato come circa 477 GB dal sistema operativo?</b></summary>

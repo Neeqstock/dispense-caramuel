@@ -1,22 +1,23 @@
 mindmap
-  root((Dall'accensione al sistema operativo))
-    Chi parte per primo
-      ✅ RAM vuota e sistema sul disco
-      ✅ Il firmware: BIOS e UEFI
-    La sequenza di avvio
-      ✅ Sei tappe in ordine
-      ✅ POST
-      ✅ Bootloader e kernel
-      🔍 Impostazioni e firmware
+  root((🚀 Dall'accensione al sistema operativo))
+    📜 Il firmware risolve il paradosso dell'accensione senza sistema operativo in RAM
+    Il firmware avvia il computer prima del sistema operativo
+      ✅ La RAM si svuota allo spegnimento e il sistema resta sul disco
+      ✅ Il firmware BIOS o UEFI vive su un chip della scheda madre
+    La sequenza di avvio porta il controllo dal firmware al kernel
+      ✅ Sei tappe portano il PC dall'accensione al desktop
+      ✅ Il POST controlla che i componenti essenziali rispondano
+      ✅ Il bootloader carica il kernel del sistema operativo in RAM
+      🔍 Il firmware legge le impostazioni da una memoria dedicata sulla scheda madre
     La mappa del disco: MBR e GPT
       ✅ MBR e il limite dei 2 TB
-      ✅ GPT
-      ✅ Partizioni di avvio
-    Setup UEFI e ordine di avvio
-      ✅ Ordine di avvio
-      🔍 Secure Boot e CSM
-      🤓 Avvio rapido
-    Installare Linux accanto a Windows
-      ✅ Live USB
-      ✅ Dual boot e GRUB
-      🔍 Rischi e alternative
+      ✅ Lo schema GPT supera il limite dei 2 TB e conserva una copia di sicurezza
+      ✅ La partizione EFI ospita i bootloader accanto alle partizioni di sistema
+    Il setup UEFI decide l'ordine di avvio e la sicurezza
+      ✅ L'ordine di avvio indica alla UEFI su quale disco cercare il bootloader
+      🔍 Secure Boot controlla la firma del bootloader, CSM simula il vecchio BIOS
+      🤓 L'avvio rapido di Windows lascia il disco bloccato per Linux
+    Installare Linux accanto a Windows richiede una live USB e GRUB
+      ✅ La live USB esegue Linux in RAM senza modificare il disco interno
+      ✅ Il dual boot usa la stessa partizione EFI e sceglie il sistema con GRUB
+      🔍 Il dual boot richiede backup per evitare perdite di dati sul disco

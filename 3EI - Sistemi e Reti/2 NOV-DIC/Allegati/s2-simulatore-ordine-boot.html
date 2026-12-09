@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulatore sequenza di boot · 3EI S2</title>
+<style>
+  :root { color-scheme: light; --bg:#f8fafc; --card:#ffffff; --line:#cbd5e1; --text:#0f172a; --muted:#475569; --ok:#16a34a; --bad:#dc2626; --accent:#2563eb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: var(--bg); color: var(--text); }
+  main { max-width: 980px; margin: 24px auto; padding: 0 16px 40px; }
+  h1 { font-size: 1.5rem; margin: 0 0 6px; }
+  p { margin: 0 0 12px; color: var(--muted); }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 16px; }
+  select, button { font: inherit; padding: 8px 12px; border-radius: 8px; border: 1px solid #94a3b8; background: #fff; cursor: pointer; }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .step { display: flex; gap: 10px; align-items: center; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 8px; background: #f8fafc; transition: all .2s; }
+  .step.active { border-color: var(--accent); background: #eff6ff; font-weight: 600; }
+  .step.ok { border-color: var(--ok); background: #f0fdf4; }
+  .step.fail { border-color: var(--bad); background: #fef2f2; color: #991b1b; font-weight: 600; }
+  .badge { font-size: .78rem; padding: 2px 8px; border-radius: 99px; background: #e2e8f0; margin-left: auto; }
+  .screen { background: #09090b; color: #e2e8f0; font: 13.5px/1.55 ui-monospace, Menlo, monospace; border-radius: 10px; padding: 14px; min-height: 210px; white-space: pre-wrap; }
+  .explain { margin-top: 12px; padding: 12px; border-radius: 8px; background: #fefce8; border: 1px solid #fde047; font-size: .92rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🚀 Simulatore della sequenza di boot</h1>
+  <p>Scegli uno scenario (avvio normale o guasto reale) e avanza passo dopo passo per vedere che cosa succede tra chip sulla scheda madre, disco e RAM.</p>
+
+  <div class="controls">
+    <label for="scenario"><strong>Scenario:</strong></label>
+    <select id="scenario">
+      <option value="ok">1. Avvio normale (UEFI + SSD Windows)</option>
+      <option value="usb">2. Chiavetta Linux Live in cima al Boot Order</option>
+      <option value="ram">3. Guasto: banco RAM scollegato</option>
+      <option value="cmos">4. Guasto: batteria CR2032 scarica</option>
+      <option value="efi">5. Guasto: partizione EFI cancellata</option>
+    </select>
+    <button id="prev">← Indietro</button>
+    <button id="next" class="primary">Passo successivo →</button>
+    <button id="reset">Ricomincia</button>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2 style="margin:0 0 10px;font-size:1.05rem;">Le 6 tappe del boot</h2>
+      <div id="steps"></div>
+    </div>
+    <div class="card">
+      <h2 style="margin:0 0 10px;font-size:1.05rem;">Schermo del PC</h2>
+      <div id="screen" class="screen"></div>
+      <div id="explain" class="explain"></div>
+    </div>
+  </div>
+</main>
+<script>
+const TITLES = [
+  ["1. Accensione", "Hardware"],
+  ["2. Firmware (UEFI)", "Chip scheda madre"],
+  ["3. POST", "Chip scheda madre"],
+  ["4. Ordine di avvio", "UEFI → Disco/USB"],
+  ["5. Bootloader", "Disco → RAM"],
+  ["6. Kernel in RAM", "RAM"]
+];
+
+const SCENARIOS = {
+  ok: {
+    failAt: -1,
+    screens: [
+      "Pulsante premuto.\nL'alimentatore stabilizza la tensione: la CPU parte dall'indirizzo fisso del firmware.",
+      "UEFI Firmware v2.14 caricato dal chip flash sulla scheda madre.\nMemoria RAM attualmente vuota.",
+      "POST in corso...\n- CPU: OK\n- RAM 16 GB: OK\n- Tastiera / GPU: OK",
+      "Ordine di avvio letto:\n1. NVMe SSD Interno (GPT)\nCerco la partizione EFI (FAT32)...",
+      "Carico \\EFI\\Microsoft\\Boot\\bootmgfw.efi in RAM.\nIl bootloader legge il disco e avvia Windows.",
+      "Kernel Windows caricato in RAM.\nDriver attivi, rete connessa → Schermata di accesso."
+    ],
+    notes: [
+      "Senza corrente e senza firmware su chip, la CPU non saprebbe leggere neppure un byte dal disco.",
+      "Il firmware è già pronto sulla scheda madre: non svanisce quando spegni il PC.",
+      "Tutti i componenti essenziali rispondono: ora la RAM può ospitare i programmi successivi.",
+      "La UEFI legge la tabella GPT del primo disco trovato e cerca la partizione EFI.",
+      "Il bootloader fa da ponte tra il firmware (semplice) e il sistema operativo (enorme).",
+      "Il sistema operativo ora gira in RAM: il firmware ha finito la sua staffetta."
+    ]
+  },
+  usb: {
+    failAt: -1,
+    screens: [
+      "Pulsante premuto. La CPU punta al chip del firmware.",
+      "UEFI Firmware attivo. Letto l'ordine di avvio salvato.",
+      "POST completato: CPU e 16 GB di RAM pronti.",
+      "Ordine di avvio:\n1. USB Flash Drive (trovata!)\n2. NVMe SSD Interno (saltato)",
+      "Avvio GRUB dalla chiavetta USB.\nMenu: *Try or Install Ubuntu*",
+      "Kernel Linux caricato dalla chiavetta direttamente in RAM.\nDesktop live attivo: il disco interno non è stato toccato!"
+    ],
+    notes: [
+      "Inizio identico a qualsiasi accensione.",
+      "La UEFI legge l'ordine di avvio personalizzato nel setup.",
+      "Il POST verifica anche che le porte USB siano attive.",
+      "Poiché la chiavetta è al primo posto, l'SSD con Windows non viene nemmeno avviato.",
+      "La live USB contiene il proprio bootloader EFI.",
+      "Perfetto per provare Linux o salvare dati senza scrivere sull'SSD interno."
+    ]
+  },
+  ram: {
+    failAt: 2,
+    screens: [
+      "Pulsante premuto. La CPU si sveglia e legge il chip del firmware.",
+      "UEFI Firmware avviato dal chip sulla scheda madre.",
+      "POST in corso...\n- CPU: OK\n- RAM: ERRORE! Nessun modulo rilevato.\nBeep codice errore (3 bip lunghi). Schermo nero."
+    ],
+    notes: [
+      "La corrente arriva regolarmente alla scheda madre.",
+      "Il firmware parte comunque perché vive sul chip, non in RAM.",
+      "Stop al POST! Senza RAM funzionante non c'è dove caricare bootloader o kernel."
+    ]
+  },
+  cmos: {
+    failAt: 3,
+    screens: [
+      "Pulsante premuto. La CPU legge il chip del firmware.",
+      "UEFI Firmware avviato, ma...\n⚠️ CMOS Checksum Bad / Date & Time Not Set!",
+      "POST completato: CPU e RAM funzionano, ma la configurazione è tornata ai valori di fabbrica.",
+      "Ordine di avvio azzerato: l'ora è 01/01/2018 e la chiavetta USB impostata prima non è più al primo posto."
+    ],
+    notes: [
+      "Il PC si accende normalmente.",
+      "La pila a bottone CR2032 è scarica: il firmware non è sparito (è in flash), ma ha perso le impostazioni.",
+      "La RAM e la CPU funzionano comunque.",
+      "Senza batteria tampone, devi reimpostare data, ora e ordine di avvio (o cambiare la pila)."
+    ]
+  },
+  efi: {
+    failAt: 4,
+    screens: [
+      "Pulsante premuto. Avvio CPU.",
+      "UEFI Firmware attivo dal chip.",
+      "POST completato: CPU e 16 GB di RAM OK.",
+      "Controllo dischi: NVMe SSD trovato (GPT).",
+      "❌ Reboot and Select proper Boot device\n(No bootable EFI partition found!)"
+    ],
+    notes: [
+      "Tutto regolare sull'hardware.",
+      "Il firmware funziona regolarmente.",
+      "Nessun guasto fisico su CPU o RAM.",
+      "Il disco è collegato e visibile.",
+      "Errore classico da partizionamento sbagliato: Windows/Linux sono ancora nella loro partizione dati, ma manca la partizione EFI con il bootloader!"
+    ]
+  }
+};
+
+let step = 0;
+const sel = document.getElementById('scenario');
+const stepsEl = document.getElementById('steps');
+const screenEl = document.getElementById('screen');
+const explainEl = document.getElementById('explain');
+
+function render() {
+  const sc = SCENARIOS[sel.value];
+  const maxStep = sc.screens.length - 1;
+  if (step > maxStep) step = maxStep;
+
+  stepsEl.innerHTML = TITLES.map(([name, where], i) => {
+    let cls = 'step';
+    if (i === sc.failAt && step >= i) cls += ' fail';
+    else if (i === step) cls += ' active';
+    else if (i < step && (sc.failAt === -1 || i < sc.failAt)) cls += ' ok';
+    return `<div class="${cls}"><span>${name}</span><span class="badge">${where}</span></div>`;
+  }).join('');
+
+  screenEl.textContent = sc.screens[step];
+  explainEl.textContent = sc.notes[step];
+  document.getElementById('prev').disabled = step === 0;
+  document.getElementById('next').disabled = step >= maxStep;
+}
+
+sel.addEventListener('change', () => { step = 0; render(); });
+document.getElementById('prev').addEventListener('click', () => { if (step > 0) { step--; render(); } });
+document.getElementById('next').addEventListener('click', () => {
+  const maxStep = SCENARIOS[sel.value].screens.length - 1;
+  if (step < maxStep) { step++; render(); }
+});
+document.getElementById('reset').addEventListener('click', () => { step = 0; render(); });
+render();
+</script>
+</body>
+</html>

@@ -1,26 +1,27 @@
 mindmap
-  root((Memorie di massa))
-    Memoria volatile e persistente
-      ✅ Volatile e persistente
-      ✅ Memoria di massa nella gerarchia
-    HDD e SSD
-      ✅ HDD meccanico
-      ✅ SSD a stato solido
-      ✅ Confronto RAM, SSD, HDD e USB
-      🔍 Capacità reale: GB e GiB
-    Formato e interfaccia
+  root((💾 Memorie di massa))
+    📜 La storia dei dischi spiega perché partiamo dalla memoria di massa
+    La memoria volatile perde i dati, quella persistente li conserva
+      ✅ La differenza tra memoria volatile e memoria persistente
+      ✅ La memoria di massa sta alla base della gerarchia delle memorie
+    Dischi meccanici HDD e memorie a stato solido SSD
+      ✅ L'HDD usa piatti magnetici rotanti e una testina meccanica
+      ✅ L'SSD usa chip flash senza parti meccaniche in movimento
+      ✅ Confronto diretto fra RAM, SSD, HDD e chiavetta USB
+      🔍 La capacità reale cambia fra GB decimali e GiB binari
+    Formato fisico e interfaccia di collegamento sono scelte indipendenti
       ✅ Formato fisico
-      ✅ Interfaccia e protocollo
-      🔍 Partizioni e file system
-      🔍 Journaling: il diario del file system
-    Frammentazione e deframmentazione
-      ✅ Frammentazione su HDD
-      ✅ SSD: niente deframmentazione
-      ✅ TRIM
-    Danneggiamento dei supporti
-      ✅ Settori danneggiati e riallocati
-      ✅ Stato SMART
-      🔍 Guasti tipici di HDD e SSD
-      🤓 Usura flash e strumenti reali
-    Cancellazione
-      🔍 Cancellare non vuol dire sparire
+      ✅ Interfaccia e protocollo stabiliscono come viaggiano i dati
+      🔍 Partizioni e file system dividono e organizzano lo spazio sul disco
+      🔍 Il journaling annota le modifiche al catalogo prima di applicarle
+    La frammentazione rallenta i dischi meccanici, non gli SSD
+      ✅ I file sparsi su un HDD costringono la testina a saltare
+      ✅ Gli SSD non vanno deframmentati perché non hanno parti mobili
+      ✅ Il comando TRIM avvisa l'SSD di quali blocchi sono liberi
+    I dischi si usurano e segnalano i guasti con i settori riallocati e SMART
+      ✅ Settori danneggiati fisici o logici e settori di riserva riallocati
+      ✅ Lo stato SMART raccoglie i segnali di allarme interni del disco
+      🔍 HDD e SSD si rompono per cause diverse tra meccanica e usura flash
+      🤓 Wear leveling e strumenti reali per leggere i dati SMART
+    Cancellare un file toglie solo la voce dal catalogo
+      🔍 Svuotare il Cestino non elimina subito i byte su HDD, mentre TRIM avvisa l'SSD

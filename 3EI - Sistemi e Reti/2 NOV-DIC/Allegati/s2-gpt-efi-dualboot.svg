@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 230" width="840" height="230" style="background:#fffdf8;border-radius:12px;">
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2563eb"/>
+    </marker>
+    <style>
+      .title { font: 700 18px "Segoe UI", system-ui, sans-serif; fill: #1e293b; }
+      .sub { font: 600 13.5px "Segoe UI", system-ui, sans-serif; fill: #334155; }
+      .txt { font: 500 12.5px "Segoe UI", system-ui, sans-serif; fill: #334155; }
+      .code { font: 600 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+      .small { font: 500 11px "Segoe UI", system-ui, sans-serif; fill: #475569; }
+    </style>
+  </defs>
+
+
+  <text x="24" y="32" class="title">Mappa di un SSD con tabella GPT in dual boot (Windows + Linux)</text>
+  <rect x="24" y="58" width="792" height="106" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+
+  <rect x="34" y="70" width="90" height="82" rx="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1.8"/>
+  <text x="79" y="102" text-anchor="middle" class="sub">GPT</text>
+  <text x="79" y="122" text-anchor="middle" class="small">Tabella</text>
+  <text x="79" y="138" text-anchor="middle" class="small">principale</text>
+
+  <rect x="132" y="70" width="146" height="82" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="205" y="96" text-anchor="middle" class="sub">EFI (ESP)</text>
+  <text x="205" y="115" text-anchor="middle" class="small">100–500 MB · FAT32</text>
+  <text x="205" y="136" text-anchor="middle" class="code">WinBoot + GRUB</text>
+
+  <rect x="286" y="70" width="220" height="82" rx="8" fill="#eef6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="396" y="100" text-anchor="middle" class="sub">Windows (C:)</text>
+  <text x="396" y="120" text-anchor="middle" class="small">File system NTFS</text>
+  <text x="396" y="138" text-anchor="middle" class="small">Ridotta per far spazio</text>
+
+  <rect x="514" y="70" width="160" height="82" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="594" y="100" text-anchor="middle" class="sub">Linux (/)</text>
+  <text x="594" y="120" text-anchor="middle" class="small">File system ext4</text>
+  <text x="594" y="138" text-anchor="middle" class="small">Nuova partizione</text>
+
+  <rect x="682" y="70" width="66" height="82" rx="8" fill="#fdf2f8" stroke="#db2777" stroke-width="1.8"/>
+  <text x="715" y="106" text-anchor="middle" class="small">Ripristino</text>
+  <text x="715" y="124" text-anchor="middle" class="small">WinRE</text>
+
+  <rect x="756" y="70" width="50" height="82" rx="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1.8"/>
+  <text x="781" y="106" text-anchor="middle" class="small">Copia</text>
+  <text x="781" y="124" text-anchor="middle" class="small">GPT</text>
+
+  <text x="24" y="196" class="txt">La UEFI legge la partizione EFI condivisa e avvia GRUB, che lascia scegliere tra Linux e Windows.</text>
+
+</svg>

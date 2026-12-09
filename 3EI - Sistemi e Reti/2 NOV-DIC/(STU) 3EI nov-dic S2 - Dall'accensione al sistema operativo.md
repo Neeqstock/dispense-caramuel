@@ -12,7 +12,8 @@
 
 <img src="Allegati/3ei-nov-dic-s2-dall-accensione-al-sistema-operativo-mappa-html-1.svg" alt="Mappa mentale: Dall'accensione al sistema operativo" width="100%">
 
-## 📜 Il problema dell'uovo e della gallina
+<a id="il-problema-delluovo-e-della-gallina"></a>
+## 📜 Il firmware risolve il paradosso dell'accensione senza sistema operativo in RAM
 
 Ogni mattina premi il pulsante di accensione del tuo PC e, dopo qualche secondo, compare la schermata di blocco. Eppure, un attimo prima di premere quel pulsante, la RAM era completamente vuota e nessun programma stava girando. Come fa una macchina che parte da zero a caricare un sistema operativo grande decine di gigabyte? È il problema dell'uovo e della gallina: per far partire un programma dal disco serve un altro programma che sappia leggere il disco.
 
@@ -22,9 +23,11 @@ E questo è esattamente il momento in cui il nostro filo rosso entra nel vivo: <
 
 ---
 
-## Chi parte per primo
+<a id="chi-parte-per-primo"></a>
+## Il firmware avvia il computer prima del sistema operativo
 
-### ✅ RAM vuota e sistema sul disco
+<a id="ram-vuota-e-sistema-sul-disco"></a>
+### ✅ La RAM si svuota allo spegnimento e il sistema resta sul disco
 
 Quando il PC è spento:
 
@@ -40,7 +43,8 @@ Appena dai corrente, la CPU non sa ancora che cosa sia un file, una cartella o u
 Perché la RAM è vuota e la CPU non sa ancora leggere i file sul disco senza un programma iniziale già pronto.
 </details>
 
-### ✅ Il firmware: BIOS e UEFI
+<a id="il-firmware-bios-e-uefi"></a>
+### ✅ Il firmware BIOS o UEFI vive su un chip della scheda madre
 
 La soluzione al problema dell'uovo e della gallina è il **firmware**: un piccolo programma già salvato in una **memoria non volatile** (flash/ROM) direttamente sulla **scheda madre**. Non si cancella quando spegni il PC.
 
@@ -64,9 +68,18 @@ Svolgono lo stesso compito di avvio, ma BIOS è il sistema storico e UEFI è lo 
 
 ---
 
-## La sequenza di avvio
+<a id="la-sequenza-di-avvio"></a>
+## La sequenza di avvio porta il controllo dal firmware al kernel
 
-### ✅ Sei tappe in ordine
+<a id="sei-tappe-in-ordine"></a>
+### ✅ Sei tappe portano il PC dall'accensione al desktop
+
+<img src="Allegati/s2-sequenza-boot.svg" alt="Schema della sequenza di avvio in sei tappe: accensione, firmware, POST, ordine di avvio, bootloader e kernel" width="100%">
+*Schema originale per questa dispensa: la staffetta dall'accensione al sistema operativo, dal chip sulla scheda madre alla RAM.*
+
+🎮 **Metti alla prova la sequenza:**
+- [Operazione Boot — Il portatile di Giacomo](Operazione%20Boot.html) ([versione online](https://neeqstock.github.io/dispense-caramuel/3EI%20-%20Sistemi%20e%20Reti/2%20NOV-DIC/Operazione%20Boot.html)) — simulazione completa dell'installazione Linux con POST, UEFI, BitLocker e GRUB.
+- [Simulatore della sequenza di boot](Allegati/s2-simulatore-ordine-boot.html) ([versione online](https://neeqstock.github.io/dispense-caramuel/3EI%20-%20Sistemi%20e%20Reti/2%20NOV-DIC/Allegati/s2-simulatore-ordine-boot.html)) — avanza tappa per tappa tra chip, disco e RAM e prova guasti reali (RAM assente, pila CR2032 scarica, partizione EFI mancante).
 
 Il **boot** (abbreviazione di *bootstrap*) è una **staffetta**: ogni programma prepara il terreno a un programma più grande e gli passa il testimone. *Limite della metafora:* in una staffetta i corridori sono alla pari; nel boot ogni corridore sa fare molte più cose del precedente.
 
@@ -84,15 +97,22 @@ Il **boot** (abbreviazione di *bootstrap*) è una **staffetta**: ogni programma 
 Accensione, firmware, POST, bootloader, caricamento del sistema operativo, sistema operativo in esecuzione.
 </details>
 
-### ✅ POST
+<a id="post"></a>
+### ✅ Il POST controlla che i componenti essenziali rispondano
 
 **POST** (*Power-On Self-Test*, auto-test all'accensione) è il controllo rapido che il firmware fa sui componenti essenziali. Se un banco di RAM è staccato o guasto, il POST si ferma e il PC avvisa con dei bip o una spia lampeggiante, perché senza RAM funzionante non c'è dove caricare il sistema.
 
-### ✅ Bootloader e kernel
+<a id="bootloader-e-kernel"></a>
+### ✅ Il bootloader carica il kernel del sistema operativo in RAM
 
 Il firmware non conosce i dettagli di Windows o Linux. Il **bootloader** è il ponte: un piccolo programma che sa leggere il disco, mostrare un menu se ci sono più sistemi (per esempio **GRUB** su Linux) e caricare in RAM il **kernel**, cioè il nucleo del sistema operativo.
 
 ✏️ **Riordina senza guardare.** Metti in ordine: *kernel in esecuzione, POST, accensione, bootloader, firmware*. Per ciascuno, scrivi se il programma sta sul chip, sul disco o in RAM.
+
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Ordine: 1) <b>accensione</b> (alimentazione); 2) <b>firmware</b> (sul chip della scheda madre); 3) <b>POST</b> (eseguito dal firmware sul chip); 4) <b>bootloader</b> (letto dal disco nella partizione EFI e caricato in RAM); 5) <b>kernel in esecuzione</b> (caricato in RAM dal disco).
+</details>
 
 <details>
 <summary>🃏 <b>Che cos'è il POST?</b></summary>
@@ -103,7 +123,8 @@ Il controllo iniziale che il firmware esegue all'accensione per verificare che C
 Il piccolo programma caricato dal firmware che trova il sistema operativo sul disco e ne carica il kernel in RAM.
 </details>
 
-### 🔍 Impostazioni e firmware
+<a id="impostazioni-e-firmware"></a>
+### 🔍 Il firmware legge le impostazioni da una memoria dedicata sulla scheda madre
 
 Il firmware è un **programma**; le sue preferenze (data, ora, ordine di avvio) sono **dati** salvati in una piccola memoria sulla scheda madre alimentata da una batteria a bottone (spesso una pila CR2032). Se quella batteria si scarica dopo molti anni, il firmware non sparisce, ma dimentica l'ora e le impostazioni.
 
@@ -127,21 +148,33 @@ L'MBR ha due limiti rigidi:
 Al massimo 4 partizioni primarie e un limite di capacità di circa 2 TB per il disco.
 </details>
 
-### ✅ GPT
+<a id="gpt"></a>
+### ✅ Lo schema GPT supera il limite dei 2 TB e conserva una copia di sicurezza
 
 **GPT** (*GUID Partition Table*) è lo schema moderno progettato insieme alla **UEFI**. Supera i limiti dell'MBR:
 
 - Supporta dischi enormi (ben oltre i 2 TB, fino a miliardi di terabyte) e fino a 128 partizioni standard senza trucchi.
 - Tiene una **copia di sicurezza** della tabella alla fine del disco e usa un controllo di integrità (CRC): se l'inizio del disco si corrompe, il sistema può recuperare la mappa.
 
+🎮 **Visualizzazione interattiva:** [Simulatore MBR vs GPT e Dual Boot](Allegati/s2-simulatore-partizioni-mbr-gpt.html) ([versione online](https://neeqstock.github.io/dispense-caramuel/3EI%20-%20Sistemi%20e%20Reti/2%20NOV-DIC/Allegati/s2-simulatore-partizioni-mbr-gpt.html)) — confronta un SSD da 512 GB e uno da 4 TB in MBR e GPT, poi simula la riduzione di Windows `C:` e l'aggiunta di Linux.
+
 ✏️ **Prevedi e spiega.** Compri un SSD nuovo da 4 TB per il tuo PC fisso. Puoi formattarlo con schema MBR se vuoi usarlo tutto? Perché?
+
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+No: lo schema MBR indirizza al massimo circa <b>2 TB</b> (con settori da 512 byte). Su un disco da 4 TB, gli altri 2 TB resterebbero inutilizzabili: serve lo schema <b>GPT</b>.
+</details>
 
 <details>
 <summary>🃏 <b>Perché oggi si usa GPT invece di MBR?</b></summary>
 Perché GPT supera il limite dei 2 TB e delle 4 partizioni dell'MBR, e conserva una copia di sicurezza della tabella delle partizioni.
 </details>
 
-### ✅ Partizioni di avvio
+<a id="partizioni-di-avvio"></a>
+### ✅ La partizione EFI ospita i bootloader accanto alle partizioni di sistema
+
+<img src="Allegati/s2-gpt-efi-dualboot.svg" alt="Schema disco GPT in dual boot: partizione EFI condivisa da Windows Boot Manager e GRUB, partizione Windows NTFS e partizione Linux ext4" width="100%">
+*Schema originale per questa dispensa: in un disco GPT con dual boot, Windows e Linux condividono la stessa partizione EFI ma occupano partizioni dati separate.*
 
 Se apri lo strumento di gestione dei dischi sul tuo PC Windows, non vedrai una sola partizione `C:`, ma diverse partizioni piccole attorno a essa. Ognuna ha un ruolo preciso:
 
@@ -155,6 +188,9 @@ Se apri lo strumento di gestione dei dischi sul tuo PC Windows, non vedrai una s
 
 🛠️ **Sul tuo dispositivo:** su Windows clicca con il tasto destro sul pulsante Start → **Gestione disco**. Vedrai esattamente queste partizioni in sola lettura: osserva dove sta la partizione di sistema EFI e quanto è piccola rispetto a `C:`.
 
+<img src="Allegati/s2-screen-gestione-disco.svg" alt="Schermata di Gestione disco su Windows prima e dopo la riduzione del volume per Linux" width="100%">
+*Come appare Gestione disco su Windows (`diskmgmt.msc`): in alto la situazione iniziale su disco GPT, in basso lo spazio liberato riducendo `C:` per Linux.*
+
 <details>
 <summary>🃏 <b>Che cosa contiene la partizione EFI (ESP)?</b></summary>
 Contiene i bootloader dei sistemi operativi installati, così la UEFI sa che cosa avviare.
@@ -166,9 +202,11 @@ Contiene gli strumenti di emergenza per avviare e riparare il sistema operativo 
 
 ---
 
-## Setup UEFI e ordine di avvio
+<a id="setup-uefi-e-ordine-di-avvio"></a>
+## Il setup UEFI decide l'ordine di avvio e la sicurezza
 
-### ✅ Ordine di avvio
+<a id="ordine-di-avvio"></a>
+### ✅ L'ordine di avvio indica alla UEFI su quale disco cercare il bootloader
 
 Di solito il PC cerca il bootloader sull'SSD interno e avvia Windows. Ma se vuoi installare Linux (o avviare uno strumento di emergenza), devi far partire il PC da una **chiavetta USB**.
 
@@ -176,29 +214,36 @@ Nel menu di configurazione della UEFI c'è l'**ordine di avvio** (*boot order*):
 
 **Come si entra nel setup UEFI:** subito dopo aver premuto il tasto di accensione, prima che compaia Windows, si preme un tasto specifico che dipende dal produttore del PC (i più comuni sono **F2**, **Canc / DEL**, **F10**, **F12** o **Esc**, spesso indicati per un secondo sullo schermo iniziale). Oggi Windows permette anche di entrarci riavviando dalle impostazioni di ripristino (*Avvio avanzato*).
 
+<img src="Allegati/s2-screen-msinfo32-uefi.svg" alt="Confronto tra la finestra Informazioni di sistema (msinfo32) e la schermata Boot Order nel setup UEFI" width="100%">
+*A sinistra `msinfo32` su Windows (solo lettura: mostra `UEFI` e `Secure Boot`); a destra la scheda `Boot` del setup UEFI con la chiavetta USB al primo posto.*
+
 <details>
 <summary>🃏 <b>A che cosa serve cambiare l'ordine di avvio nella UEFI?</b></summary>
 Serve a dire al firmware di provare prima un altro dispositivo (per esempio una chiavetta USB) invece del disco interno.
 </details>
 
-### 🔍 Secure Boot e CSM
+<a id="secure-boot-e-csm"></a>
+### 🔍 Secure Boot controlla la firma del bootloader, CSM simula il vecchio BIOS
 
 Dentro il setup UEFI compaiono spesso due opzioni importanti quando si parla di altri sistemi operativi:
 
 - **Secure Boot:** un controllo di sicurezza che fa partire solo bootloader con una **firma digitale** riconosciuta, per bloccare virus che provano a nascondersi prima del sistema operativo. Le distribuzioni Linux più diffuse (come Ubuntu) hanno firme riconosciute e funzionano anche con Secure Boot attivo.
 - **CSM (*Compatibility Support Module* / Legacy):** una modalità di compatibilità che fa comportare la UEFI come un vecchio BIOS (per avviare dischi MBR molto vecchi). Sui PC recenti si tiene quasi sempre disattivata.
 
-### 🤓 Avvio rapido di Windows
+<a id="avvio-rapido-di-windows"></a>
+### 🤓 L'avvio rapido di Windows lascia il disco bloccato per Linux
 
 Quando clicchi *Arresta il sistema* su Windows, spesso il PC non si spegne del tutto: con l'**Avvio rapido** (*Fast Startup*) salva su disco lo stato del kernel per ripartire prima. Questo crea un problema pratico se usi due sistemi sullo stesso PC: Windows lascia il disco «bloccato» a metà, quindi Linux non può scrivere sulla partizione di Windows senza rischiare errori. Il comando **Riavvia**, invece, fa una chiusura completa.
 
 ---
 
-## Installare Linux accanto a Windows
+<a id="installare-linux-accanto-a-windows"></a>
+## Installare Linux accanto a Windows richiede una live USB e GRUB
 
 Eccoci al cuore del nostro filo rosso: *come si mette Linux su un PC che ha già Windows?*
 
-### ✅ Live USB
+<a id="live-usb"></a>
+### ✅ La live USB esegue Linux in RAM senza modificare il disco interno
 
 Prima di modificare il disco fisso, quasi tutte le distribuzioni Linux permettono di avviare una **live USB**: una chiavetta USB avviabile che contiene un intero sistema Linux funzionante.
 
@@ -213,7 +258,8 @@ Scegliendo la chiavetta dall'ordine di avvio della UEFI, il sistema operativo pa
 È una chiavetta avviabile che fa girare Linux in RAM senza toccare il disco interno, permettendo di provare la compatibilità prima di installare.
 </details>
 
-### ✅ Dual boot e GRUB
+<a id="dual-boot-e-grub"></a>
+### ✅ Il dual boot usa la stessa partizione EFI e sceglie il sistema con GRUB
 
 Avere due sistemi operativi sullo stesso disco si chiama **dual boot**. Installare Linux accanto a Windows richiede **tre decisioni** precise (nessuna va fatta a caso):
 
@@ -221,14 +267,23 @@ Avere due sistemi operativi sullo stesso disco si chiama **dual boot**. Installa
 2. **Condividere la partizione EFI:** non serve creare una seconda partizione EFI; l'installer di Linux aggiunge il proprio bootloader dentro la **stessa partizione EFI** già usata da Windows.
 3. **Scegliere il sistema all'accensione con GRUB:** Linux installa **GRUB** (*Grand Unified Bootloader*). Da quel momento, quando accendi il PC, la UEFI avvia GRUB, che ti mostra un menu per scegliere se far partire Linux oppure Windows.
 
+<img src="Allegati/s2-screen-grub-ubuntu.svg" alt="Schermata dell'installer Ubuntu con l'opzione accanto a Windows Boot Manager e menu di avvio GNU GRUB" width="100%">
+*A sinistra la scelta sicura nell'installer di Ubuntu (*Installa accanto a Windows Boot Manager*); a destra il menu GRUB che compare all'accensione.*
+
 ✏️ **Metti in ordine le tre decisioni.** Un tuo compagno vuole installare Linux accanto a Windows. Scrivi in tre frasi semplici che cosa succede allo spazio sul disco, alla partizione EFI e alla schermata di accensione.
+
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+1) <b>Spazio sul disco:</b> si riduce la partizione di Windows (<code>C:</code>) per ricavare spazio libero dove creare la partizione Linux (di solito <code>ext4</code>). 2) <b>Partizione EFI:</b> non se ne crea una nuova, ma Linux aggiunge il file di GRUB dentro la stessa partizione EFI già usata da Windows. 3) <b>Schermata di accensione:</b> all'avvio la UEFI lancia GRUB, che mostra il menu per scegliere Linux o Windows.
+</details>
 
 <details>
 <summary>🃏 <b>Che cos'è il dual boot e quale ruolo ha GRUB?</b></summary>
 Il dual boot è la presenza di due sistemi operativi sullo stesso disco; GRUB è il bootloader che mostra il menu all'accensione per scegliere quale avviare.
 </details>
 
-### 🔍 Rischi e alternative
+<a id="rischi-e-alternative"></a>
+### 🔍 Il dual boot richiede backup per evitare perdite di dati sul disco
 
 Il dual boot fa girare Linux **direttamente sull'hardware**, a piena velocità, ma ha due rischi reali:
 

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 320" width="880" height="320" style="background:#f8fafc;border-radius:12px;">
+  <style>
+    .title { font: 700 15px "Segoe UI", system-ui, sans-serif; fill: #0f172a; }
+    .hdr { font: 700 13px "Segoe UI", system-ui, sans-serif; fill: #ffffff; }
+    .lbl { font: 600 12.5px "Segoe UI", system-ui, sans-serif; fill: #334155; }
+    .val { font: 500 12.5px ui-monospace, Menlo, monospace; fill: #0f172a; }
+    .uefi-t { font: 700 13px ui-monospace, Menlo, monospace; fill: #facc15; }
+    .uefi { font: 500 12.5px ui-monospace, Menlo, monospace; fill: #e2e8f0; }
+    .small { font: 500 11px "Segoe UI", system-ui, sans-serif; fill: #475569; }
+  </style>
+
+  <!-- Finestra msinfo32 -->
+  <rect x="18" y="18" width="404" height="284" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="18" y="18" width="404" height="30" rx="8" fill="#1e40af"/>
+  <rect x="18" y="40" width="404" height="8" fill="#1e40af"/>
+  <text x="32" y="38" class="hdr">Informazioni di sistema (msinfo32)</text>
+  <text x="32" y="72" class="lbl">Elemento</text>
+  <text x="230" y="72" class="lbl">Valore</text>
+  <line x1="28" y1="80" x2="410" y2="80" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="32" y="102" class="lbl">Nome SO</text><text x="230" y="102" class="val">Microsoft Windows 11</text>
+  <text x="32" y="128" class="lbl">Versione/data BIOS</text><text x="230" y="128" class="val">InsydeH2O 1.14</text>
+  <rect x="26" y="138" width="388" height="28" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="32" y="157" class="lbl">Modalità BIOS</text><text x="230" y="157" class="val">UEFI</text>
+  <rect x="26" y="172" width="388" height="28" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="32" y="191" class="lbl">Stato avvio protetto</text><text x="230" y="191" class="val">Attivato (Secure Boot)</text>
+  <text x="32" y="220" class="lbl">Memoria fisica (RAM)</text><text x="230" y="220" class="val">16,0 GB</text>
+  <text x="32" y="246" class="lbl">Tipo di sistema</text><text x="230" y="246" class="val">PC basato su x64</text>
+  <text x="32" y="284" class="small">Sola lettura su Windows: mostra subito se usi UEFI e Secure Boot.</text>
+
+  <!-- Schermata Setup UEFI -->
+  <rect x="444" y="18" width="418" height="284" rx="8" fill="#0f2957" stroke="#1e3a8a" stroke-width="2.5"/>
+  <rect x="444" y="18" width="418" height="30" rx="8" fill="#172554"/>
+  <rect x="444" y="40" width="418" height="8" fill="#172554"/>
+  <text x="458" y="38" class="uefi-t">UEFI Setup Utility · Scheda [Boot]</text>
+
+  <text x="460" y="72" class="uefi">Boot Mode:</text><text x="660" y="72" class="uefi-t">[UEFI Only]</text>
+  <text x="460" y="96" class="uefi">Secure Boot:</text><text x="660" y="96" class="uefi-t">[Enabled]</text>
+  <text x="460" y="120" class="uefi">CSM (Legacy Support):</text><text x="660" y="120" class="uefi">[Disabled]</text>
+
+  <line x1="458" y1="134" x2="846" y2="134" stroke="#3b82f6" stroke-width="1"/>
+  <text x="460" y="156" class="uefi-t">Boot Option Priorities (Ordine di avvio):</text>
+
+  <rect x="460" y="168" width="382" height="28" rx="4" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="470" y="187" class="uefi-t">1st Boot:  USB Flash Drive (Ubuntu Live)</text>
+
+  <rect x="460" y="202" width="382" height="26" rx="4" fill="#172554" stroke="#475569" stroke-width="1"/>
+  <text x="470" y="220" class="uefi">2nd Boot:  Windows Boot Manager (NVMe SSD)</text>
+
+  <rect x="460" y="234" width="382" height="26" rx="4" fill="#172554" stroke="#475569" stroke-width="1"/>
+  <text x="470" y="252" class="uefi">3rd Boot:  Network PXE Boot</text>
+
+  <text x="460" y="286" class="uefi" style="font-size:11px;fill:#93c5fd">F5/F6 sposta ordine · F10 Save &amp; Exit · ESC Annulla</text>
+</svg>

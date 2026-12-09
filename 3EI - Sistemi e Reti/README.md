@@ -39,6 +39,29 @@ Confrontiamo memorie volatili e persistenti, **HDD e SSD**, formati e collegamen
 
 Con **host, guest e hypervisor** vediamo come una macchina virtuale condivide CPU, RAM e disco e che cosa cambia rispetto al dual boot. Infine: CISC/RISC, **pipeline a cinque stadi**, latenza e throughput, hazard; concorrenza e parallelismo, core e thread, legge di Amdahl e uso di thread e processi in Python con i limiti del GIL.
 
+<details open>
+<summary>🗺️ <b>Mappa del programma di novembre-dicembre</b></summary>
+<table>
+  <tr>
+    <td rowspan="4" valign="middle"><b>Sistemi 3EI</b></td>
+    <td valign="top"><code>╭──</code></td>
+    <td valign="top"><b>S1 · Memorie di massa</b> — Volatile vs persistente, HDD e SSD, formato vs interfaccia, frammentazione, TRIM, settori danneggiati e SMART</td>
+  </tr>
+  <tr>
+    <td valign="top"><code>├──</code></td>
+    <td valign="top"><b>S2 · Accensione e partizioni</b> — Sequenza di boot, BIOS/UEFI, MBR e GPT, partizione EFI, Secure Boot, live USB e dual boot con GRUB</td>
+  </tr>
+  <tr>
+    <td valign="top"><code>├──</code></td>
+    <td valign="top"><b>S3 · Virtualizzazione</b> — Host, guest, hypervisor di tipo 1 e 2, risorse condivise, isolamento e confronto con il dual boot</td>
+  </tr>
+  <tr>
+    <td valign="top"><code>╰──</code></td>
+    <td valign="top"><b>S4 · Pipelining e parallelismo</b> — CISC vs RISC, pipeline a 5 stadi e hazard, concorrenza vs parallelismo, Amdahl e GIL Python</td>
+  </tr>
+</table>
+</details>
+
 ### 📅 Dispense Novembre-Dicembre
 
 - [ ] [S1 - Memorie di massa](2%20NOV-DIC/%28STU%29%203EI%20nov-dic%20S1%20-%20Memorie%20di%20massa.md) — Volatile e persistente, HDD e SSD, formato e interfaccia, frammentazione, TRIM, settori danneggiati e SMART.
@@ -48,6 +71,7 @@ Con **host, guest e hypervisor** vediamo come una macchina virtuale condivide CP
 - [ ] [S5 - Ripasso e collegamenti](2%20NOV-DIC/%28STU%29%203EI%20nov-dic%20S5%20-%20Ripasso%20e%20collegamenti.md) — Riepilogo del bimestre, tre strade per Linux a confronto, esercizi graduati e mazzo misto di flashcard.
 - **S6 - Verifica** — Verifica di teoria e recupero.
 
-### ✏️ Esercizi
+### ✏️ Esercizi e simulazioni
 
 - [Eserciziario](2%20NOV-DIC/%28STU%29%203EI%20nov-dic%20-%20Eserciziario.md) — Quattro dossier (S1–S4) con casi reali, un esercizio svolto per argomento e esercizi da provare con soluzione nascosta. Prima prova tu, poi apri la flashcard.
+- [Operazione Boot](2%20NOV-DIC/Operazione%20Boot.html) — Gioco interattivo nel browser per ripassare le tappe dell'avvio del PC (S2).

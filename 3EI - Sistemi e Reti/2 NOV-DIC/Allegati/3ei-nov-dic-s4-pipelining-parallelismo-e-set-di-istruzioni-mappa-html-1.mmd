@@ -1,27 +1,28 @@
 mindmap
-  root((Pipelining, parallelismo e set di istruzioni))
-    Set di istruzioni: CISC e RISC
-      ✅ Istruzioni potenti o semplici
-      🔍 Il prezzo di ogni scelta
-      ✅ Perché RISC apre al parallelismo
-      🤓 CISC e RISC nei processori moderni
-    Pipelining
-      ✅ Lavanderia a catena e cinque stadi
-      ✅ Latenza e throughput
-      🔍 Contare i cicli
+  root((🏭 Pipelining, parallelismo e set di istruzioni))
+    📜 Il muro dei GHz del 2004 spinge i processori verso il parallelismo
+    I set di istruzioni CISC e RISC scelgono tra compattezza e semplicità
+      ✅ Le architetture CISC usano istruzioni complesse, le RISC istruzioni semplici e uniformi
+      🔍 Ogni approccio bilancia dimensione del codice e semplicità dell'hardware
+      ✅ Le istruzioni regolari RISC facilitano la catena di montaggio della CPU
+      🤓 I processori x86 moderni traducono le istruzioni CISC in micro-operazioni RISC
+    La pipeline sovrappone più istruzioni in cinque stadi
+      ✅ La pipeline funziona come una catena di montaggio in cinque stadi
+      ✅ La pipeline aumenta il throughput anche se non riduce la latenza del singolo lavoro
+      🔍 Nel modello ideale servono k + (n − 1) cicli per n istruzioni su k stadi
       ✅ I tre hazard della pipeline
-      🔍 Stalli e forwarding
-      🤓 Predizione dei salti e superscalari
-    Basi di parallelismo
-      ✅ Concorrenza e parallelismo
-      ✅ Multi-core e thread
-      ✅ Dati e compiti in parallelo
-      ✅ Perché più core non bastano sempre
-      🔍 Race condition e lock
-    Parallelismo in Python
-      ✅ Il GIL di Python
-      ✅ Thread per l'attesa, processi per il calcolo
-      🔍 Esempio eseguibile con concurrent.futures
-    Oltre la CPU
-      🤓 OpenMP in C e C++
-      🤓 GPU e calcolo parallelo
+      🔍 Stalli e forwarding risolvono le dipendenze senza rompere il risultato
+      🤓 Predizione dei salti e architetture superscalari spingono oltre la pipeline
+    Multi-core e thread eseguono più compiti insieme
+      ✅ La concorrenza alterna i compiti, il parallelismo li esegue nello stesso istante
+      ✅ I core sono unità fisiche, i thread sono flussi di esecuzione software
+      ✅ Il parallelismo divide gli stessi calcoli sui dati o compiti diversi sui core
+      ✅ La parte sequenziale limita il guadagno di più core (legge di Amdahl)
+      🔍 Le race condition si evitano proteggendo i dati condivisi con un lock
+    Il GIL di Python separa l'attesa I/O dal calcolo su più core
+      ✅ Il GIL fa eseguire un solo thread Python alla volta nello stesso processo
+      ✅ Si usano thread per le attese I/O e processi per il calcolo pesante
+      🔍 Esempio eseguibile con concurrent.futures per confrontare thread e processi
+    OpenMP e GPU mostrano come si parallelizza oltre la CPU standard
+      🤓 OpenMP parallelizza i cicli C e C++ con una direttiva del compilatore
+      🤓 Le GPU usano migliaia di core semplici per elaborare dati in parallelo

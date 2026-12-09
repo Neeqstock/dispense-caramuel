@@ -10,7 +10,8 @@
 
 <img src="Allegati/3ei-nov-dic-s3-virtualizzazione-mappa-html-1.svg" alt="Mappa mentale: Virtualizzazione" width="100%">
 
-## 📜 Un computer per molti sistemi
+<a id="un-computer-per-molti-sistemi"></a>
+## 📜 I mainframe anni Sessanta fanno nascere la virtualizzazione
 
 In S2 hai visto come si mette Linux sul PC con il **dual boot**: riduci la partizione di Windows, condividi la partizione EFI, installi GRUB. Funziona bene, ma un errore sulle partizioni può cancellare i tuoi dati e ogni volta che vuoi cambiare sistema devi riavviare. C'è un'altra strada: **far girare Linux dentro una finestra di Windows, come se fosse un normale programma**.
 
@@ -18,9 +19,11 @@ In S2 hai visto come si mette Linux sul PC con il **dual boot**: riduci la parti
 
 ---
 
-## Un computer per molti sistemi
+<a id="un-computer-per-molti-sistemi-1"></a>
+## Una macchina virtuale simula un PC completo dentro un altro computer
 
-### ✅ Che cos'è una macchina virtuale
+<a id="che-cosè-una-macchina-virtuale"></a>
+### ✅ Una macchina virtuale è un computer simulato con un proprio sistema operativo
 
 Una **macchina virtuale** (**VM**, dall'inglese *virtual machine*) è un computer simulato dal software dentro un computer vero. Dentro la VM puoi installare un intero sistema operativo (per esempio Ubuntu o Linux Mint), con la sua schermata di avvio, il suo bootloader e il suo disco, senza che si accorga di girare dentro una finestra.
 
@@ -31,7 +34,8 @@ Una **macchina virtuale** (**VM**, dall'inglese *virtual machine*) è un compute
 Una macchina simulata dal software dentro un computer reale, nella quale gira un sistema operativo completo.
 </details>
 
-### 🔍 Perché si virtualizza
+<a id="perché-si-virtualizza"></a>
+### 🔍 La virtualizzazione serve a provare sistemi, isolare rischi e sfruttare i server
 
 Tre motivi concreti nel mondo reale:
 
@@ -46,15 +50,18 @@ Tre motivi concreti nel mondo reale:
 Per provare un secondo sistema operativo (come Linux) senza rischiare il disco reale, oppure per far girare più servizi isolati su un solo server.
 </details>
 
-### 🤓 Le prime macchine virtuali
+<a id="le-prime-macchine-virtuali"></a>
+### 🤓 Il progetto IBM CP-40 degli anni Sessanta introduce le prime macchine virtuali
 
 Alla fine degli anni Sessanta IBM sviluppò **CP-67** per il System/360 Model 67. Ogni utente riceveva una propria «macchina virtuale» su cui eseguire un sistema operativo indipendente, mentre la CPU reale serviva tutti a turno (*tempo condiviso*). Nel 1974 Popek e Goldberg definirono le condizioni matematiche che rendono una CPU adatta alla virtualizzazione.
 
 ---
 
-## Host, guest e hypervisor
+<a id="host-guest-e-hypervisor"></a>
+## L'hypervisor divide il PC fisico tra host e guest
 
-### ✅ Chi è chi
+<a id="chi-è-chi"></a>
+### ✅ L'host fornisce l'hardware, il guest è la VM e l'hypervisor fa da arbitro
 
 Quando fai girare Linux dentro Windows, ci sono tre attori con ruoli precisi:
 
@@ -73,7 +80,8 @@ Quando fai girare Linux dentro Windows, ci sono tre attori con ruoli precisi:
 L'host è il computer fisico reale, il guest è la macchina virtuale ospitata, e l'hypervisor è il software che crea i guest e distribuisce loro le risorse.
 </details>
 
-### 🔍 Hypervisor di tipo 1 e di tipo 2
+<a id="hypervisor-di-tipo-1-e-di-tipo-2"></a>
+### 🔍 L'hypervisor di tipo 1 gira sull'hardware, il tipo 2 sopra un sistema operativo
 
 In base a dove si appoggiano, gli hypervisor si dividono in due famiglie:
 
@@ -87,19 +95,27 @@ In base a dove si appoggiano, gli hypervisor si dividono in due famiglie:
 ✏️ **Disegna e collega.** Su un foglio disegna tre scatole impilate per il tuo PC con Windows e una VM Linux in VirtualBox. Scrivi chi è host, chi è hypervisor e chi è guest, e indica di che tipo è l'hypervisor.
 
 <details>
+<summary>🃏 <b>Soluzione</b></summary>
+Dal basso verso l'alto: 1) Hardware del PC + Windows (<b>host</b>); 2) VirtualBox (<b>hypervisor di tipo 2</b>, perché gira sopra Windows); 3) VM Linux (<b>guest</b>). Criteri per controllare: hai messo l'hypervisor sopra il sistema host e indicato il tipo 2?
+</details>
+
+<details>
 <summary>🃏 <b>Qual è la differenza fra un hypervisor di tipo 1 e uno di tipo 2?</b></summary>
 Il tipo 1 gira direttamente sull'hardware (tipico dei server); il tipo 2 gira come programma sopra il sistema operativo dell'host (tipico dei PC di casa).
 </details>
 
-### 🤓 Aiuto hardware alla virtualizzazione
+<a id="aiuto-hardware-alla-virtualizzazione"></a>
+### 🤓 Le estensioni Intel VT-x e AMD-V accelerano le macchine virtuali in hardware
 
 Senza aiuto dalla CPU, tradurre tutte le istruzioni di un guest sarebbe lentissimo. Per questo quasi tutti i processori moderni hanno istruzioni dedicate alla virtualizzazione: **Intel VT-x** sui processori Intel e **AMD-V** sui processori AMD. Nei setup UEFI (visti in S2) c'è spesso un'opzione per attivarle o disattivarle.
 
 ---
 
-## Condividere le risorse
+<a id="condividere-le-risorse"></a>
+## L'hypervisor assegna CPU, RAM e disco virtuale a ogni macchina
 
-### ✅ CPU, RAM e disco
+<a id="cpu-ram-e-disco"></a>
+### ✅ CPU, RAM e spazio disco vengono spartiti tra host e guest
 
 L'hypervisor prende le risorse fisiche dell'host e le divide fra i guest in tre modi diversi:
 
@@ -110,6 +126,11 @@ L'hypervisor prende le risorse fisiche dell'host e le divide fra i guest in tre 
 🛠️ **Sul tuo dispositivo:** apri Gestione attività (`Ctrl + Maiusc + Esc`) → *Prestazioni* → *Memoria* per vedere quanta RAM hai in totale sul PC. Con 8 GB di RAM puoi far girare una VM Linux leggera da 2–3 GB; con 16 GB lavori comodo.
 
 ✏️ **Prevedi.** Il tuo PC host ha 16 GB di RAM. Accendi due VM Linux e dai 6 GB di RAM a ciascuna. Quanta RAM resta all'host Windows? E che cosa succede se provi ad accendere una terza VM da 6 GB?
+
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+All'host restano circa <b>4 GB</b> (16 − 12 = 4 GB) per Windows e i programmi aperti. Provando ad accendere una terza VM da 6 GB (totale 18 GB richiesti su 16 GB fisici), l'hypervisor rifiuta l'avvio oppure usa il disco come riserva facendo rallentare tutto.
+</details>
 
 <details>
 <summary>🃏 <b>Come vengono condivisi CPU, RAM e disco tra host e guest?</b></summary>
@@ -124,9 +145,11 @@ Poiché il disco della VM è un semplice file sull'host, puoi copiarlo su una ch
 
 ---
 
-## Isolamento e limiti
+<a id="isolamento-e-limiti"></a>
+## La virtualizzazione isola i guest ma non supera i limiti dell'hardware fisico
 
-### ✅ Isolamento fra guest
+<a id="isolamento-fra-guest"></a>
+### ✅ L'isolamento protegge l'host e gli altri guest dai danni dentro una VM
 
 **Isolamento** significa che ogni macchina virtuale vive in una stanza chiusa: un guest non può leggere la RAM di un altro guest né toccare i file di un altro guest. Se prendi un programma sperimentale (o un virus di prova) dentro la VM Linux e quella VM si blocca, l'host Windows e le altre VM continuano a funzionare.
 
@@ -137,7 +160,8 @@ Poiché il disco della VM è un semplice file sull'host, puoi copiarlo su una ch
 Che ogni guest resta separato dagli altri e dall'host: non può leggere la memoria né i file delle altre VM.
 </details>
 
-### ✅ Limite della macchina host
+<a id="limite-della-macchina-host"></a>
+### ✅ Una macchina virtuale non può essere più veloce dell'host che la ospita
 
 Tutto ciò che il guest usa arriva dall'host. Perciò:
 
@@ -150,15 +174,18 @@ Tutto ciò che il guest usa arriva dall'host. Perciò:
 Perché usa una porzione delle risorse fisiche dell'host (CPU, RAM, disco) e passa attraverso l'hypervisor.
 </details>
 
-### 🔍 Quando le risorse non bastano
+<a id="quando-le-risorse-non-bastano"></a>
+### 🔍 Esaurire RAM o core dell'host rallenta sia le VM sia il sistema principale
 
 Se il PC host ha 8 GB di RAM e provi ad avviare due VM che ne chiedono 4 GB ciascuna, l'host rimane senza RAM per sé. A quel punto o l'hypervisor rifiuta di accendere la seconda VM, oppure il sistema inizia a usare il disco come memoria di riserva e tutto rallenta drasticamente. La **RAM** è quasi sempre il primo limite che incontri quando virtualizzi.
 
 ---
 
-## Linux in VM o in dual boot?
+<a id="linux-in-vm-o-in-dual-boot"></a>
+## Scegliere fra macchina virtuale e dual boot dipende da rischio e prestazioni
 
-### ✅ Confronto: VM contro dual boot
+<a id="confronto-vm-contro-dual-boot"></a>
+### ✅ La VM è sicura per imparare, il dual boot sfrutta tutto l'hardware
 
 Ora hai davanti tutte e due le strade per mettere Linux sul tuo PC (S2 e S3). Quale scegliere? Dipende da che cosa ti serve:
 
@@ -172,7 +199,13 @@ Ora hai davanti tutte e due le strade per mettere Linux sul tuo PC (S2 e S3). Qu
 
 ✏️ **Decidi tu.** Un amico vuole provare Linux per la prima volta per imparare i comandi base, ma ha paura di rovinare i compiti salvati su Windows. Gli consigli una VM o il dual boot? Motiva in due frasi.
 
-### 🤓 Alternativa rapida: WSL
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Una <b>macchina virtuale</b>: è isolata in un file su disco e non tocca le partizioni di Windows, quindi non rischia di cancellare i suoi compiti. Inoltre per i comandi base non serve tutta la velocità dell'hardware fisico e quando vuole smettere può semplicemente chiudere o cancellare il file della VM.
+</details>
+
+<a id="alternativa-rapida-wsl"></a>
+### 🤓 WSL esegue un ambiente Linux dentro Windows senza una VM completa
 
 Su Windows 10 e 11 esiste anche **WSL** (*Windows Subsystem for Linux*): con un comando (`wsl --install`) puoi aprire un terminale Linux reale dentro Windows senza creare una VM pesante né partizionare il disco. Attenzione però alla differenza concettuale: WSL condivide molte parti con il sistema Windows (non è una separazione totale come una VM completa), ed è pensato soprattutto per programmatori che vogliono gli strumenti da terminale di Linux.
 

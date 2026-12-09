@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulatore MBR vs GPT e Dual Boot · 3EI S2</title>
+<style>
+  :root { color-scheme: light; --bg:#f8fafc; --card:#ffffff; --line:#cbd5e1; --text:#0f172a; --muted:#475569; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: var(--bg); color: var(--text); }
+  main { max-width: 960px; margin: 24px auto; padding: 0 16px 40px; }
+  h1 { font-size: 1.5rem; margin: 0 0 6px; }
+  p { margin: 0 0 12px; color: var(--muted); }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; }
+  button, select { font: inherit; padding: 7px 12px; border-radius: 8px; border: 1px solid #94a3b8; background: #fff; cursor: pointer; }
+  button.primary { background: #2563eb; color: #fff; border-color: #2563eb; font-weight: 600; }
+  button:disabled { opacity: .5; cursor: default; }
+  .bar { display: flex; height: 54px; border: 2px solid #334155; border-radius: 8px; overflow: hidden; background: #e2e8f0; margin: 12px 0; }
+  .part { display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: .78rem; font-weight: 600; border-right: 1px solid rgba(0,0,0,.15); padding: 0 4px; text-align: center; overflow: hidden; white-space: nowrap; }
+  .p-efi { background: #fef3c7; }
+  .p-win { background: #bfdbfe; }
+  .p-lin { background: #bbf7d0; }
+  .p-rec { background: #fed7aa; }
+  .p-free { background: repeating-linear-gradient(45deg,#e2e8f0,#e2e8f0 8px,#cbd5e1 8px,#cbd5e1 16px); }
+  .p-dead { background: #fecaca; color: #991b1b; }
+  .status { padding: 12px; border-radius: 8px; font-size: .92rem; }
+  .status.ok { background: #f0fdf4; border: 1px solid #86efac; color: #14532d; }
+  .status.warn { background: #fef2f2; border: 1px solid #fca5a5; color: #7f1d1d; }
+</style>
+</head>
+<body>
+<main>
+  <h1>💽 Simulatore MBR vs GPT e Dual Boot</h1>
+  <p>Prova a cambiare dimensione del disco e tabella delle partizioni per vedere quando scatta il limite dei 2 TB di MBR e come si prepara il dual boot su GPT.</p>
+
+  <div class="panel">
+    <div class="row">
+      <label for="diskSize"><strong>Capacità SSD:</strong></label>
+      <select id="diskSize">
+        <option value="512">512 GB</option>
+        <option value="4000">4 TB (4000 GB)</option>
+      </select>
+      <label for="scheme"><strong>Tabella partizioni:</strong></label>
+      <select id="scheme">
+        <option value="GPT">GPT (UEFI moderno)</option>
+        <option value="MBR">MBR (BIOS storico)</option>
+      </select>
+    </div>
+    <div class="row">
+      <button id="shrinkBtn" class="primary">1. Riduci Windows C: (libera 100 GB)</button>
+      <button id="linuxBtn">2. Installa Linux / + GRUB</button>
+      <button id="extraBtn">+ Aggiungi partizione dati</button>
+      <button id="resetBtn">Ripristina</button>
+    </div>
+
+    <div id="bar" class="bar"></div>
+    <div id="status" class="status ok"></div>
+  </div>
+</main>
+<script>
+let state = { shrinked: false, linux: false, extras: 0 };
+
+const diskEl = document.getElementById('diskSize');
+const schemeEl = document.getElementById('scheme');
+const barEl = document.getElementById('bar');
+const statusEl = document.getElementById('status');
+
+function render() {
+  const size = Number(diskEl.value);
+  const scheme = schemeEl.value;
+  const usableCap = scheme === 'MBR' ? Math.min(size, 2000) : size;
+  const wasted = size - usableCap;
+
+  const parts = [];
+  if (scheme === 'GPT') parts.push({ cls: 'p-efi', w: 8, title: 'EFI (ESP)', sub: state.linux ? 'WinBoot + GRUB' : 'WinBoot' });
+
+  const winLabel = state.shrinked ? `Windows (${usableCap - 100} GB)` : `Windows (${usableCap} GB)`;
+  parts.push({ cls: 'p-win', w: state.shrinked ? 46 : 68, title: winLabel, sub: 'NTFS' });
+
+  if (state.shrinked && !state.linux) {
+    parts.push({ cls: 'p-free', w: 20, title: 'Non allocato', sub: '100 GB liberi' });
+  }
+  if (state.linux) {
+    parts.push({ cls: 'p-lin', w: 20, title: 'Linux / (100 GB)', sub: 'ext4' });
+  }
+  parts.push({ cls: 'p-rec', w: 12, title: 'Ripristino', sub: 'WinRE' });
+
+  for (let i = 0; i < state.extras; i++) {
+    parts.push({ cls: 'p-win', w: 8, title: `Dati ${i + 1}`, sub: 'NTFS' });
+  }
+
+  if (wasted > 0) {
+    parts.push({ cls: 'p-dead', w: 26, title: `${wasted} GB inutilizzabili!`, sub: 'Oltre limite 2 TB MBR' });
+  }
+
+  barEl.innerHTML = parts.map(p => `<div class="part ${p.cls}" style="flex:${p.w}"><span>${p.title}</span><span style="font-weight:400;font-size:.7rem">${p.sub}</span></div>`).join('');
+
+  const primaryCount = parts.filter(p => p.cls !== 'p-free' && p.cls !== 'p-dead').length;
+  const msgs = [];
+  let isWarn = false;
+
+  if (wasted > 0) {
+    isWarn = true;
+    msgs.push(`⚠️ Disco da ${size / 1000} TB con MBR: <strong>${wasted} GB non sono indirizzabili</strong> oltre i 2 TB! Passa a GPT per usarli tutti.`);
+  }
+  if (scheme === 'MBR' && primaryCount > 4) {
+    isWarn = true;
+    msgs.push(`⚠️ Hai ${primaryCount} partizioni primarie: <strong>MBR ne supporta al massimo 4</strong> (senza partizione estesa). GPT arriva fino a 128.`);
+  }
+  if (!isWarn) {
+    if (state.linux) {
+      msgs.push(scheme === 'GPT'
+        ? `✅ Dual boot pronto su GPT (${primaryCount} partizioni): GRUB e Windows Boot Manager convivono nella stessa partizione EFI.`
+        : `✅ Dual boot su MBR entro i limiti (${primaryCount}/4 partizioni primarie).`);
+    } else if (state.shrinked) {
+      msgs.push(`ℹ️ Spazio da 100 GB liberato riducendo Windows: ora puoi installare Linux nella zona libera.`);
+    } else {
+      msgs.push(`✅ Configurazione ${scheme} su disco da ${size === 4000 ? '4 TB' : '512 GB'} (${primaryCount} partizioni). Prova a ridurre Windows o aggiungere partizioni.`);
+    }
+  }
+
+  statusEl.className = 'status ' + (isWarn ? 'warn' : 'ok');
+  statusEl.innerHTML = msgs.join('<br>');
+
+  document.getElementById('shrinkBtn').disabled = state.shrinked;
+  document.getElementById('linuxBtn').disabled = !state.shrinked || state.linux;
+}
+
+diskEl.addEventListener('change', render);
+schemeEl.addEventListener('change', render);
+document.getElementById('shrinkBtn').addEventListener('click', () => { state.shrinked = true; render(); });
+document.getElementById('linuxBtn').addEventListener('click', () => { state.linux = true; render(); });
+document.getElementById('extraBtn').addEventListener('click', () => { if (state.extras < 3) state.extras++; render(); });
+document.getElementById('resetBtn').addEventListener('click', () => { state = { shrinked: false, linux: false, extras: 0 }; render(); });
+render();
+</script>
+</body>
+</html>

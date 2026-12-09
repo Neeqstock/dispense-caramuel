@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 230" width="860" height="230" style="background:#fffdf8;border-radius:12px;">
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2563eb"/>
+    </marker>
+    <style>
+      .title { font: 700 18px "Segoe UI", system-ui, sans-serif; fill: #1e293b; }
+      .sub { font: 600 13.5px "Segoe UI", system-ui, sans-serif; fill: #334155; }
+      .txt { font: 500 12.5px "Segoe UI", system-ui, sans-serif; fill: #334155; }
+      .code { font: 600 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+      .small { font: 500 11px "Segoe UI", system-ui, sans-serif; fill: #475569; }
+    </style>
+  </defs>
+
+
+  <text x="24" y="32" class="title">La staffetta del boot: dall'accensione al sistema operativo</text>
+
+  <rect x="20" y="64" width="120" height="86" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="80" y="92" text-anchor="middle" class="sub">1. Accensione</text>
+  <text x="80" y="114" text-anchor="middle" class="small">Alimentatore</text>
+  <text x="80" y="132" text-anchor="middle" class="small">sveglia la CPU</text>
+  <path d="M 140 107 L 158 107" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="162" y="64" width="120" height="86" rx="12" fill="#eef6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="222" y="92" text-anchor="middle" class="sub">2. Firmware</text>
+  <text x="222" y="114" text-anchor="middle" class="small">UEFI / BIOS</text>
+  <text x="222" y="132" text-anchor="middle" class="small">(sul chip)</text>
+  <path d="M 282 107 L 300 107" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="304" y="64" width="120" height="86" rx="12" fill="#eef6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="364" y="92" text-anchor="middle" class="sub">3. POST</text>
+  <text x="364" y="114" text-anchor="middle" class="small">Controllo CPU,</text>
+  <text x="364" y="132" text-anchor="middle" class="small">RAM e video</text>
+  <path d="M 424 107 L 442 107" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="446" y="64" width="120" height="86" rx="12" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+  <text x="506" y="92" text-anchor="middle" class="sub">4. Boot order</text>
+  <text x="506" y="114" text-anchor="middle" class="small">Cerca USB o</text>
+  <text x="506" y="132" text-anchor="middle" class="small">partizione EFI</text>
+  <path d="M 566 107 L 584 107" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="588" y="64" width="120" height="86" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="648" y="92" text-anchor="middle" class="sub">5. Bootloader</text>
+  <text x="648" y="114" text-anchor="middle" class="small">GRUB / WinBoot</text>
+  <text x="648" y="132" text-anchor="middle" class="small">(caricato in RAM)</text>
+  <path d="M 708 107 L 726 107" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="730" y="64" width="110" height="86" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="785" y="92" text-anchor="middle" class="sub">6. Kernel</text>
+  <text x="785" y="114" text-anchor="middle" class="small">Avvia driver</text>
+  <text x="785" y="132" text-anchor="middle" class="small">e servizi in RAM</text>
+
+  <rect x="162" y="168" width="262" height="36" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="293" y="191" text-anchor="middle" class="small">Su chip della scheda madre</text>
+  <rect x="446" y="168" width="394" height="36" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="643" y="191" text-anchor="middle" class="small">Dal disco (EFI / partizione SO) → eseguito in RAM</text>
+
+</svg>

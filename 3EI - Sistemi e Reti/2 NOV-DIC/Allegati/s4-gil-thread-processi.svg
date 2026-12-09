@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 260" width="840" height="260" style="background:#fffdf8;border-radius:12px;">
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2563eb"/>
+    </marker>
+    <style>
+      .title { font: 700 18px "Segoe UI", system-ui, sans-serif; fill: #1e293b; }
+      .sub { font: 600 13.5px "Segoe UI", system-ui, sans-serif; fill: #334155; }
+      .txt { font: 500 12.5px "Segoe UI", system-ui, sans-serif; fill: #334155; }
+      .code { font: 600 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+      .small { font: 500 11px "Segoe UI", system-ui, sans-serif; fill: #475569; }
+    </style>
+  </defs>
+
+
+  <text x="24" y="32" class="title">Python e il GIL: thread per le attese I/O, processi per il calcolo</text>
+
+  <rect x="24" y="54" width="386" height="184" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="42" y="80" class="sub">1. ThreadPoolExecutor (un processo, un solo GIL)</text>
+  <rect x="44" y="98" width="160" height="32" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="124" y="119" text-anchor="middle" class="code">Thread 1 · Thread 2</text>
+  <path d="M 204 114 L 244 114" fill="none" stroke="#ea580c" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <rect x="250" y="96" width="138" height="36" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="319" y="119" text-anchor="middle" class="code">GIL (1 alla volta)</text>
+  <text x="44" y="164" class="txt">• Calcolo CPU: i thread si fanno la fila sul GIL.</text>
+  <text x="44" y="186" class="txt">• Attesa rete/disco (I/O): mentre uno aspetta,</text>
+  <text x="44" y="206" class="txt">  cede il GIL e gli altri avanzano subito.</text>
+
+  <rect x="430" y="54" width="386" height="184" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="448" y="80" class="sub">2. ProcessPoolExecutor (più processi, più GIL)</text>
+  <rect x="450" y="96" width="158" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="529" y="118" text-anchor="middle" class="code">Processo 1 (GIL)</text>
+  <path d="M 608 113 L 648 113" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <rect x="654" y="96" width="138" height="34" rx="8" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>
+  <text x="723" y="118" text-anchor="middle" class="code">Core CPU 1</text>
+
+  <rect x="450" y="142" width="158" height="34" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="529" y="164" text-anchor="middle" class="code">Processo 2 (GIL)</text>
+  <path d="M 608 159 L 648 159" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <rect x="654" y="142" width="138" height="34" rx="8" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>
+  <text x="723" y="164" text-anchor="middle" class="code">Core CPU 2</text>
+
+  <text x="448" y="212" class="txt">Ogni processo ha il proprio interprete: calcolo parallelo reale.</text>
+
+</svg>

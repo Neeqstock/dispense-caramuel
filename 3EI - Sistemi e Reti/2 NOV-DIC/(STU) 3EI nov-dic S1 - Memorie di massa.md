@@ -10,7 +10,8 @@
 
 <img src="Allegati/3ei-nov-dic-s1-memorie-di-massa-mappa-html-1.svg" alt="Mappa mentale: Memorie di massa" width="100%">
 
-## 📜 Perché partire dal disco?
+<a id="perché-partire-dal-disco"></a>
+## 📜 La storia dei dischi spiega perché partiamo dalla memoria di massa
 
 Immagina di voler installare un secondo sistema operativo sul tuo PC, per esempio Linux, oppure di accorgerti che il portatile impiega due minuti ad aprire una cartella. Prima di toccare qualsiasi cosa, devi sapere **dove vivono davvero i tuoi file** e perché un disco veloce può diventare lento o smettere di rispondere.
 
@@ -24,9 +25,11 @@ In queste quattro lezioni useremo un filo comune: *come si prepara un PC per far
 
 ---
 
-## Memoria volatile e persistente
+<a id="memoria-volatile-e-persistente"></a>
+## La memoria volatile perde i dati, quella persistente li conserva
 
-### ✅ Volatile e persistente
+<a id="volatile-e-persistente"></a>
+### ✅ La differenza tra memoria volatile e memoria persistente
 #fatto👍 
 
 Prova questa scena. Stai scrivendo un file di testo senza salvarlo. Qualcuno stacca la spina del PC. Quando lo riaccendi, quel testo non c'è più. Le foto delle vacanze, invece, sono ancora lì. Che cosa cambia tra i due casi? Il posto in cui stavano i dati.
@@ -53,7 +56,13 @@ Un SSD, un HDD o la memoria flash del telefono: le foto restano anche a disposit
 
 ✏️ **Classifica.** Scrivi accanto a ciascuno **V** (volatile) o **P** (persistente): RAM, SSD, cache L1 della CPU, chiavetta USB, HDD.
 
-### ✅ Memoria di massa nella gerarchia
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+RAM: <b>V</b> · SSD: <b>P</b> · cache L1 della CPU: <b>V</b> · chiavetta USB: <b>P</b> · HDD: <b>P</b>. La cache L1 e la RAM perdono il contenuto quando manca corrente; SSD, chiavetta USB e HDD lo conservano anche a PC spento.
+</details>
+
+<a id="memoria-di-massa-nella-gerarchia"></a>
+### ✅ La memoria di massa sta alla base della gerarchia delle memorie
 
 Nella [gerarchia delle memorie](../1%20SETT-OTT/%28STU%29%203EI%20sett-ott%20S5%20-%20Indirizzi%20e%20gerarchia%20delle%20memorie.md) di ottobre abbiamo visto registri, cache, RAM e, all'ultimo livello, la **memoria di massa**. È molto più capiente della RAM, costa molto meno per ogni gigabyte, ma è molto più lenta.
 
@@ -68,11 +77,13 @@ Perché la CPU lavora sulla RAM, che è ordini di grandezza più veloce della me
 
 ---
 
-## HDD e SSD
+<a id="hdd-e-ssd"></a>
+## Dischi meccanici HDD e memorie a stato solido SSD
 
 Sui PC e sui telefoni di oggi i dati persistenti vivono in due tecnologie diverse. Dietro le quinte del tuo dispositivo fanno lo stesso lavoro, ma in modi opposti.
 
-### ✅ HDD meccanico
+<a id="hdd-meccanico"></a>
+### ✅ L'HDD usa piatti magnetici rotanti e una testina meccanica
 
 **HDD** (*Hard Disk Drive*, disco rigido): dentro la scatola di metallo ci sono piatti magnetici che girano velocemente e una testina montata su un braccetto che si sposta per leggere e scrivere. Nei PC fissi i piatti girano tipicamente a 7200 giri al minuto; trovare un dato richiede circa 5-10 millisecondi (valori tipici e approssimati).
 
@@ -89,7 +100,8 @@ Sui PC e sui telefoni di oggi i dati persistenti vivono in due tecnologie divers
 I piatti magnetici che girano e il braccetto con la testina che si sposta sulla superficie.
 </details>
 
-### ✅ SSD a stato solido
+<a id="ssd-a-stato-solido"></a>
+### ✅ L'SSD usa chip flash senza parti meccaniche in movimento
 
 **SSD** (*Solid-State Drive*, disco a stato solido): non ha nulla che gira o si muove. È fatto di chip di **memoria flash** (celle elettriche che intrappolano cariche anche senza corrente). Il tempo di accesso è dell'ordine di qualche decimo di millisecondo (valore tipico e approssimato): decine di volte più rapido di un HDD, e molto più resistente agli urti.
 
@@ -97,9 +109,15 @@ I piatti magnetici che girano e il braccetto con la testina che si sposta sulla 
 
 ✏️ **Prevedi, poi controlla.** Senza guardare la tabella qui sotto, metti in ordine dal più veloce al più lento: HDD, RAM, chiavetta USB, SSD. Poi verifica nella tabella.
 
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Dal più veloce al più lento: <b>RAM → SSD → chiavetta USB → HDD</b> (una chiavetta USB 3 può superare un HDD sulle letture casuali, mentre sulle scritture sostenute spesso rallenta; l'HDD è quasi sempre il più lento nei tempi di accesso).
+</details>
+
 📽️ [Come funziona una memoria flash](https://youtu.be/UQ5Api0a3nc?si=WpQs2S8WjIsgaKA1)
 
-### ✅ Confronto RAM, SSD, HDD e USB
+<a id="confronto-ram-ssd-hdd-e-usb"></a>
+### ✅ Confronto diretto fra RAM, SSD, HDD e chiavetta USB
 
 | Memoria       | Persistente? | Capacità tipica | Tempo di accesso tipico              |
 | ------------- | ------------ | --------------- | ------------------------------------ |
@@ -117,7 +135,8 @@ L'HDD usa piatti rotanti e testine meccaniche; l'SSD usa celle flash senza parti
 
 ✴️ [Gemini: le chiavette USB sono memorie flash?](https://share.google/aimode/kLJ4JpGUwHafq6DHo)
  
-### 🔍 Capacità reale: GB e GiB
+<a id="capacità-reale-gb-e-gib"></a>
+### 🔍 La capacità reale cambia fra GB decimali e GiB binari
 
 Compri un SSD da **512 GB**, lo colleghi al PC e Windows dice **477 GB**. Nessuno ti ha truffato: sono due modi diversi di contare.
 
@@ -133,7 +152,8 @@ Perché il produttore conta a potenze di 1000 (GB), mentre molti sistemi operati
 
 ---
 
-## Formato e interfaccia
+<a id="formato-e-interfaccia"></a>
+## Formato fisico e interfaccia di collegamento sono scelte indipendenti
 
 Quando apri un portatile o guardi la scheda tecnica di un PC, due parole vengono spesso confuse: **formato** e **interfaccia**.
 
@@ -145,7 +165,8 @@ Il **formato** è la forma e la dimensione fisica del disco:
 - **2,5 pollici:** il formato più piccolo dei portatili (usato sia da HDD sia da molti SSD).
 - **M.2:** una piccola schedina rettangolare che si avvita direttamente sulla scheda madre, senza cavi.
 
-### ✅ Interfaccia e protocollo
+<a id="interfaccia-e-protocollo"></a>
+### ✅ Interfaccia e protocollo stabiliscono come viaggiano i dati
 #fatto👍 
 
 L'**interfaccia** è il collegamento elettrico e il linguaggio con cui il disco parla alla scheda madre (richiamando i bus di ottobre).
@@ -181,7 +202,13 @@ Il formato è la forma fisica (es. M.2, 2,5"), l'interfaccia è il collegamento 
 
 ✏️ **Classifica.** Scrivi **F** (formato) o **I** (interfaccia/protocollo) accanto a: M.2, SATA, 3,5 pollici, NVMe, USB.
 
-### 🔍 Partizioni e file system
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+M.2: <b>F</b> (formato) · SATA: <b>I</b> (interfaccia/protocollo) · 3,5 pollici: <b>F</b> (formato) · NVMe: <b>I</b> (protocollo su PCIe) · USB: <b>I</b> (interfaccia esterna).
+</details>
+
+<a id="partizioni-e-file-system"></a>
+### 🔍 Partizioni e file system dividono e organizzano lo spazio sul disco
 
 Un disco nuovo è un'unica distesa di blocchi. Prima di metterci un sistema operativo, lo dividiamo logicamente:
 
@@ -203,7 +230,8 @@ La partizione è una fetta logica del disco; il file system è il catalogo che o
 
 🤓 **Stili di partizione (MBR e GPT).** Prima ancora del file system, serve decidere *come* scrivere la mappa delle partizioni all'inizio del disco: lo schema storico **MBR** (anni '80) si ferma a 4 partizioni primarie e ~2 TB, mentre lo schema moderno **GPT** (*GUID Partition Table*) usa identificatori univoci (GUID), tiene una copia di riserva alla fine del disco e, per non farsi sovrascrivere dai vecchi programmi che non lo capiscono, mette nel primo settore un falso MBR (*Protective MBR*) che dichiara il disco «tutto occupato». Li vedremo nel dettaglio in [S2 - Dall'accensione al sistema operativo](./%28STU%29%203EI%20nov-dic%20S2%20-%20Dall%27accensione%20al%20sistema%20operativo.md).
 
-### 🔍 Journaling: il diario del file system
+<a id="journaling-il-diario-del-file-system"></a>
+### 🔍 Il journaling annota le modifiche al catalogo prima di applicarle
 
 Stai spostando una cartella e salta la corrente. Il file system potrebbe aver aggiornato solo una parte del suo **catalogo**: per esempio, il nome e le informazioni su dove si trova il file potrebbero non essere più coerenti. Come fa a rimetterli d'accordo?
 
@@ -222,6 +250,11 @@ Il **journaling** è un diario delle modifiche alla struttura del file system. S
 ✏️ **Prevedi.** Manca la corrente mentre salvi un documento. Il journaling garantisce che tutto il testo sia stato salvato? Spiega la differenza tra il catalogo e il contenuto del file.
 
 <details>
+<summary>🃏 <b>Soluzione</b></summary>
+No: il journaling protegge la <b>struttura del file system</b> (il catalogo di file e cartelle) permettendo di annullare o completare l'operazione rimasta a metà, ma non garantisce che i nuovi byte del documento siano già stati scritti per intero sul disco.
+</details>
+
+<details>
 <summary>🃏 <b>A che cosa serve il journal di NTFS?</b></summary>
 Aiuta a ripristinare la coerenza della struttura del file system dopo un'interruzione, ma non garantisce il contenuto dei file.
 </details>
@@ -232,11 +265,13 @@ Registrare le informazioni necessarie nel diario prima di applicare le modifiche
 
 ---
 
-## Frammentazione e deframmentazione
+<a id="frammentazione-e-deframmentazione"></a>
+## La frammentazione rallenta i dischi meccanici, non gli SSD
 
 Perché un PC con un vecchio HDD, dopo mesi di utilizzo, diventa lento ad aprire i file anche se ha spazio libero? Succede per colpa della **frammentazione**.
 
-### ✅ Frammentazione su HDD
+<a id="frammentazione-su-hdd"></a>
+### ✅ I file sparsi su un HDD costringono la testina a saltare
 
 Quando salvi, modifichi e cancelli file ogni giorno, sul disco si creano buchi liberi sparsi. Se salvi un file nuovo più grande di un singolo buco, il sistema operativo lo spezza in più parti e le mette dove trova spazio. Quel file è **frammentato**.
 
@@ -264,7 +299,8 @@ Perché la testina meccanica deve spostarsi più volte in punti lontani del piat
 </details>
 
 
-### ✅ SSD: niente deframmentazione
+<a id="ssd-niente-deframmentazione"></a>
+### ✅ Gli SSD non vanno deframmentati perché non hanno parti mobili
 
 Su un **SSD** non c'è nessuna testina che si sposta: leggere la cella 1000 o la cella 9 milioni costa esattamente lo stesso tempo. <u>Quindi su un SSD la frammentazione non rallenta quasi per nulla la lettura, e deframmentare non serve.</u>
 
@@ -277,7 +313,8 @@ Anzi, <u>deframmentare un SSD fa danno</u>: per spostare i file in ordine, il pr
 Perché non ha testine mobili (quindi non guadagna velocità) e le scritture inutili consumano le celle flash.
 </details>
 
-### ✅ TRIM
+<a id="trim"></a>
+### ✅ Il comando TRIM avvisa l'SSD di quali blocchi sono liberi
 
 Al posto della deframmentazione, gli SSD usano un comando chiamato **TRIM**.
 
@@ -294,17 +331,24 @@ Quando cancelli un file dal Cestino, il sistema operativo libera lo spazio nel c
 ✏️ **Prevedi.** Un file da 2 GB è spezzato in 1500 frammenti. Su quale disco noterai un rallentamento evidente in apertura: HDD o SSD? Spiega in due righe il motivo.
 
 <details>
+<summary>🃏 <b>Soluzione</b></summary>
+Sull'<b>HDD</b>: per leggere i 1500 frammenti la testina meccanica deve spostarsi continuamente tra punti diversi dei piatti rotanti, perdendo millisecondi a ogni salto. Sull'SSD il tempo di accesso è quasi uniforme in qualsiasi cella.
+</details>
+
+<details>
 <summary>🃏 <b>Che cosa fa il comando TRIM su un SSD?</b></summary>
 Informa il controllore dell'SSD quali indirizzi logici non sono più utilizzati, così può gestire lo spazio per le scritture future.
 </details>
 
 ---
 
-## Danneggiamento dei supporti
+<a id="danneggiamento-dei-supporti"></a>
+## I dischi si usurano e segnalano i guasti con i settori riallocati e SMART
 
 I dischi non sono eterni. Prima di affidare a un disco un intero sistema operativo (o le tue foto), conviene sapere come si guastano e come ci avvisano.
 
-### ✅ Settori danneggiati e riallocati
+<a id="settori-danneggiati-e-riallocati"></a>
+### ✅ Settori danneggiati fisici o logici e settori di riserva riallocati
 
 Un disco è diviso in piccoli blocchi chiamati **settori** (tipicamente da 512 byte o 4096 byte). Un **settore danneggiato** (*bad sector*) è un settore che il disco non riesce più a leggere correttamente. Può essere di due tipi:
 
@@ -330,7 +374,8 @@ Quello fisico è un danno permanente del supporto; quello logico è una corruzio
 Un settore difettoso che il disco ha sostituito automaticamente usando uno dei suoi settori di riserva.
 </details>
 
-### ✅ Stato SMART
+<a id="stato-smart"></a>
+### ✅ Lo stato SMART raccoglie i segnali di allarme interni del disco
 
 **SMART** (*Self-Monitoring, Analysis and Reporting Technology*) è il sistema di autodiagnosi integrato dentro quasi tutti gli HDD e SSD moderni. Il disco tiene un registro di contatori interni: ore di accensione, temperatura, errori di lettura, numero di settori riallocati.
 
@@ -353,7 +398,8 @@ se leggi `Healthy` e `OK`, i controlli base non segnalano allarmi.
 Raccoglie statistiche interne di salute del disco (errori, temperatura, settori riallocati) per avvisare prima di un guasto grave.
 </details>
 
-### 🔍 Guasti tipici di HDD e SSD
+<a id="guasti-tipici-di-hdd-e-ssd"></a>
+### 🔍 HDD e SSD si rompono per cause diverse tra meccanica e usura flash
 
 - **HDD:** essendo meccanico, soffre gli urti (soprattutto mentre è acceso!). Se la testina tocca il piatto (*head crash*), graffia lo strato magnetico. Un segnale classico di guasto meccanico è un ticchettio ripetuto chiamato *click of death*: la testina prova a leggere, fallisce, torna a zero e riprova all'infinito.
 - **SSD:** non teme gli urti fisici, ma le sue celle flash si consumano dopo migliaia di cicli di scrittura. Quando un SSD arriva a fine vita, molti modelli passano in **sola lettura**: puoi ancora copiare via i file, ma non puoi più scrivere nulla.
@@ -364,7 +410,13 @@ Raccoglie statistiche interne di salute del disco (errori, temperatura, settori 
 
 ✏️ **Diagnosi rapida.** Associa ogni sintomo alla causa più probabile (*frammentazione*, *settore danneggiato*, *guasto meccanico HDD*): (a) il PC fa «clic-clic-clic» ritmico e non si avvia; (b) un singolo video scaricato dà errore di lettura, gli altri file vanno bene; (c) un vecchio HDD impiega un minuto ad aprire una cartella piena di foto.
 
-### 🤓 Usura flash e strumenti reali
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+(a) <b>guasto meccanico HDD</b> (<i>click of death</i> della testina); (b) <b>settore danneggiato</b> (colpisce solo i settori in cui si trova quel file); (c) <b>frammentazione</b> (rallenta l'HDD senza bloccarne la lettura).
+</details>
+
+<a id="usura-flash-e-strumenti-reali"></a>
+### 🤓 Wear leveling e strumenti reali per leggere i dati SMART
 
 Per evitare che poche celle molto usate (come quelle del catalogo dei file) si brucino prima delle altre, il controllore dell'SSD sparge le scritture in modo uniforme su tutta la memoria: questa tecnica si chiama **wear leveling** («livellamento dell'usura»).
 
@@ -372,9 +424,11 @@ Se vuoi vedere con i tuoi occhi i valori SMART del tuo PC, esistono strumenti gr
 
 ---
 
-## Cancellazione
+<a id="cancellazione"></a>
+## Cancellare un file toglie solo la voce dal catalogo
 
-### 🔍 Cancellare non vuol dire sparire
+<a id="cancellare-non-vuol-dire-sparire"></a>
+### 🔍 Svuotare il Cestino non elimina subito i byte su HDD, mentre TRIM avvisa l'SSD
 
 Quando sposti un file nel Cestino e lo svuoti, di solito il sistema operativo non cancella davvero tutti i byte dal disco: toglie soltanto la riga dal **catalogo** (il file system) e segna quei blocchi come «liberi». I dati restano lì finché un altro file non li sovrascrive.
 
@@ -385,6 +439,11 @@ Per questo motivo, con programmi appositi di recupero dati, spesso si riescono a
 *Svuotare il Cestino libera lo spazio nel catalogo: su HDD i byte possono restare, mentre TRIM avvisa l'SSD che non servono più.*
 
 ✏️ **Prevedi.** Cancelli per sbaglio una cartella di foto dal Cestino e non salvi più nulla sul disco. Hai più probabilità di recuperarla su un **HDD** o su un **SSD moderno con TRIM attivo**? Spiega il perché in due righe.
+
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Su un <b>HDD</b>: svuotare il Cestino rimuove solo il riferimento dal catalogo e i byte restano leggibili finché non vengono sovrascritti. Su un SSD con TRIM attivo, invece, il sistema operativo segnala subito al controllore che quei blocchi sono liberi e possono essere azzerati.
+</details>
 
 <details>
 <summary>🃏 <b>Che cosa succede davvero ai dati quando svuoti il Cestino su un HDD rispetto a un SSD con TRIM?</b></summary>

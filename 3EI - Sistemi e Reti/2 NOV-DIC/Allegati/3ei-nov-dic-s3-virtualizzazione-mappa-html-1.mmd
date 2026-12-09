@@ -1,20 +1,21 @@
 mindmap
-  root((Virtualizzazione))
-    Un computer per molti sistemi
-      ✅ Che cos'è una macchina virtuale
-      🔍 Perché si virtualizza
-      🤓 Le prime macchine virtuali
-    Host, guest e hypervisor
-      ✅ Chi è chi
-      🔍 Hypervisor di tipo 1 e di tipo 2
-      🤓 Aiuto hardware alla virtualizzazione
-    Condividere le risorse
-      ✅ CPU, RAM e disco
+  root((🖥️ Virtualizzazione))
+    📜 I mainframe anni Sessanta fanno nascere la virtualizzazione
+    Una macchina virtuale simula un PC completo dentro un altro computer
+      ✅ Una macchina virtuale è un computer simulato con un proprio sistema operativo
+      🔍 La virtualizzazione serve a provare sistemi, isolare rischi e sfruttare i server
+      🤓 Il progetto IBM CP-40 degli anni Sessanta introduce le prime macchine virtuali
+    L'hypervisor divide il PC fisico tra host e guest
+      ✅ L'host fornisce l'hardware, il guest è la VM e l'hypervisor fa da arbitro
+      🔍 L'hypervisor di tipo 1 gira sull'hardware, il tipo 2 sopra un sistema operativo
+      🤓 Le estensioni Intel VT-x e AMD-V accelerano le macchine virtuali in hardware
+    L'hypervisor assegna CPU, RAM e disco virtuale a ogni macchina
+      ✅ CPU, RAM e spazio disco vengono spartiti tra host e guest
       🔍 Il disco virtuale è un file
-    Isolamento e limiti
-      ✅ Isolamento fra guest
-      ✅ Limite della macchina host
-      🔍 Quando le risorse non bastano
-    Linux in VM o in dual boot?
-      ✅ Confronto: VM contro dual boot
-      🤓 Alternativa rapida: WSL
+    La virtualizzazione isola i guest ma non supera i limiti dell'hardware fisico
+      ✅ L'isolamento protegge l'host e gli altri guest dai danni dentro una VM
+      ✅ Una macchina virtuale non può essere più veloce dell'host che la ospita
+      🔍 Esaurire RAM o core dell'host rallenta sia le VM sia il sistema principale
+    Scegliere fra macchina virtuale e dual boot dipende da rischio e prestazioni
+      ✅ La VM è sicura per imparare, il dual boot sfrutta tutto l'hardware
+      🤓 WSL esegue un ambiente Linux dentro Windows senza una VM completa

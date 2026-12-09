@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" width="880" height="300" style="background:#f8fafc;border-radius:12px;">
+  <style>
+    .hdr { font: 700 13px "Segoe UI", system-ui, sans-serif; fill: #ffffff; }
+    .sub { font: 700 13px "Segoe UI", system-ui, sans-serif; fill: #1e293b; }
+    .lbl { font: 600 12px "Segoe UI", system-ui, sans-serif; fill: #0f172a; }
+    .small { font: 500 11px "Segoe UI", system-ui, sans-serif; fill: #475569; }
+  </style>
+  <rect x="16" y="16" width="848" height="268" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="16" y="16" width="848" height="30" rx="8" fill="#334155"/>
+  <rect x="16" y="38" width="848" height="8" fill="#334155"/>
+  <text x="32" y="36" class="hdr">Gestione disco (diskmgmt.msc) — Disco 0 (SSD 512 GB · GPT)</text>
+
+  <text x="32" y="72" class="sub">1. Stato iniziale (solo Windows):</text>
+  <rect x="32" y="84" width="140" height="62" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="102" y="106" text-anchor="middle" class="lbl">Partizione EFI</text>
+  <text x="102" y="122" text-anchor="middle" class="small">260 MB · FAT32</text>
+  <text x="102" y="137" text-anchor="middle" class="small">Integro (Sistema)</text>
+
+  <rect x="176" y="84" width="530" height="62" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="441" y="106" text-anchor="middle" class="lbl">Windows (C:) · 475,5 GB NTFS</text>
+  <text x="441" y="123" text-anchor="middle" class="small">Integro (Avvio, File di paging, Partizione di base)</text>
+
+  <rect x="710" y="84" width="136" height="62" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="778" y="106" text-anchor="middle" class="lbl">Ripristino</text>
+  <text x="778" y="122" text-anchor="middle" class="small">850 MB · WinRE</text>
+
+  <text x="32" y="178" class="sub">2. Dopo «Riduci volume» su C: (spazio pronto per Linux in dual boot):</text>
+  <rect x="32" y="190" width="140" height="62" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="102" y="212" text-anchor="middle" class="lbl">Partizione EFI</text>
+  <text x="102" y="228" text-anchor="middle" class="small">WinBoot + GRUB</text>
+
+  <rect x="176" y="190" width="330" height="62" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="341" y="214" text-anchor="middle" class="lbl">Windows (C:) · 375,5 GB</text>
+  <text x="341" y="232" text-anchor="middle" class="small">NTFS (ridotta di 100 GB)</text>
+
+  <rect x="510" y="190" width="196" height="62" fill="#dcfce7" stroke="#16a34a" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="608" y="212" text-anchor="middle" class="lbl">Spazio non allocato /</text>
+  <text x="608" y="229" text-anchor="middle" class="small">100 GB → Linux ext4</text>
+
+  <rect x="710" y="190" width="136" height="62" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="778" y="214" text-anchor="middle" class="lbl">Ripristino</text>
+  <text x="778" y="230" text-anchor="middle" class="small">850 MB · WinRE</text>
+
+  <text x="32" y="272" class="small">Nota: la partizione EFI è condivisa da Windows e Linux; mai cancellarla o formattarla durante l'installazione.</text>
+</svg>
