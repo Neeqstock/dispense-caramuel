@@ -126,7 +126,9 @@ Il piccolo programma caricato dal firmware che trova il sistema operativo sul di
 <a id="impostazioni-e-firmware"></a>
 ### 🔍 Il firmware legge le impostazioni da una memoria dedicata sulla scheda madre
 
-Il firmware è un **programma**; le sue preferenze (data, ora, ordine di avvio) sono **dati** salvati in una piccola memoria sulla scheda madre alimentata da una batteria a bottone (spesso una pila CR2032). Se quella batteria si scarica dopo molti anni, il firmware non sparisce, ma dimentica l'ora e le impostazioni.
+Il firmware è un **programma** conservato in un chip di memoria non volatile: resta lì anche senza alimentazione. Nei PC più vecchi, alcune impostazioni erano invece conservate in una piccola memoria CMOS che aveva bisogno della batteria per mantenerle. La batteria alimenta anche l'orologio quando il computer è spento.
+
+Se la batteria si scarica, l'orologio può perdere l'ora e, nei sistemi che usano memoria volatile per le impostazioni, queste possono tornare ai valori predefiniti. Nei PC moderni molte impostazioni UEFI sono salvate in memoria non volatile e possono rimanere anche senza batteria: dipende dalla scheda madre.
 
 ---
 
@@ -141,7 +143,10 @@ Per trovare il bootloader, il firmware deve sapere come è diviso il disco. In S
 L'MBR ha due limiti rigidi:
 
 1. Può descrivere al massimo **4 partizioni primarie** (per averne di più bisognava trasformarne una in *partizione estesa* e metterci dentro delle *partizioni logiche*).
-2. Usa numeri a 32 bit per contare i settori da 512 byte: $2^{32} \times 512\text{ byte} \approx 2{,}2\text{ TB}$. <u>Oltre i **2 TB**, l'MBR non riesce più a indirizzare lo spazio del disco.</u>
+2. Usa numeri a 32 bit per contare i settori. Se i settori sono da 512 byte: 2<sup>32</sup> × 512 byte ≈ 2,2 TB. <u>In questo caso, oltre i <strong>2 TB</strong>, l'MBR non riesce più a indirizzare lo spazio del disco.</u>
+
+<img src="Allegati/s2-gparted-dual-boot-wikimedia.png" alt="Schermata reale di GParted con partizioni Windows NTFS e partizioni Linux nella partizione estesa" width="835">
+*Schermata reale storica di GParted: le partizioni NTFS sono di Windows; la partizione estesa `sda3` contiene quelle logiche di Linux. È un esempio diverso dal disco GPT con EFI descritto sotto.*
 
 <details>
 <summary>🃏 <b>Quali sono i due limiti principali dello schema MBR?</b></summary>
@@ -188,9 +193,6 @@ Se apri lo strumento di gestione dei dischi sul tuo PC Windows, non vedrai una s
 
 🛠️ **Sul tuo dispositivo:** su Windows clicca con il tasto destro sul pulsante Start → **Gestione disco**. Vedrai esattamente queste partizioni in sola lettura: osserva dove sta la partizione di sistema EFI e quanto è piccola rispetto a `C:`.
 
-<img src="Allegati/s2-screen-gestione-disco.svg" alt="Schermata di Gestione disco su Windows prima e dopo la riduzione del volume per Linux" width="100%">
-*Come appare Gestione disco su Windows (`diskmgmt.msc`): in alto la situazione iniziale su disco GPT, in basso lo spazio liberato riducendo `C:` per Linux.*
-
 <details>
 <summary>🃏 <b>Che cosa contiene la partizione EFI (ESP)?</b></summary>
 Contiene i bootloader dei sistemi operativi installati, così la UEFI sa che cosa avviare.
@@ -215,7 +217,7 @@ Nel menu di configurazione della UEFI c'è l'**ordine di avvio** (*boot order*):
 **Come si entra nel setup UEFI:** subito dopo aver premuto il tasto di accensione, prima che compaia Windows, si preme un tasto specifico che dipende dal produttore del PC (i più comuni sono **F2**, **Canc / DEL**, **F10**, **F12** o **Esc**, spesso indicati per un secondo sullo schermo iniziale). Oggi Windows permette anche di entrarci riavviando dalle impostazioni di ripristino (*Avvio avanzato*).
 
 <img src="Allegati/s2-screen-msinfo32-uefi.svg" alt="Confronto tra la finestra Informazioni di sistema (msinfo32) e la schermata Boot Order nel setup UEFI" width="100%">
-*A sinistra `msinfo32` su Windows (solo lettura: mostra `UEFI` e `Secure Boot`); a destra la scheda `Boot` del setup UEFI con la chiavetta USB al primo posto.*
+*Ricostruzione illustrativa, non uno screenshot reale: a sinistra `msinfo32` su Windows, a destra un possibile ordine di avvio UEFI.*
 
 <details>
 <summary>🃏 <b>A che cosa serve cambiare l'ordine di avvio nella UEFI?</b></summary>
@@ -267,8 +269,10 @@ Avere due sistemi operativi sullo stesso disco si chiama **dual boot**. Installa
 2. **Condividere la partizione EFI:** non serve creare una seconda partizione EFI; l'installer di Linux aggiunge il proprio bootloader dentro la **stessa partizione EFI** già usata da Windows.
 3. **Scegliere il sistema all'accensione con GRUB:** Linux installa **GRUB** (*Grand Unified Bootloader*). Da quel momento, quando accendi il PC, la UEFI avvia GRUB, che ti mostra un menu per scegliere se far partire Linux oppure Windows.
 
-<img src="Allegati/s2-screen-grub-ubuntu.svg" alt="Schermata dell'installer Ubuntu con l'opzione accanto a Windows Boot Manager e menu di avvio GNU GRUB" width="100%">
-*A sinistra la scelta sicura nell'installer di Ubuntu (*Installa accanto a Windows Boot Manager*); a destra il menu GRUB che compare all'accensione.*
+<img src="Allegati/s2-grub-ubuntu-windows-wikimedia.png" alt="Schermata reale di GRUB con voci per Ubuntu 8.04 e Windows Vista" width="772">
+*Schermata reale storica di GRUB: il menu offre Ubuntu 8.04 e Windows Vista. Le voci e l'aspetto cambiano da un PC all'altro.*
+
+Per vedere anche schermate reali di un installer più recente, guarda la [guida ufficiale di Ubuntu](https://ubuntu.com/tutorials/install-ubuntu-desktop#6-type-of-installation): mostra le scelte di installazione e lo spazio sul disco. Le opzioni disponibili dipendono dal computer; prima di modificare le partizioni serve un backup.
 
 ✏️ **Metti in ordine le tre decisioni.** Un tuo compagno vuole installare Linux accanto a Windows. Scrivi in tre frasi semplici che cosa succede allo spazio sul disco, alla partizione EFI e alla schermata di accensione.
 
@@ -311,6 +315,8 @@ Se vuoi solo provare Linux o programmarci sopra senza alcun rischio per il disco
 - [UEFI/GPT-based hard drive partitions — Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/configure-uefigpt-based-hard-drive-partitions) e [Secure boot — Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-secure-boot): layout ufficiale delle partizioni Windows e funzionamento di Secure Boot.
 - [Live USB — Wikipedia IT](https://it.wikipedia.org/wiki/Live_USB) e [GRUB — Wikipedia IT](https://it.wikipedia.org/wiki/GRUB): live USB e bootloader multi-sistema.
 - [Install Ubuntu Desktop — Ubuntu Tutorials](https://ubuntu.com/tutorials/install-ubuntu-desktop) (in inglese, con immagini): guida ufficiale passo-passo per capire cosa chiede un installer Linux reale.
+- Schermata GParted: Mattias.Campe, *Screenshot of Gparted of a dual boot Windows-Ubuntu system*, Wikimedia Commons, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [pagina del file](https://commons.wikimedia.org/wiki/File:Screenshot_of_Gparted_of_a_dual_boot_Windows-Ubuntu_system.png), senza modifiche.
+- Schermata GRUB: Rivanfebrian123, *GRUB with ubuntu and windows vista*, Wikimedia Commons, [pubblico dominio secondo la pagina del file](https://commons.wikimedia.org/wiki/File:GRUB_with_ubuntu_and_windows_vista.png).
 - Immagine chip BIOS: Zac Luzader (Codeczero), *AT Motherboard RTC and BIOS*, Wikimedia Commons, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0), [pagina del file](https://commons.wikimedia.org/wiki/File:AT_Motherboard_RTC_and_BIOS.jpg).
 
 ---
