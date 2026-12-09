@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-725 -284 1460 568" width="1460" height="568" role="img" aria-label="🧠 Ripasso Python in flashcard" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif, Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji" font-size="16">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-725 -325 1460 650" width="1460" height="650" role="img" aria-label="🧠 Ripasso Python in flashcard" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif, Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji" font-size="16">
 <title>🧠 Ripasso Python in flashcard</title>
-<rect x="-725" y="-284" width="1460" height="568" rx="14" fill="#ffffff"/>
+<rect x="-725" y="-325" width="1460" height="650" rx="14" fill="#ffffff"/>
 <path d="M421.08811339469855 -106.99999999999997 C448.08811339469855 -106.99999999999997 448.08811339469855 -168.19999999999996 475.08811339469855 -168.19999999999996" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
 <path d="M421.08811339469855 -106.99999999999997 C448.08811339469855 -106.99999999999997 448.08811339469855 -127.39999999999995 475.08811339469855 -127.39999999999995" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
 <path d="M421.08811339469855 -106.99999999999997 C448.08811339469855 -106.99999999999997 448.08811339469855 -86.59999999999995 475.08811339469855 -86.59999999999995" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
@@ -11,21 +11,22 @@
 <path d="M407.77611339469854 194.20000000000005 C434.77611339469854 194.20000000000005 434.77611339469854 153.40000000000003 461.77611339469854 153.40000000000003" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
 <path d="M407.77611339469854 194.20000000000005 C434.77611339469854 194.20000000000005 434.77611339469854 194.20000000000002 461.77611339469854 194.20000000000002" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
 <path d="M407.77611339469854 194.20000000000005 C434.77611339469854 194.20000000000005 434.77611339469854 235.00000000000003 461.77611339469854 235.00000000000003" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M-359.5201133946985 -221 C-386.5201133946985 -221 -386.5201133946985 -241.4 -413.5201133946985 -241.4" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M-359.5201133946985 -221 C-386.5201133946985 -221 -386.5201133946985 -200.6 -413.5201133946985 -200.6" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M-454.3681133946985 -121.40000000000002 C-481.3681133946985 -121.40000000000002 -481.3681133946985 -141.8 -508.3681133946985 -141.8" fill="none" stroke="#14b8a6" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M-454.3681133946985 -121.40000000000002 C-481.3681133946985 -121.40000000000002 -481.3681133946985 -101.00000000000001 -508.3681133946985 -101.00000000000001" fill="none" stroke="#14b8a6" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M-416.0961133946986 -31.800000000000022 C-443.0961133946986 -31.800000000000022 -443.0961133946986 -31.800000000000022 -470.0961133946986 -31.800000000000022" fill="none" stroke="#ec4899" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M-359.5201133946985 -262.2 C-386.5201133946985 -262.2 -386.5201133946985 -282.6 -413.5201133946985 -282.6" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M-359.5201133946985 -262.2 C-386.5201133946985 -262.2 -386.5201133946985 -241.79999999999998 -413.5201133946985 -241.79999999999998" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M-454.3681133946985 -162.60000000000002 C-481.3681133946985 -162.60000000000002 -481.3681133946985 -183 -508.3681133946985 -183" fill="none" stroke="#14b8a6" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M-454.3681133946985 -162.60000000000002 C-481.3681133946985 -162.60000000000002 -481.3681133946985 -142.20000000000002 -508.3681133946985 -142.20000000000002" fill="none" stroke="#14b8a6" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M-416.0961133946986 -31.80000000000001 C-443.0961133946986 -31.80000000000001 -443.0961133946986 -73.00000000000001 -470.0961133946986 -73.00000000000001" fill="none" stroke="#ec4899" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M-416.0961133946986 -31.80000000000001 C-443.0961133946986 -31.80000000000001 -443.0961133946986 -1.000000000000007 -470.0961133946986 -1.000000000000007" fill="none" stroke="#ec4899" stroke-width="2.5" stroke-linecap="round"/>
 <path d="M87.7 -99.8 C145.28348816296133 -99.8 145.28348816296133 -230.99999999999997 202.88011339469853 -230.99999999999997" fill="none" stroke="#3b82f6" stroke-width="3.5" stroke-linecap="round"/>
 <path d="M117.5 -62.0 C160.20766886184896 -62.0 160.20766886184896 -106.99999999999997 202.88011339469853 -106.99999999999997" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
 <path d="M128.4 34.1 C165.66044880584658 34.1 165.66044880584658 53.800000000000026 202.88011339469853 53.800000000000026" fill="none" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round"/>
 <path d="M96.0 91.9 C149.4357858864127 91.9 149.4357858864127 194.20000000000005 202.88011339469853 194.20000000000005" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
-<path d="M-89.9 -97.9 C-146.37094289953333 -97.9 -146.37094289953333 -221 -202.88011339469853 -221" fill="none" stroke="#8b5cf6" stroke-width="3.5" stroke-linecap="round"/>
-<path d="M-114.0 -68.2 C-158.45256803996793 -68.2 -158.45256803996793 -121.40000000000002 -202.88011339469853 -121.40000000000002" fill="none" stroke="#14b8a6" stroke-width="3.5" stroke-linecap="round"/>
-<path d="M-131.3 -20.6 C-167.07869077390674 -20.6 -167.07869077390674 -31.800000000000022 -202.88011339469853 -31.800000000000022" fill="none" stroke="#ec4899" stroke-width="3.5" stroke-linecap="round"/>
-<path d="M-128.7 32.9 C-165.81494179919054 32.9 -165.81494179919054 51.79999999999997 -202.88011339469853 51.79999999999997" fill="none" stroke="#64748b" stroke-width="3.5" stroke-linecap="round"/>
-<path d="M-109.5 75.3 C-156.1995371966449 75.3 -156.1995371966449 139.39999999999998 -202.88011339469853 139.39999999999998" fill="none" stroke="#3b82f6" stroke-width="3.5" stroke-linecap="round"/>
-<path d="M-88.5 99.1 C-145.71464968915993 99.1 -145.71464968915993 226.99999999999997 -202.88011339469853 226.99999999999997" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M-81.3 -105.1 C-142.09866308010206 -105.1 -142.09866308010206 -262.2 -202.88011339469853 -262.2" fill="none" stroke="#8b5cf6" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M-103.7 -83.1 C-153.28411795170123 -83.1 -153.28411795170123 -162.60000000000002 -202.88011339469853 -162.60000000000002" fill="none" stroke="#14b8a6" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M-131.3 -20.6 C-167.07869077390674 -20.6 -167.07869077390674 -31.80000000000001 -202.88011339469853 -31.80000000000001" fill="none" stroke="#ec4899" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M-120.8 55.4 C-161.83687740952698 55.4 -161.83687740952698 92.99999999999999 -202.88011339469853 92.99999999999999" fill="none" stroke="#64748b" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M-99.3 88.4 C-151.06612390417715 88.4 -151.06612390417715 180.6 -202.88011339469853 180.6" fill="none" stroke="#3b82f6" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M-80.2 106.0 C-141.52251382558387 106.0 -141.52251382558387 268.2 -202.88011339469853 268.2" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
 <circle cx="0" cy="0" r="132.9" fill="#ffffff" stroke="#9ca3af" stroke-width="2"/>
 <text text-anchor="middle" dominant-baseline="central" fill="#111827" font-weight="600"><tspan x="0" y="0.0">🧠 Ripasso Python in flashcard</tspan></text>
 <rect x="202.88011339469853" y="-249.39999999999998" width="209.888" height="36.8" rx="18" fill="#e4eefe" stroke="#3b82f6" stroke-width="2"/>
@@ -46,21 +47,22 @@
 <text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="469.77611339469854" y="153.4">✅ Liste</tspan></text>
 <text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="469.77611339469854" y="194.2">✅ Matrici</tspan></text>
 <text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="469.77611339469854" y="235.0">🔍 Slicing, copie e tuple</tspan></text>
-<rect x="-359.5201133946985" y="-239.4" width="156.64" height="36.8" rx="18" fill="#efe8fe" stroke="#8b5cf6" stroke-width="2"/>
-<text text-anchor="middle" dominant-baseline="central" fill="#3f296f" font-weight="600"><tspan x="-281.2001133946985" y="-221.0">📇 D - Dizionari</tspan></text>
-<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-421.5201133946985" y="-241.4">✅ Chiavi e valori</tspan></text>
-<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-421.5201133946985" y="-200.6">🔍 Scelte e frecce</tspan></text>
-<rect x="-454.3681133946985" y="-139.8" width="251.48800000000003" height="36.8" rx="18" fill="#def5f3" stroke="#14b8a6" stroke-width="2"/>
-<text text-anchor="middle" dominant-baseline="central" fill="#09534b" font-weight="600"><tspan x="-328.6241133946985" y="-121.4">🏰 E - Progettare e provare</tspan></text>
-<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-516.3681133946985" y="-141.8">✅ Struttura e test</tspan></text>
-<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-516.3681133946985" y="-101.0">🔍 Buone abitudini</tspan></text>
-<rect x="-416.0961133946986" y="-50.20000000000002" width="213.21600000000004" height="36.8" rx="18" fill="#fce5f1" stroke="#ec4899" stroke-width="2"/>
+<rect x="-359.5201133946985" y="-280.59999999999997" width="156.64" height="36.8" rx="18" fill="#efe8fe" stroke="#8b5cf6" stroke-width="2"/>
+<text text-anchor="middle" dominant-baseline="central" fill="#3f296f" font-weight="600"><tspan x="-281.2001133946985" y="-262.2">📇 D - Dizionari</tspan></text>
+<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-421.5201133946985" y="-282.6">✅ Chiavi e valori</tspan></text>
+<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-421.5201133946985" y="-241.8">🔍 Scelte e frecce</tspan></text>
+<rect x="-454.3681133946985" y="-181.00000000000003" width="251.48800000000003" height="36.8" rx="18" fill="#def5f3" stroke="#14b8a6" stroke-width="2"/>
+<text text-anchor="middle" dominant-baseline="central" fill="#09534b" font-weight="600"><tspan x="-328.6241133946985" y="-162.6">🏰 E - Progettare e provare</tspan></text>
+<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-516.3681133946985" y="-183.0">✅ Struttura e test</tspan></text>
+<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-516.3681133946985" y="-142.2">🔍 Buone abitudini</tspan></text>
+<rect x="-416.0961133946986" y="-50.20000000000001" width="213.21600000000004" height="36.8" rx="18" fill="#fce5f1" stroke="#ec4899" stroke-width="2"/>
 <text text-anchor="middle" dominant-baseline="central" fill="#6a2045" font-weight="600"><tspan x="-309.48811339469853" y="-31.8">⚠️ Trappole da verifica</tspan></text>
-<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-478.0961133946986" y="-42.2">🤓 Domande per chi vuole di</tspan><tspan x="-478.0961133946986" y="-21.4">più</tspan></text>
-<rect x="-387.8081133946985" y="22.999999999999968" width="184.928" height="57.6" rx="18" fill="#e9ecef" stroke="#64748b" stroke-width="2"/>
-<text text-anchor="middle" dominant-baseline="central" fill="#2d343f" font-weight="600"><tspan x="-295.3441133946985" y="41.4">🧩 Quiz a difficoltà</tspan><tspan x="-295.3441133946985" y="62.2">crescente</tspan></text>
-<rect x="-452.70411339469854" y="110.59999999999998" width="249.824" height="57.6" rx="18" fill="#e4eefe" stroke="#3b82f6" stroke-width="2"/>
-<text text-anchor="middle" dominant-baseline="central" fill="#1b3b6f" font-weight="600"><tspan x="-327.7921133946985" y="129.0">✅ Che cosa devo saper fare</tspan><tspan x="-327.7921133946985" y="149.8">per la verifica</tspan></text>
-<rect x="-397.7921133946985" y="198.19999999999996" width="194.912" height="57.6" rx="18" fill="#fef1dd" stroke="#f59e0b" stroke-width="2"/>
-<text text-anchor="middle" dominant-baseline="central" fill="#6e4705" font-weight="600"><tspan x="-300.3361133946985" y="216.6">🛠️ Documentazione e</tspan><tspan x="-300.3361133946985" y="237.4">ricerca</tspan></text>
+<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-478.0961133946986" y="-83.4">🤓 Domande per chi vuole di</tspan><tspan x="-478.0961133946986" y="-62.6">più</tspan></text>
+<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-478.0961133946986" y="-21.8">🔀 Pratica trasversale:</tspan><tspan x="-478.0961133946986" y="-1.0">domande mescolate tra</tspan><tspan x="-478.0961133946986" y="19.8">settimane</tspan></text>
+<rect x="-387.8081133946985" y="64.19999999999999" width="184.928" height="57.6" rx="18" fill="#e9ecef" stroke="#64748b" stroke-width="2"/>
+<text text-anchor="middle" dominant-baseline="central" fill="#2d343f" font-weight="600"><tspan x="-295.3441133946985" y="82.6">🧩 Quiz a difficoltà</tspan><tspan x="-295.3441133946985" y="103.4">crescente</tspan></text>
+<rect x="-452.70411339469854" y="151.79999999999998" width="249.824" height="57.6" rx="18" fill="#e4eefe" stroke="#3b82f6" stroke-width="2"/>
+<text text-anchor="middle" dominant-baseline="central" fill="#1b3b6f" font-weight="600"><tspan x="-327.7921133946985" y="170.2">✅ Che cosa devo saper fare</tspan><tspan x="-327.7921133946985" y="191.0">per la verifica</tspan></text>
+<rect x="-397.7921133946985" y="239.39999999999998" width="194.912" height="57.6" rx="18" fill="#fef1dd" stroke="#f59e0b" stroke-width="2"/>
+<text text-anchor="middle" dominant-baseline="central" fill="#6e4705" font-weight="600"><tspan x="-300.3361133946985" y="257.8">🛠️ Documentazione e</tspan><tspan x="-300.3361133946985" y="278.6">ricerca</tspan></text>
 </svg>

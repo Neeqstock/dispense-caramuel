@@ -10,7 +10,8 @@
 
 <img src="Allegati/4ci-nov-dic-s4-dizionari-mappa-html-1.svg" alt="Mappa mentale: Dizionari" width="100%">
 
-## 📜 Il Google di carta
+<a id="il-google-di-carta"></a>
+## 📜 Il Mundaneum anticipa i dizionari con le schede
 
 Bruxelles, 1895. Due avvocati belgi, **Paul Otlet** e **Henri La Fontaine**, hanno un'ambizione folle: raccogliere in un unico posto tutto il sapere del mondo. Non comprano libri. Scrivono **schede**: cartoncini tutti della stessa misura, ognuno con un'intestazione in alto e le informazioni sotto.
 
@@ -18,9 +19,11 @@ Le schede finiscono in migliaia di cassetti di legno, ordinate per argomento. Di
 
 Il trucco del Mundaneum sta nell'intestazione. <u>Non cerchi «la scheda numero 4.211.087»: cerchi la scheda che si chiama in un certo modo.</u> Oggi impariamo a fare la stessa cosa in Python.
 
-## 📇 Il dizionario
+<a id="il-dizionario"></a>
+## 📇 Il dizionario associa chiavi e valori
 
-### ✅ Chiave e valore
+<a id="chiave-e-valore"></a>
+### ✅ Ogni dato si legge con la sua chiave
 
 **Problema.** La scheda di Aria, scritta come lista, è `["Aria", 100, 7]`. Che cosa vuol dire `scheda[1]`? La vita? La forza? Devi ricordare a memoria che cosa c'è in ogni posizione. Con dieci campi diventa un incubo.
 
@@ -60,7 +63,13 @@ Una raccolta di coppie chiave → valore, in cui si cerca un dato dalla sua chia
 
 ✏️ **Trasforma (2 min).** Scrivi come dizionario il goblin descritto dalla lista `["Goblin", 30, 4]`, dove i campi sono nome, vita e attacco.
 
-### ✅ Modificare, aggiungere, togliere
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+<code>goblin = {"nome": "Goblin", "vita": 30, "attacco": 4}</code>
+</details>
+
+<a id="modificare-aggiungere-togliere"></a>
+### ✅ Modificare, aggiungere e togliere coppie
 
 ```python
 scheda = {"nome": "Aria", "vita": 100, "forza": 7}
@@ -87,7 +96,8 @@ Aggiunge la nuova coppia <code>"oro": 10</code> al dizionario.
 Con <code>del</code>: <code>del scheda["livello"]</code>.
 </details>
 
-### ✅ Chiavi che non ci sono
+<a id="chiavi-che-non-ci-sono"></a>
+### ✅ Una chiave assente genera `KeyError` senza `get`
 
 ⚠️ <u>Se chiedi una chiave che non esiste, Python non risponde «niente»: si ferma con un `KeyError`.</u>
 
@@ -131,6 +141,11 @@ Con <code>in</code>: <code>"oro" in scheda</code> vale <code>True</code> o <code
 </details>
 
 ✏️ **Leggi l'errore (2 min).** Un programma si ferma con `KeyError: 'Vita'`. La scheda contiene la chiave `"vita"`. Che cosa è successo?
+
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Le chiavi nei dizionari distinguono tra maiuscole e minuscole: il codice ha cercato <code>"Vita"</code> con la V maiuscola, ma nel dizionario esiste <code>"vita"</code> tutta minuscola.
+</details>
 
 ### ✅ Scorrere un dizionario
 
@@ -191,7 +206,13 @@ La riga con `get` è un'espressione da ricordare: <u>«prendi quante ne ho, oppu
 
 ✏️ **Scrivi (3 min).** Una funzione `conta_mostri(nomi)` che riceve una lista come `["goblin", "ragno", "goblin"]` e restituisce `{"goblin": 2, "ragno": 1}`.
 
-## 🗂️ Dati annidati
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+<code>def conta_mostri(nomi):</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>conteggio = {}</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>for nome in nomi:</code><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>conteggio[nome] = conteggio.get(nome, 0) + 1</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>return conteggio</code>
+</details>
+
+<a id="dati-annidati"></a>
+## 🗂️ I dati annidati combinano liste e dizionari
 
 ### ✅ Una lista di dizionari è una tabella
 
@@ -251,6 +272,11 @@ Una tabella: ogni dizionario è una riga (un record), ogni chiave è una colonna
 
 ✏️ **Scrivi (3 min).** Una funzione `vita_totale(bestiario)` che restituisce la somma delle vite di tutti i mostri.
 
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+<code>def vita_totale(bestiario):</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>totale = 0</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>for mostro in bestiario:</code><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>totale += mostro["vita"]</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>return totale</code>
+</details>
+
 ### 🔍 Dizionari che contengono liste
 
 Un valore può essere una lista, una tupla o un altro dizionario. La scheda completa dell'eroe tiene insieme dati di tipo diverso:
@@ -276,7 +302,8 @@ Si legge da sinistra a destra, un passo alla volta: `eroe["zaino"]` è la lista;
 <code>eroe["zaino"].append("oggetto")</code>: prima prendi la lista con la chiave, poi chiami <code>append</code>.
 </details>
 
-### 🔍 Anche qui, frecce
+<a id="anche-qui-frecce"></a>
+### 🔍 Anche i dizionari usano riferimenti condivisi
 
 <u>Un dizionario contiene frecce, come una lista.</u> Se prendi un mostro dal bestiario e lo modifichi, modifichi il bestiario.
 
@@ -297,6 +324,9 @@ bestiario ──▶ [ ● , ● , ● ]
 goblin ──────▶ {"nome": "Goblin", "vita": 20, "attacco": 4}
 ```
 
+<img src="Allegati/4ci-nov-dic-s4-dizionari-annidati.svg" alt="Schema dei dati annidati: lista di dizionari e riferimento condiviso verso il primo mostro" width="100%">
+*Schema originale per questa dispensa: il `bestiario` è una lista di riferimenti a dizionari; `goblin = bestiario[0]` punta alla stessa scheda.*
+
 Nel combattimento è proprio quello che vogliamo: il goblin ferito resta ferito anche nel bestiario. Se invece ti serve una scheda indipendente, usa `bestiario[0].copy()`.
 
 <details>
@@ -304,7 +334,8 @@ Nel combattimento è proprio quello che vogliamo: il goblin ferito resta ferito 
 Sì: <code>goblin</code> e <code>bestiario[0]</code> sono due frecce verso lo stesso dizionario.
 </details>
 
-### 🔍 Lista o dizionario?
+<a id="lista-o-dizionario"></a>
+### 🔍 Scegliere tra lista e dizionario in base a come cerchi
 
 | Se ti chiedi... | Usa | Esempio |
 | --- | --- | --- |
@@ -319,6 +350,11 @@ Un dizionario: ogni impostazione si cerca per nome, non per posizione.
 </details>
 
 ✏️ **Scegli e motiva (2 min).** Il registro dei voti di una classe: lista, dizionario, lista di dizionari o dizionario di liste? Scrivi una riga per la scelta e una per il motivo.
+
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Un <b>dizionario di liste</b> (es. <code>{"Aria": [7, 8], "Kofi": [6, 9]}</code>) oppure una <b>lista di dizionari</b> (se ogni studente ha più campi come nome, classe, voti). Criteri per controllare: hai scelto la struttura in base a come cerchi i dati (per nome dello studente) e al fatto che i voti di ciascuno sono una sequenza ordinata?
+</details>
 
 ### 🤓 Chiavi che non cambiano, insiemi e JSON
 
@@ -362,7 +398,7 @@ pprint(bestiario)
 
 `pprint` mette le chiavi in ordine alfabetico, per renderle facili da trovare. Nel debugger di VS Code, invece, il pannello *Variables* mostra i dizionari come alberi da aprire con un clic.
 
-🔧 **In laboratorio:** la scheda del personaggio e il bestiario del dungeon.
+🔧 **Nei quaderni Jupyter:** costruiamo la scheda dell'eroe e il bestiario del dungeon in [S4 - Dizionari](Jupyter/4CI%20nov-dic%20S4%20-%20Dizionari.ipynb).
 
 <details>
 <summary>🃏 <b>A che cosa serve <code>pprint</code>?</b></summary>
@@ -376,16 +412,40 @@ L'esecuzione del programma passo passo, con le variabili disegnate come scatole 
 ## ✏️ Esercizi
 
 1. **Prevedi.** `d = {"a": 1, "b": 2}`. Dopo `d["a"] = 5` e `d["c"] = 3`, che cosa stampano `print(d)` e `print(len(d))`?
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+<code>{'a': 5, 'b': 2, 'c': 3}</code> e <code>3</code>. La chiave <code>"a"</code> viene aggiornata, mentre <code>"c"</code> viene aggiunta.
+</details>
 2. **Prevedi.** Che cosa stampa `print(d.get("z", "assente"))`? E `print(d["z"])`?
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+La prima stampa <code>assente</code>; la seconda interrompe il programma con <code>KeyError: 'z'</code>.
+</details>
 3. **Trova l'errore.** Il programma vuole stampare i valori della scheda del ragno (`Ragno` e `12`). Che cosa stampa invece, e come lo correggi?
    ```python
    mostro = {"nome": "Ragno", "vita": 12}
    for x in mostro:
        print(x)
    ```
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Stampa le chiavi (<code>nome</code> e <code>vita</code>), non i valori. Per stampare i valori usa <code>for x in mostro.values():</code> oppure <code>print(mostro[x])</code> dentro il ciclo.
+</details>
 4. **Disegna.** Scatole e frecce per `eroe = {"nome": "Kofi", "zaino": ["arco"]}` e poi `z = eroe["zaino"]`, `z.append("frecce")`. Che cosa contiene `eroe["zaino"]`?
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Contiene <code>['arco', 'frecce']</code>. Sia <code>eroe["zaino"]</code> sia <code>z</code> puntano alla stessa lista in memoria.
+</details>
 5. **Scrivi.** Una funzione `cerca(bestiario, nome)` che restituisce il dizionario del mostro con quel nome, oppure `None` se non c'è.
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+<code>def cerca(bestiario, nome):</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>for mostro in bestiario:</code><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>if mostro["nome"] == nome:</code><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>return mostro</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>return None</code>
+</details>
 6. **Scegli e motiva.** Per memorizzare quante volte ogni giocatore ha vinto: lista o dizionario? Scrivi un esempio di come sarebbe il dato.
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Un <b>dizionario</b>, perché cerchi il conteggio dal nome del giocatore: ad esempio <code>vittorie = {"Aria": 3, "Kofi": 5}</code>.
+</details>
 
 **Uscita:** «Uso un dizionario quando cerco un dato per ...; se la chiave manca ottengo ..., a meno di usare ...».
 

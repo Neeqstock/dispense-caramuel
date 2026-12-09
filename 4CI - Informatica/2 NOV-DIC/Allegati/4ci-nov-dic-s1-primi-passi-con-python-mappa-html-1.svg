@@ -1,72 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-667 -445 1338 890" width="1338" height="890" role="img" aria-label="🐍 Primi passi con Python" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif, Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji" font-size="16">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-742 -487 1470 974" width="1470" height="974" role="img" aria-label="🐍 Primi passi con Python" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif, Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji" font-size="16">
 <title>🐍 Primi passi con Python</title>
-<rect x="-667" y="-445" width="1338" height="890" rx="14" fill="#ffffff"/>
+<rect x="-742" y="-487" width="1470" height="974" rx="14" fill="#ffffff"/>
 <path d="M365.3047579870892 -176.8 C392.3047579870892 -176.8 392.3047579870892 -258.8 419.3047579870892 -258.8" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round"/>
 <path d="M365.3047579870892 -176.8 C392.3047579870892 -176.8 392.3047579870892 -197.20000000000002 419.3047579870892 -197.20000000000002" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round"/>
 <path d="M365.3047579870892 -176.8 C392.3047579870892 -176.8 392.3047579870892 -146.00000000000003 419.3047579870892 -146.00000000000003" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round"/>
 <path d="M365.3047579870892 -176.8 C392.3047579870892 -176.8 392.3047579870892 -94.80000000000004 419.3047579870892 -94.80000000000004" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M351.99275798708925 66.79999999999998 C378.99275798708925 66.79999999999998 378.99275798708925 -15.200000000000028 405.99275798708925 -15.200000000000028" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M351.99275798708925 66.79999999999998 C378.99275798708925 66.79999999999998 378.99275798708925 46.39999999999998 405.99275798708925 46.39999999999998" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M351.99275798708925 66.79999999999998 C378.99275798708925 66.79999999999998 378.99275798708925 107.99999999999997 405.99275798708925 107.99999999999997" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M351.99275798708925 66.79999999999998 C378.99275798708925 66.79999999999998 378.99275798708925 159.2 405.99275798708925 159.2" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M355.3207579870892 310.4 C382.3207579870892 310.4 382.3207579870892 228.4 409.3207579870892 228.4" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M355.3207579870892 310.4 C382.3207579870892 310.4 382.3207579870892 290 409.3207579870892 290" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M355.3207579870892 310.4 C382.3207579870892 310.4 382.3207579870892 351.6 409.3207579870892 351.6" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M355.3207579870892 310.4 C382.3207579870892 310.4 382.3207579870892 402.8 409.3207579870892 402.8" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M-353.65675798708924 -161.2 C-380.65675798708924 -161.2 -380.65675798708924 -222.79999999999998 -407.65675798708924 -222.79999999999998" fill="none" stroke="#14b8a6" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M-353.65675798708924 -161.2 C-380.65675798708924 -161.2 -380.65675798708924 -171.59999999999997 -407.65675798708924 -171.59999999999997" fill="none" stroke="#14b8a6" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M-353.65675798708924 -161.2 C-380.65675798708924 -161.2 -380.65675798708924 -109.99999999999999 -407.65675798708924 -109.99999999999999" fill="none" stroke="#14b8a6" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M-320.37675798708926 10.400000000000006 C-347.37675798708926 10.400000000000006 -347.37675798708926 -30.399999999999988 -374.37675798708926 -30.399999999999988" fill="none" stroke="#ec4899" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M-320.37675798708926 10.400000000000006 C-347.37675798708926 10.400000000000006 -347.37675798708926 20.80000000000001 -374.37675798708926 20.80000000000001" fill="none" stroke="#ec4899" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M-320.37675798708926 10.400000000000006 C-347.37675798708926 10.400000000000006 -347.37675798708926 61.60000000000001 -374.37675798708926 61.60000000000001" fill="none" stroke="#ec4899" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M-318.7127579870892 171.6 C-345.7127579870892 171.6 -345.7127579870892 120.4 -372.7127579870892 120.4" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M-318.7127579870892 171.6 C-345.7127579870892 171.6 -345.7127579870892 161.20000000000002 -372.7127579870892 161.20000000000002" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M-318.7127579870892 171.6 C-345.7127579870892 171.6 -345.7127579870892 212.40000000000003 -372.7127579870892 212.40000000000003" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M48.6 -104.6 C116.99875564135704 -104.6 116.99875564135704 -398.80000000000007 185.36875798708923 -398.80000000000007" fill="none" stroke="#3b82f6" stroke-width="3.5" stroke-linecap="round"/>
-<path d="M56.2 -100.7 C120.80547714537099 -100.7 120.80547714537099 -332.00000000000006 185.36875798708923 -332.00000000000006" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M351.99275798708925 77.19999999999997 C378.99275798708925 77.19999999999997 378.99275798708925 -15.200000000000028 405.99275798708925 -15.200000000000028" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M351.99275798708925 77.19999999999997 C378.99275798708925 77.19999999999997 378.99275798708925 46.39999999999998 405.99275798708925 46.39999999999998" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M351.99275798708925 77.19999999999997 C378.99275798708925 77.19999999999997 378.99275798708925 107.99999999999997 405.99275798708925 107.99999999999997" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M351.99275798708925 77.19999999999997 C378.99275798708925 77.19999999999997 378.99275798708925 169.6 405.99275798708925 169.6" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M420.21675798708924 341.59999999999997 C447.21675798708924 341.59999999999997 447.21675798708924 249.19999999999996 474.21675798708924 249.19999999999996" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M420.21675798708924 341.59999999999997 C447.21675798708924 341.59999999999997 447.21675798708924 310.79999999999995 474.21675798708924 310.79999999999995" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M420.21675798708924 341.59999999999997 C447.21675798708924 341.59999999999997 447.21675798708924 372.4 474.21675798708924 372.4" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M420.21675798708924 341.59999999999997 C447.21675798708924 341.59999999999997 447.21675798708924 434 474.21675798708924 434" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M-388.60075798708925 -192.39999999999998 C-415.60075798708925 -192.39999999999998 -415.60075798708925 -253.99999999999997 -442.60075798708925 -253.99999999999997" fill="none" stroke="#14b8a6" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M-388.60075798708925 -192.39999999999998 C-415.60075798708925 -192.39999999999998 -415.60075798708925 -202.79999999999995 -442.60075798708925 -202.79999999999995" fill="none" stroke="#14b8a6" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M-388.60075798708925 -192.39999999999998 C-415.60075798708925 -192.39999999999998 -415.60075798708925 -141.19999999999996 -442.60075798708925 -141.19999999999996" fill="none" stroke="#14b8a6" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M-426.8727579870893 2.842170943040401e-14 C-453.8727579870893 2.842170943040401e-14 -453.8727579870893 -61.59999999999998 -480.8727579870893 -61.59999999999998" fill="none" stroke="#ec4899" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M-426.8727579870893 2.842170943040401e-14 C-453.8727579870893 2.842170943040401e-14 -453.8727579870893 2.4868995751603507e-14 -480.8727579870893 2.4868995751603507e-14" fill="none" stroke="#ec4899" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M-426.8727579870893 2.842170943040401e-14 C-453.8727579870893 2.842170943040401e-14 -453.8727579870893 61.60000000000002 -480.8727579870893 61.60000000000002" fill="none" stroke="#ec4899" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M-406.9047579870892 192.40000000000003 C-433.9047579870892 192.40000000000003 -433.9047579870892 130.80000000000004 -460.9047579870892 130.80000000000004" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M-406.9047579870892 192.40000000000003 C-433.9047579870892 192.40000000000003 -433.9047579870892 182.00000000000006 -460.9047579870892 182.00000000000006" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M-406.9047579870892 192.40000000000003 C-433.9047579870892 192.40000000000003 -433.9047579870892 243.60000000000005 -460.9047579870892 243.60000000000005" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M45.7 -105.9 C115.52003517213757 -105.9 115.52003517213757 -430 185.36875798708923 -430" fill="none" stroke="#3b82f6" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M54.9 -101.5 C120.14726103006987 -101.5 120.14726103006987 -342.40000000000003 185.36875798708923 -342.40000000000003" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
 <path d="M83.5 -79.6 C134.42676367426583 -79.6 134.42676367426583 -176.8 185.36875798708923 -176.8" fill="none" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round"/>
-<path d="M108.5 39.1 C146.95260801871655 39.1 146.95260801871655 66.79999999999998 185.36875798708923 66.79999999999998" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
-<path d="M59.2 99.1 C122.26047124280706 99.1 122.26047124280706 310.4 185.36875798708923 310.4" fill="none" stroke="#8b5cf6" stroke-width="3.5" stroke-linecap="round"/>
-<path d="M-87.1 -75.7 C-136.21219327616558 -75.7 -136.21219327616558 -161.2 -185.36875798708923 -161.2" fill="none" stroke="#14b8a6" stroke-width="3.5" stroke-linecap="round"/>
-<path d="M-115.2 6.5 C-150.27818513818818 6.5 -150.27818513818818 10.400000000000006 -185.36875798708923 10.400000000000006" fill="none" stroke="#ec4899" stroke-width="3.5" stroke-linecap="round"/>
-<path d="M-84.7 78.4 C-135.01520384659543 78.4 -135.01520384659543 171.6 -185.36875798708923 171.6" fill="none" stroke="#64748b" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M106.5 44.4 C145.9352691160786 44.4 145.9352691160786 77.19999999999997 185.36875798708923 77.19999999999997" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M55.0 101.4 C120.19695944616018 101.4 120.19695944616018 341.59999999999997 185.36875798708923 341.59999999999997" fill="none" stroke="#8b5cf6" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M-80.0 -83.1 C-132.70727481833876 -83.1 -132.70727481833876 -192.39999999999998 -185.36875798708923 -192.39999999999998" fill="none" stroke="#14b8a6" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M-115.4 0.0 C-150.36875798708923 0.0 -150.36875798708923 2.842170943040401e-14 -185.36875798708923 2.842170943040401e-14" fill="none" stroke="#ec4899" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M-80.0 83.1 C-132.70727481833876 83.1 -132.70727481833876 192.40000000000003 -185.36875798708923 192.40000000000003" fill="none" stroke="#64748b" stroke-width="3.5" stroke-linecap="round"/>
 <circle cx="0" cy="0" r="115.4" fill="#ffffff" stroke="#9ca3af" stroke-width="2"/>
 <text text-anchor="middle" dominant-baseline="central" fill="#111827" font-weight="600"><tspan x="0" y="0.0">🐍 Primi passi con Python</tspan></text>
-<rect x="185.36875798708923" y="-417.20000000000005" width="226.52800000000002" height="36.8" rx="18" fill="#e4eefe" stroke="#3b82f6" stroke-width="2"/>
-<text text-anchor="middle" dominant-baseline="central" fill="#1b3b6f" font-weight="600"><tspan x="298.63275798708924" y="-398.8">🌍 Perché tanti linguaggi</tspan></text>
-<rect x="185.36875798708923" y="-350.40000000000003" width="148.32" height="36.8" rx="18" fill="#fef1dd" stroke="#f59e0b" stroke-width="2"/>
-<text text-anchor="middle" dominant-baseline="central" fill="#6e4705" font-weight="600"><tspan x="259.5287579870892" y="-332.0">🧭 Natale 1989</tspan></text>
+<rect x="185.36875798708923" y="-458.8" width="247.32800000000006" height="57.6" rx="18" fill="#e4eefe" stroke="#3b82f6" stroke-width="2"/>
+<text text-anchor="middle" dominant-baseline="central" fill="#1b3b6f" font-weight="600"><tspan x="309.03275798708927" y="-440.4">🌍 Perché esistono tanti</tspan><tspan x="309.03275798708927" y="-419.6">linguaggi di programmazione</tspan></text>
+<rect x="185.36875798708923" y="-371.20000000000005" width="229.02400000000003" height="57.6" rx="18" fill="#fef1dd" stroke="#f59e0b" stroke-width="2"/>
+<text text-anchor="middle" dominant-baseline="central" fill="#6e4705" font-weight="600"><tspan x="299.8807579870892" y="-352.8">🧭 Python nasce per</tspan><tspan x="299.8807579870892" y="-332.0">passatempo a Natale 1989</tspan></text>
 <rect x="185.36875798708923" y="-205.60000000000002" width="179.93599999999998" height="57.6" rx="18" fill="#e0f7e8" stroke="#22c55e" stroke-width="2"/>
 <text text-anchor="middle" dominant-baseline="central" fill="#0f592a" font-weight="600"><tspan x="275.3367579870892" y="-187.2">⚖️ Java e Python a</tspan><tspan x="275.3367579870892" y="-166.4">confronto</tspan></text>
 <text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="427.3047579870892" y="-269.2">✅ Stessi mattoni, altra</tspan><tspan x="427.3047579870892" y="-248.4">grammatica</tspan></text>
 <text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="427.3047579870892" y="-207.6">🔍 Dove vince un linguaggio</tspan><tspan x="427.3047579870892" y="-186.8">tipizzato e a oggetti</tspan></text>
 <text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="427.3047579870892" y="-146.0">🔍 Dove vince Python</tspan></text>
 <text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="427.3047579870892" y="-105.2">🤓 Type hints: Python con i</tspan><tspan x="427.3047579870892" y="-84.4">tipi</tspan></text>
-<rect x="185.36875798708923" y="48.399999999999984" width="166.624" height="36.8" rx="18" fill="#fde5e5" stroke="#ef4444" stroke-width="2"/>
-<text text-anchor="middle" dominant-baseline="central" fill="#6c1f1f" font-weight="600"><tspan x="268.68075798708924" y="66.8">🖥️ REPL e script</tspan></text>
+<rect x="185.36875798708923" y="58.799999999999976" width="166.624" height="36.8" rx="18" fill="#fde5e5" stroke="#ef4444" stroke-width="2"/>
+<text text-anchor="middle" dominant-baseline="central" fill="#6c1f1f" font-weight="600"><tspan x="268.68075798708924" y="77.2">🖥️ REPL e script</tspan></text>
 <text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="413.99275798708925" y="-25.6">✅ Il REPL: provare una riga</tspan><tspan x="413.99275798708925" y="-4.8">alla volta</tspan></text>
 <text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="413.99275798708925" y="36.0">✅ Lo script: conservare il</tspan><tspan x="413.99275798708925" y="56.8">programma</tspan></text>
 <text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="413.99275798708925" y="97.6">🔍 Interprete, editor, IDE e</tspan><tspan x="413.99275798708925" y="118.4">terminale</tspan></text>
-<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="413.99275798708925" y="159.2">🤓 import this</tspan></text>
-<rect x="185.36875798708923" y="292" width="169.952" height="36.8" rx="18" fill="#efe8fe" stroke="#8b5cf6" stroke-width="2"/>
-<text text-anchor="middle" dominant-baseline="central" fill="#3f296f" font-weight="600"><tspan x="270.3447579870892" y="310.4">🏷️ Variabili e tipi</tspan></text>
-<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="417.3207579870892" y="218.0">✅ Una variabile è una</tspan><tspan x="417.3207579870892" y="238.8">freccia</tspan></text>
-<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="417.3207579870892" y="279.6">✅ Quattro tipi per</tspan><tspan x="417.3207579870892" y="300.4">cominciare</tspan></text>
-<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="417.3207579870892" y="341.2">🔍 I tipi stanno nei valori,</tspan><tspan x="417.3207579870892" y="362.0">non nelle variabili</tspan></text>
-<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="417.3207579870892" y="402.8">🤓 Interi senza limite</tspan></text>
-<rect x="-353.65675798708924" y="-179.6" width="168.288" height="36.8" rx="18" fill="#def5f3" stroke="#14b8a6" stroke-width="2"/>
-<text text-anchor="middle" dominant-baseline="central" fill="#09534b" font-weight="600"><tspan x="-269.51275798708923" y="-161.2">⌨️ Input e output</tspan></text>
-<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-415.65675798708924" y="-222.8">✅ print e input</tspan></text>
-<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-415.65675798708924" y="-182.0">✅ input restituisce sempre</tspan><tspan x="-415.65675798708924" y="-161.2">testo</tspan></text>
-<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-415.65675798708924" y="-120.4">🔍 f-string: testo con</tspan><tspan x="-415.65675798708924" y="-99.6">valori dentro</tspan></text>
-<rect x="-320.37675798708926" y="-7.999999999999993" width="135.008" height="36.8" rx="18" fill="#fce5f1" stroke="#ec4899" stroke-width="2"/>
-<text text-anchor="middle" dominant-baseline="central" fill="#6a2045" font-weight="600"><tspan x="-252.87275798708924" y="10.4">➕ Operatori</tspan></text>
-<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-382.37675798708926" y="-40.8">✅ Aritmetici, confronto e</tspan><tspan x="-382.37675798708926" y="-20.0">logici</tspan></text>
-<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-382.37675798708926" y="20.8">🔍 Divisione, resto, potenza</tspan></text>
-<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-382.37675798708926" y="61.6">🤓 Uguali e identici</tspan></text>
-<rect x="-318.7127579870892" y="153.2" width="133.344" height="36.8" rx="18" fill="#e9ecef" stroke="#64748b" stroke-width="2"/>
-<text text-anchor="middle" dominant-baseline="central" fill="#2d343f" font-weight="600"><tspan x="-252.04075798708922" y="171.6">🐞 Gli errori</tspan></text>
-<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-380.7127579870892" y="120.4">✅ Tre famiglie di errori</tspan></text>
-<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-380.7127579870892" y="161.2">✅ Leggere un traceback</tspan></text>
-<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-380.7127579870892" y="202.0">🔍 Python non ti avverte</tspan><tspan x="-380.7127579870892" y="222.8">prima</tspan></text>
+<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="413.99275798708925" y="159.2">🤓 I principi di Python si</tspan><tspan x="413.99275798708925" y="180.0">leggono con import this</tspan></text>
+<rect x="185.36875798708923" y="312.79999999999995" width="234.848" height="57.6" rx="18" fill="#efe8fe" stroke="#8b5cf6" stroke-width="2"/>
+<text text-anchor="middle" dominant-baseline="central" fill="#3f296f" font-weight="600"><tspan x="302.7927579870892" y="331.2">🏷️ Variabili, riferimenti e</tspan><tspan x="302.7927579870892" y="352.0">tipi di dato</tspan></text>
+<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="482.21675798708924" y="238.8">✅ Una variabile è una</tspan><tspan x="482.21675798708924" y="259.6">freccia</tspan></text>
+<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="482.21675798708924" y="300.4">✅ I quattro tipi base sono</tspan><tspan x="482.21675798708924" y="321.2">int, float, str e bool</tspan></text>
+<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="482.21675798708924" y="362.0">🔍 I tipi stanno nei valori,</tspan><tspan x="482.21675798708924" y="382.8">non nelle variabili</tspan></text>
+<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="482.21675798708924" y="423.6">🤓 Gli interi Python</tspan><tspan x="482.21675798708924" y="444.4">crescono senza limite di bit</tspan></text>
+<rect x="-388.60075798708925" y="-221.2" width="203.23200000000003" height="57.6" rx="18" fill="#def5f3" stroke="#14b8a6" stroke-width="2"/>
+<text text-anchor="middle" dominant-baseline="central" fill="#09534b" font-weight="600"><tspan x="-286.9847579870892" y="-202.8">⌨️ Input da tastiera e</tspan><tspan x="-286.9847579870892" y="-182.0">output su schermo</tspan></text>
+<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-450.60075798708925" y="-254.0">✅ print e input</tspan></text>
+<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-450.60075798708925" y="-213.2">✅ input restituisce sempre</tspan><tspan x="-450.60075798708925" y="-192.4">testo</tspan></text>
+<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-450.60075798708925" y="-151.6">🔍 f-string: testo con</tspan><tspan x="-450.60075798708925" y="-130.8">valori dentro</tspan></text>
+<rect x="-426.8727579870893" y="-28.799999999999972" width="241.50400000000008" height="57.6" rx="18" fill="#fce5f1" stroke="#ec4899" stroke-width="2"/>
+<text text-anchor="middle" dominant-baseline="central" fill="#6a2045" font-weight="600"><tspan x="-306.1207579870893" y="-10.4">➕ Operatori aritmetici, di</tspan><tspan x="-306.1207579870893" y="10.4">confronto e logici</tspan></text>
+<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-488.8727579870893" y="-72.0">✅ Aritmetici, confronto e</tspan><tspan x="-488.8727579870893" y="-51.2">logici</tspan></text>
+<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-488.8727579870893" y="-10.4">🔍 Divisione reale, divisione</tspan><tspan x="-488.8727579870893" y="10.4">intera, resto e potenza</tspan></text>
+<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-488.8727579870893" y="51.2">🤓 Uguali nel valore non</tspan><tspan x="-488.8727579870893" y="72.0">significa identici in memoria</tspan></text>
+<rect x="-406.9047579870892" y="163.60000000000002" width="221.536" height="57.6" rx="18" fill="#e9ecef" stroke="#64748b" stroke-width="2"/>
+<text text-anchor="middle" dominant-baseline="central" fill="#2d343f" font-weight="600"><tspan x="-296.13675798708925" y="182.0">🐞 Gli errori di sintassi,</tspan><tspan x="-296.13675798708925" y="202.8">esecuzione e logica</tspan></text>
+<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-468.9047579870892" y="130.8">✅ Tre famiglie di errori</tspan></text>
+<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-468.9047579870892" y="171.6">✅ Un traceback si legge</tspan><tspan x="-468.9047579870892" y="192.4">sempre dal basso</tspan></text>
+<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-468.9047579870892" y="233.2">🔍 Python non ti avverte</tspan><tspan x="-468.9047579870892" y="254.0">prima</tspan></text>
 </svg>

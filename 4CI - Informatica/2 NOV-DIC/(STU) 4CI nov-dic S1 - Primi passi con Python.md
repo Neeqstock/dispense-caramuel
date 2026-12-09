@@ -10,7 +10,8 @@
 
 <img src="Allegati/4ci-nov-dic-s1-primi-passi-con-python-mappa-html-1.svg" alt="Mappa mentale: Primi passi con Python" width="100%">
 
-## 🌍 Perché tanti linguaggi
+<a id="perché-tanti-linguaggi"></a>
+## 🌍 Perché esistono tanti linguaggi di programmazione
 #fatto👍 
 
 Un computer capisce una cosa sola: sequenze di 0 e 1, cioè segnali accesi e spenti. Programmare in quel modo è come costruire una casa usando un solo tipo di mattone, e per di più piccolissimo. Per questo, da più di settant'anni, le persone costruiscono **scale**: ogni linguaggio è un gradino più vicino a come ragionano gli esseri umani.
@@ -26,7 +27,8 @@ Ogni linguaggio è un compromesso fra quello che la macchina può eseguire in fr
 
 🔗 Per la mappa dei paradigmi e dei linguaggi esoterici: [Paradigmi e linguaggi](../../Integrazioni%20e%20curiosit%C3%A0/Cultura%20informatica/Paradigmi%20e%20linguaggi%20-%20una%20mappa%20dei%20modi%20di%20programmare.md).
 
-## 🧭 Natale 1989
+<a id="natale-1989"></a>
+## 🧭 Python nasce per passatempo a Natale 1989
 
 📜 Dicembre 1989. Nel mondo succedono cose grandi: a novembre è caduto il Muro di Berlino, e a marzo un ricercatore del CERN, Tim Berners-Lee, ha proposto un sistema per collegare documenti che chiamerà World Wide Web.
 
@@ -101,6 +103,11 @@ Con l'indentazione, cioè con lo spazio a sinistra. Non ci sono parentesi graffe
 
 ✏️ **Confronta (2 min).** Scrivi la riga Python equivalente di `String nome = "Aria";` e di `boolean vivo = true;`.
 
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+<code>nome = "Aria"</code> e <code>vivo = True</code>. In Python non dichiari il tipo né metti il <code>;</code> finale, e <code>True</code> inizia con la maiuscola.
+</details>
+
 ### 🔍 Dove vince un linguaggio tipizzato e a oggetti
 
 Java, C# e C++ danno il meglio quando il software diventa grande: centinaia di file, decine di persone, anni di vita.
@@ -119,6 +126,11 @@ Il compilatore controlla ogni uso del tipo, anche quando il codice l'ha scritto 
 </details>
 
 ✏️ **Scegli (3 min).** Una banca vuole un software con duecento programmatori che lavorano per anni. Quale linguaggio sceglieresti, e che cosa ti fa pensare?
+
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Un linguaggio a tipizzazione statica come <b>Java</b> (o C#): in un progetto grande con molte persone, il compilatore controlla tipi, contratti delle interfacce e modifiche prima che il programma parta. Criteri per controllare: hai citato il controllo prima dell'esecuzione e la collaborazione su larga scala?
+</details>
 
 ### 🔍 Dove vince Python
 
@@ -151,8 +163,8 @@ def somma(a: int, b: int) -> int:
 print(somma("ciao", "mondo"))
 
 # Invece di
-def somma(a, b)
-	return a + b
+def somma(a, b):
+    return a + b
 ```
 
 Il programma stampa `ciaomondo`. Python **non controlla** le annotazioni mentre esegue. Un controllore esterno, come mypy, le usa per segnalare l'errore prima di partire. È un po' come Java, ma a scelta tua.
@@ -196,6 +208,11 @@ No: chiudendolo si perde tutto. Per conservare un programma serve un file.
 
 ✏️ **Prevedi (1 min).** Senza provare: che cosa risponde il REPL a `"ab" * 2`? E a `type(2.5)`?
 
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+<code>'abab'</code> e <code>&lt;class 'float'&gt;</code>. Moltiplicare un testo per 2 lo ripete due volte; <code>2.5</code> è un numero con la virgola (<code>float</code>).
+</details>
+
 ### ✅ Lo script: conservare il programma
 
 Un **script** è un file di testo con estensione `.py` che contiene molte righe di Python. Si esegue tutto insieme con `python nomefile.py`.
@@ -228,7 +245,7 @@ Aria entra nel dungeon con 100 punti vita e forza 7.
 
 La riga che comincia con `#` è un **commento**: Python la ignora. In Java si scrive `//`.
 
-🔧 **In laboratorio:** installiamo Python e VS Code e facciamo partire il progetto dungeon con questo eroe.
+🔧 **Nei quaderni Jupyter:** proviamo subito variabili, operatori e f-string in [S1 - Primi passi con Python](Jupyter/4CI%20nov-dic%20S1%20-%20Primi%20passi%20con%20Python.ipynb).
 
 <details>
 <summary>🃏 <b>Che cos'è uno script?</b></summary>
@@ -262,13 +279,15 @@ L'editor serve per scrivere il testo; l'interprete lo legge e lo esegue.
 Un editor con strumenti in più per scrivere, eseguire e correggere il codice, come VS Code.
 </details>
 
-### 🤓 `import this`
+<a id="import-this"></a>
+### 🤓 I principi di Python si leggono con `import this`
 
 Scrivi `import this` nel REPL. Python stampa lo *Zen of Python* di Tim Peters, 19 massime sul modo di scrivere buon codice. Due esempi: *«Simple is better than complex»* (il semplice è meglio del complicato) e *«Readability counts»* (la leggibilità conta).
 
 Provane un'altra: `import antigravity`. Si apre un fumetto: [XKCD n. 353](https://xkcd.com/353/). In Python anche le battute si importano.
 
-## 🏷️ Variabili e tipi
+<a id="variabili-e-tipi"></a>
+## 🏷️ Variabili, riferimenti e tipi di dato
 
 ### ✅ Una variabile è una freccia
 #fatto👍 
@@ -294,6 +313,9 @@ vita ───▶ 100
 nome ───▶ "Aria"
 ```
 
+<img src="Allegati/4ci-nov-dic-s1-frecce-tipi.svg" alt="Schema scatole e frecce: in Python ogni variabile è un riferimento verso un valore tipizzato" width="100%">
+*Schema originale per questa dispensa: in Python le variabili sono frecce che possono spostarsi su nuovi valori, mentre due variabili possono puntare allo stesso oggetto.*
+
 Se scrivi `vita = 70`, la freccia si sposta. Il valore `100` non è stato modificato: la freccia ora punta a `70`.
 
 Due posizioni possono anche puntare allo **stesso** oggetto. Le liste e i dizionari li vedremo meglio più avanti; qui ti basta l'idea delle frecce.
@@ -308,6 +330,11 @@ print(menu[1][1])              # 8.0
 Cambiare `menu[0]` cambia anche `menu[1]`, perché sono due frecce verso lo stesso oggetto. Lo stesso accade con gli array in Java. Per avere due piatti distinti, creane due copie: `menu = [list(piatto), list(piatto)]`.
 
 ✏️ **Prevedi (2 min).** Dopo `menu[1][1] = 5.0`, quanto vale `piatto[1]`?
+
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+<code>5.0</code>: <code>piatto</code>, <code>menu[0]</code> e <code>menu[1]</code> puntano tutti alla stessa lista, quindi modificandone una vedi il cambiamento da tutte e tre.
+</details>
 
 <details>
 <summary>🃏 <b>Due posizioni di un array possono puntare allo stesso oggetto?</b></summary>
@@ -332,7 +359,13 @@ NameError: Python non conosce quel nome. Si scrive <code>True</code>, con la mai
 
 ✏️ **Disegna (2 min).** Disegna le frecce dopo: `x = 4`, `y = x`, `x = 9`. Che cosa vale `y`?
 
-### ✅ Quattro tipi per cominciare
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+<code>y</code> vale ancora <code>4</code>. Con <code>y = x</code> la freccia <code>y</code> punta a <code>4</code>; poi <code>x = 9</code> sposta solo la freccia <code>x</code> verso <code>9</code>, lasciando <code>y ───▶ 4</code> invariata. Criteri per controllare: hai disegnato due frecce distinte verso <code>9</code> e <code>4</code>?
+</details>
+
+<a id="quattro-tipi-per-cominciare"></a>
+### ✅ I quattro tipi base sono `int`, `float`, `str` e `bool`
 
 | Tipo    | Che cos'è                                     | Esempio         |
 | ------- | --------------------------------------------- | --------------- |
@@ -383,7 +416,8 @@ Questo si chiama **tipizzazione dinamica**: il tipo si decide mentre il programm
 Al valore. La variabile è una freccia che può puntare a valori di tipi diversi.
 </details>
 
-### 🤓 Interi senza limite
+<a id="interi-senza-limite"></a>
+### 🤓 Gli interi Python crescono senza limite di bit
 #fatto👍 
 In Java un `int` ha 32 bit e un `long` 64: se superi il limite, il numero «ricomincia da capo». In Python un `int` cresce quanto serve, finché c'è memoria.
 
@@ -394,7 +428,8 @@ print(2 ** 100)     # 1267650600228229401496703205376
 
 Il prezzo è che i calcoli con numeri enormi sono più lenti.
 
-## ⌨️ Input e output
+<a id="input-e-output"></a>
+## ⌨️ Input da tastiera e output su schermo
 
 ### ✅ `print` e `input`
 #fatto👍 
@@ -456,6 +491,11 @@ Le conversioni sono `int()`, `float()` e `str()`.
 
 ✏️ **Trova l'errore (2 min).** `eta = input("Età: ")` e poi `print("Tra un anno avrai", eta + 1)`. Dov'è il problema e come lo risolvi?
 
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+<code>input()</code> restituisce una stringa (<code>str</code>), quindi <code>eta + 1</code> dà <code>TypeError</code>. Si risolve convertendo con <code>int(...)</code>: <code>eta = int(input("Età: "))</code>.
+</details>
+
 ### 🔍 f-string: testo con valori dentro
 
 Una **f-string** è un testo che comincia con `f` e contiene dei valori fra graffe. Python sostituisce i nomi con i loro valori. In Java dovevi concatenare con `+`.
@@ -474,7 +514,8 @@ Dopo i due punti si può scegliere il formato: `:.0%` stampa una percentuale sen
 Un testo che inizia con <code>f</code> e contiene valori fra graffe, come <code>f"{nome} ha {vita}"</code>.
 </details>
 
-## ➕ Operatori
+<a id="operatori"></a>
+## ➕ Operatori aritmetici, di confronto e logici
 
 ### ✅ Aritmetici, confronto e logici
 
@@ -508,7 +549,13 @@ Incolla i due testi: il risultato è <code>'34'</code>, non 7.
 
 ✏️ **Prevedi (2 min).** `vita = 40`, `forza = 3`. Quanto vale `vita > 0 and forza >= 5`? E `vita > 0 or forza >= 5`?
 
-### 🔍 Divisione, resto, potenza
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+<code>False</code> e <code>True</code>. Con <code>and</code> servono entrambe le condizioni vere (<code>forza &gt;= 5</code> è falsa); con <code>or</code> ne basta una vera (<code>vita &gt; 0</code> è vera).
+</details>
+
+<a id="divisione-resto-potenza"></a>
+### 🔍 Divisione reale, divisione intera, resto e potenza
 
 | Operatore | Che cosa fa | Esempio | Risultato |
 |---|---|---|---|
@@ -530,7 +577,8 @@ Incolla i due testi: il risultato è <code>'34'</code>, non 7.
 Dà il resto della divisione: <code>7 % 2</code> vale 1.
 </details>
 
-### 🤓 Uguali e identici
+<a id="uguali-e-identici"></a>
+### 🤓 Uguali nel valore non significa identici in memoria
 
 ` == ` chiede: «hanno lo stesso valore?». `is` chiede: «sono proprio lo stesso oggetto, cioè le frecce puntano allo stesso posto?». Due liste con gli stessi elementi (le vedremo in S3) sono uguali ma non identiche.
 
@@ -544,7 +592,8 @@ print(a is b)   # False: sono due liste diverse in memoria
 
 Per confrontare valori usa quasi sempre ` == `.
 
-## 🐞 Gli errori
+<a id="gli-errori"></a>
+## 🐞 Gli errori di sintassi, esecuzione e logica
 
 ### ✅ Tre famiglie di errori
 
@@ -567,7 +616,8 @@ Sintassi (prima di partire), esecuzione (mentre gira) e logica (gira ma dà una 
 La logica: il programma gira, ma il risultato è sbagliato.
 </details>
 
-### ✅ Leggere un traceback
+<a id="leggere-un-traceback"></a>
+### ✅ Un traceback si legge sempre dal basso
 #arrivati_qua
 
 Quando un programma si ferma per un errore di esecuzione, Python stampa un **traceback**: il rapporto dell'incidente. <u>Si legge dal basso.</u>
@@ -619,6 +669,11 @@ Hai usato un nome che non esiste: non l'hai mai creato o l'hai scritto male.
 
 ✏️ **Leggi (3 min).** Un traceback finisce con `ZeroDivisionError: division by zero`. Che cosa è successo? Quale riga del programma pensi di dover cercare?
 
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Il programma ha provato a dividere per zero (con <code>/</code>, <code>//</code> o <code>%</code>). Devi cercare l'ultima riga di codice del tuo file indicata subito sopra l'errore, dove c'è una divisione con denominatore uguale a 0.
+</details>
+
 ### 🔍 Python non ti avverte prima
 
 In Java il compilatore controllava i tipi *prima* di eseguire. Qui no: Python esegue riga per riga e si ferma solo quando incontra il guaio.
@@ -656,11 +711,35 @@ Solo quando la riga viene eseguita: Python non controlla i tipi prima di partire
 ## ✏️ Esercizi
 
 1. **Prevedi.** `x = 4`, `y = x`, `x = 9`. Che cosa stampa `print(y)`? Disegna le frecce.
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Stampa <code>4</code>. <code>y = x</code> fa puntare <code>y</code> a <code>4</code>; poi <code>x = 9</code> sposta solo la freccia <code>x</code> verso <code>9</code>, quindi <code>y</code> resta su <code>4</code>.
+</details>
 2. **Prevedi.** Che cosa stampano `print("3" + "4")`, `print(3 + 4)` e `print("3" * 4)`?
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Stampano <code>34</code>, <code>7</code> e <code>3333</code>. Con le stringhe <code>+</code> concatena e <code>*</code> ripete il testo; con gli interi <code>+</code> somma i numeri.
+</details>
 3. **Traduci.** Da Java a Python: `int punti = 12; double bonus = 1.5; System.out.println(punti * bonus);`
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+<code>punti = 12</code>, <code>bonus = 1.5</code>, <code>print(punti * bonus)</code> (stampa <code>18.0</code>).
+</details>
 4. **Classifica.** Di che famiglia è ciascun errore? (a) `print("ciao"` (b) usare `eroe` senza averlo creato (c) calcolare la media di `a` e `b` con `a + b / 2`.
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+(a) Sintassi (parentesi mai chiusa); (b) Esecuzione (<code>NameError</code>); (c) Logica (mancano le parentesi: serve <code>(a + b) / 2</code>).
+</details>
 5. **Scrivi.** Un programma che chiede il nome e gli anni, e stampa «Aria ha 16 anni, tra un anno ne avrà 17». Poi eseguilo davvero.
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+<code>nome = input("Nome: ")</code><br><code>anni = int(input("Anni: "))</code><br><code>print(f"{nome} ha {anni} anni, tra un anno ne avrà {anni + 1}")</code><br>Criteri per controllare: hai convertito gli anni con <code>int()</code> prima di sommare <code>1</code>?
+</details>
 6. **Scegli e motiva.** Per un programma che rinomina cinquecento foto e per il software di una banca con duecento programmatori, quale linguaggio sceglieresti? Due frasi per ciascuno.
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Per le foto: <b>Python</b>, perché è uno script breve da scrivere e leggere velocemente senza cerimonie. Per la banca: <b>Java</b>, perché la tipizzazione statica e il compilatore aiutano centinaia di persone a evitare errori prima dell'avvio.
+</details>
 
 **Uscita:** «In Python una variabile è ... che punta a ...; il tipo appartiene al ...».
 

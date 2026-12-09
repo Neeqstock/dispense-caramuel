@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 260" width="820" height="260" style="background:#fffdf8;border-radius:12px;">
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#16a34a"/>
+    </marker>
+    <style>
+      .title { font: 700 18px "Segoe UI", system-ui, sans-serif; fill: #1e293b; }
+      .sub { font: 600 14px "Segoe UI", system-ui, sans-serif; fill: #334155; }
+      .txt { font: 500 13px "Segoe UI", system-ui, sans-serif; fill: #334155; }
+      .code { font: 600 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+      .small { font: 500 11.5px "Segoe UI", system-ui, sans-serif; fill: #475569; }
+    </style>
+  </defs>
+
+
+  <text x="24" y="32" class="title">Indentazione e differenza fra print e return</text>
+  <rect x="24" y="52" width="370" height="186" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="42" y="78" class="sub">1. L'indentazione decide il blocco</text>
+  <text x="44" y="108" class="code">if vita &gt; 0:</text>
+  <rect x="44" y="118" width="290" height="44" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <text x="58" y="145" class="code">    print("Aria combatte.")</text>
+  <text x="44" y="188" class="code">print("Fine del turno.")</text>
+  <text x="42" y="220" class="small">Fuori dai 4 spazi = eseguito sempre, anche con vita 0.</text>
+
+  <rect x="420" y="52" width="376" height="186" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="438" y="78" class="sub">2. print mostra, return consegna</text>
+  <rect x="440" y="98" width="150" height="54" rx="10" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <text x="515" y="121" text-anchor="middle" class="code">print(14)</text>
+  <text x="515" y="141" text-anchor="middle" class="small">va allo schermo</text>
+  <path d="M 590 125 L 638 125" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+  <rect x="644" y="102" width="132" height="46" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="710" y="130" text-anchor="middle" class="code">x = None</text>
+
+  <rect x="440" y="166" width="150" height="54" rx="10" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <text x="515" y="189" text-anchor="middle" class="code">return 14</text>
+  <text x="515" y="209" text-anchor="middle" class="small">esce verso chi chiama</text>
+  <path d="M 590 193 L 638 193" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <rect x="644" y="170" width="132" height="46" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="710" y="198" text-anchor="middle" class="code">y = 14</text>
+
+</svg>

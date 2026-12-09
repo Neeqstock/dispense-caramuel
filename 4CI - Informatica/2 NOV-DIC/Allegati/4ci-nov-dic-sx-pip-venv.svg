@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 250" width="820" height="250" style="background:#fffdf8;border-radius:12px;">
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#16a34a"/>
+    </marker>
+    <style>
+      .title { font: 700 18px "Segoe UI", system-ui, sans-serif; fill: #1e293b; }
+      .sub { font: 600 14px "Segoe UI", system-ui, sans-serif; fill: #334155; }
+      .txt { font: 500 13px "Segoe UI", system-ui, sans-serif; fill: #334155; }
+      .code { font: 600 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+      .small { font: 500 11.5px "Segoe UI", system-ui, sans-serif; fill: #475569; }
+    </style>
+  </defs>
+
+
+  <text x="24" y="32" class="title">Ambienti virtuali: una cassetta separata per progetto</text>
+  <rect x="24" y="54" width="236" height="170" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="142" y="82" text-anchor="middle" class="sub">Python di sistema</text>
+  <text x="142" y="112" text-anchor="middle" class="txt">Libreria standard</text>
+  <text x="142" y="136" text-anchor="middle" class="small">(math, random, unittest...)</text>
+  <text x="142" y="198" text-anchor="middle" class="small">Resta pulito sul PC</text>
+
+  <rect x="292" y="54" width="242" height="170" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="413" y="82" text-anchor="middle" class="sub">Progetto Dungeon (.venv)</text>
+  <rect x="316" y="102" width="194" height="36" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="413" y="125" text-anchor="middle" class="code">blessed==1.53.0</text>
+  <text x="413" y="166" text-anchor="middle" class="small">pip freeze &gt; requirements.txt</text>
+  <text x="413" y="198" text-anchor="middle" class="small">Vede solo le sue librerie</text>
+
+  <rect x="566" y="54" width="230" height="170" rx="14" fill="#eef6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="681" y="82" text-anchor="middle" class="sub">Altro progetto (.venv)</text>
+  <rect x="588" y="102" width="186" height="36" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.8"/>
+  <text x="681" y="125" text-anchor="middle" class="code">requests==2.32.x</text>
+  <text x="681" y="166" text-anchor="middle" class="small">Versioni indipendenti</text>
+  <text x="681" y="198" text-anchor="middle" class="small">Nessun conflitto con il primo</text>
+
+</svg>

@@ -32,7 +32,7 @@ Ogni tappa del viaggio era un pezzo di Python:
 
 <details>
 <summary>🃏 <b>Che differenza c'è fra REPL e script?</b></summary>
-Il REPL esegue una riga alla volta e non conserva niente; lo script è un file <code>.py</code> eseguito tutto insieme, dall'alto in basso.
+Il REPL esegue una riga alla volta e conserva le variabili solo finché la sessione è aperta (chiudendolo si perde tutto); lo script è un file <code>.py</code> salvato su disco ed eseguito dall'alto in basso.
 </details>
 <details>
 <summary>🃏 <b>In Python il tipo appartiene alla variabile o al valore?</b></summary>
@@ -310,6 +310,9 @@ Dati e funzioni stanno separati, e niente protegge i dati da modifiche sbagliate
 
 Le idee sbagliate più comuni di chi arriva da Java. Per ognuna, prova a dire perché è sbagliata prima di aprire.
 
+<img src="Allegati/4ci-nov-dic-s6-mappa-errori-frecce.svg" alt="Schema mnemonico delle cinque trappole classiche tra Java e Python" width="100%">
+*Schema originale per questa dispensa: le cinque differenze tra Java e Python che generano più errori in verifica.*
+
 <details>
 <summary>🃏 <b>«Python non ha tipi.»</b></summary>
 Falso: i valori hanno un tipo, che <code>type()</code> mostra. Non si dichiara, ma c'è.
@@ -332,7 +335,7 @@ Falso: crea una seconda freccia verso la stessa lista.
 </details>
 <details>
 <summary>🃏 <b>«Se la chiave non c'è, ottengo <code>None</code>.»</b></summary>
-Solo con <code>get</code>. Con le parentesi quadre si ottiene <code>KeyError</code>.
+Solo con <code>get(chiave)</code> senza secondo argomento (se passi un valore di riserva come <code>get(chiave, 0)</code> ottieni quello). Con le parentesi quadre si ottiene <code>KeyError</code>.
 </details>
 <details>
 <summary>🃏 <b>«Nel menu, <code>scelta == 1</code> funziona.»</b></summary>
@@ -354,9 +357,34 @@ Perché è modificabile: il dizionario calcola dalla chiave un hash per trovare 
 La lista predefinita viene creata una volta sola e si riempie a ogni chiamata.
 </details>
 
+### 🔀 Pratica trasversale: domande mescolate tra settimane
+
+Per allenarti come in verifica (senza sapere prima da quale settimana arriva la domanda):
+
+<details>
+<summary>🃏 <b>Qual è la differenza tra <code>mappa[1][2]</code> e <code>eroe["zaino"][0]</code>?</b></summary>
+Nel primo caso accedi a una matrice (lista di liste) con due indici numerici; nel secondo accedi prima a un dizionario per chiave (<code>"zaino"</code>) e poi alla lista contenuta con l'indice <code>0</code>.
+</details>
+<details>
+<summary>🃏 <b>Se una funzione modifica una lista ricevuta come parametro, serve <code>global</code>?</b></summary>
+No: il parametro punta già alla stessa lista in memoria (aliasing). Se invece vuoi non toccare l'originale, fai una copia con <code>.copy()</code>.
+</details>
+<details>
+<summary>🃏 <b>Perché <code>input()</code> dentro una funzione di calcolo rende difficile scrivere gli <code>assert</code>?</b></summary>
+Perché blocca il test aspettando una persona alla tastiera; conviene separare il calcolo (parametri e <code>return</code>) dall'I/O.
+</details>
+<details>
+<summary>🃏 <b>Che cosa hanno in comune <code>KeyError</code> (dizionari) e <code>IndexError</code> (liste)?</b></summary>
+Entrambi indicano che hai chiesto un elemento che non esiste: una chiave assente nel dizionario o un indice fuori dai limiti della lista.
+</details>
+<details>
+<summary>🃏 <b>Quale risultato dà <code>7 // 2</code> dentro un indice di lista <code>zaino[7 // 2]</code>?</b></summary>
+<code>7 // 2</code> dà l'intero <code>3</code>, quindi legge <code>zaino[3]</code>; usare <code>7 / 2</code> darebbe <code>3.5</code> (<code>float</code>) e causerebbe un <code>TypeError</code>.
+</details>
+
 ## 🧩 Quiz a difficoltà crescente
 
-Niente soluzioni: prova da solo, poi confronta con un compagno o chiedi in classe. Se un esercizio ti blocca, torna alla sezione indicata.
+Prova da solo, poi apri la soluzione per controllare (o confrontati in classe). Se un esercizio ti blocca, torna alla sezione indicata.
 
 **Livello 1 · Prevedi l'output** (sezioni A e B)
 
@@ -374,6 +402,11 @@ for i in range(1, 10, 3):
     print(i)
 ```
 
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Primo blocco: <code>3 7 3.5</code> (<code>y</code> resta su <code>7</code>, <code>//</code> tronca a <code>3</code>, <code>/</code> dà <code>3.5</code>).<br>Secondo blocco: stampa <code>1</code> e <code>4</code> (al giro <code>i = 7</code> il <code>break</code> esce prima del <code>print</code>).
+</details>
+
 **Livello 2 · Prevedi l'output** (sezioni C e D)
 
 ```python
@@ -388,6 +421,11 @@ scheda["livello"] = scheda.get("livello", 1) + 1
 print(scheda)
 ```
 
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Primo blocco: <code>['pane', 'corda'] mappa 5</code> (<code>zaino[2]</code> è <code>"corda"</code>, lungo 5).<br>Secondo blocco: <code>{'vita': 40, 'oro': 15, 'livello': 2}</code> (<code>get("livello", 1)</code> restituisce <code>1</code> perché la chiave manca).
+</details>
+
 **Livello 3 · Disegna le frecce** (sezione C). Disegna scatole e frecce dopo l'ultima riga, poi scrivi che cosa stampa.
 
 ```python
@@ -397,6 +435,11 @@ c = a[:]
 b.append(3)
 print(a, c)
 ```
+
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Stampa <code>[1, 2, 3] [1, 2]</code>. <code>a</code> e <code>b</code> puntano alla stessa lista; <code>c = a[:]</code> crea una copia separata.
+</details>
 
 **Livello 4 · Trova l'errore dal traceback** (sezioni A ed E). Spiega che cosa è successo e correggi il programma.
 
@@ -419,7 +462,17 @@ Traceback (most recent call last):
 TypeError: can only concatenate str (not "int") to str
 ```
 
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+1) <code>media([])</code> riceve una lista vuota: <code>len(voti)</code> è <code>0</code> e la divisione fallisce. Correzione: controlla <code>if not voti: return 0</code> (o <code>None</code>) prima di dividere.<br>2) <code>eta</code> è un intero sommato a una stringa. Correzione: usa una f-string <code>print(f"{nome} ha {eta + 1} anni l'anno prossimo")</code> (oppure <code>str(eta + 1)</code>).
+</details>
+
 **Livello 5 · Completa e riordina** (sezioni B e C). Metti in ordine e indenta le righe di una funzione che restituisce quante caselle `"M"` ci sono in una mappa: `return mostri`, `for cella in riga:`, `def conta_mostri(mappa):`, `mostri += 1`, `for riga in mappa:`, `mostri = 0`, `if cella == "M":`.
+
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+<code>def conta_mostri(mappa):</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>mostri = 0</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>for riga in mappa:</code><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>for cella in riga:</code><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>if cella == "M":</code><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>mostri += 1</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>return mostri</code>
+</details>
 
 **Livello 6 · Traduci** (sezioni B e C). Da Java a Python:
 
@@ -433,7 +486,17 @@ static int contaPari(int[] numeri) {
 }
 ```
 
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+<code>def conta_pari(numeri):</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>pari = 0</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>for n in numeri:</code><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>if n % 2 == 0:</code><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>pari += 1</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>return pari</code>
+</details>
+
 **Livello 7 · Progetta e motiva** (sezioni D ed E). Un negozio del dungeon vende oggetti con nome, prezzo e quantità disponibile. Scegli la struttura dati, scrivi un esempio con tre oggetti, poi scrivi la funzione `compra(negozio, nome, oro)` che restituisce l'oro rimasto. Aggiungi due `assert`, di cui uno su un caso limite.
+
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Struttura: dizionario di dizionari (o lista di dizionari), es. <code>negozio = {"pozione": {"prezzo": 15, "qta": 2}, "arco": {"prezzo": 40, "qta": 1}, "pane": {"prezzo": 5, "qta": 3}}</code>.<br><code>def compra(negozio, nome, oro):</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>if nome not in negozio or negozio[nome]["qta"] == 0 or oro &lt; negozio[nome]["prezzo"]:</code><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>return oro</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>negozio[nome]["qta"] -= 1</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>return oro - negozio[nome]["prezzo"]</code><br>Test: <code>assert compra(negozio, "pane", 20) == 15</code> e caso limite <code>assert compra(negozio, "arco", 10) == 10</code> (oro insufficiente).
+</details>
 
 ## ✅ Che cosa devo saper fare per la verifica
 

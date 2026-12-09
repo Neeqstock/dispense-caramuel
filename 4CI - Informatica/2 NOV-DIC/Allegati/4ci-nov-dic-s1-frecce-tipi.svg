@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 270" width="820" height="270" style="background:#fffdf8;border-radius:12px;">
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#16a34a"/>
+    </marker>
+    <style>
+      .title { font: 700 18px "Segoe UI", system-ui, sans-serif; fill: #1e293b; }
+      .sub { font: 600 14px "Segoe UI", system-ui, sans-serif; fill: #334155; }
+      .txt { font: 500 13px "Segoe UI", system-ui, sans-serif; fill: #334155; }
+      .code { font: 600 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+      .small { font: 500 11.5px "Segoe UI", system-ui, sans-serif; fill: #475569; }
+    </style>
+  </defs>
+
+
+  <text x="24" y="32" class="title">Variabili come frecce: il tipo sta nel valore</text>
+  <rect x="24" y="54" width="370" height="190" rx="14" fill="#eef6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="42" y="80" class="sub">1. Riassegnare sposta la freccia</text>
+  <rect x="46" y="102" width="84" height="36" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <text x="88" y="125" text-anchor="middle" class="code">x</text>
+  <path d="M 130 120 Q 175 112 215 112" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+  <text x="172" y="104" text-anchor="middle" class="small">prima</text>
+  <rect x="220" y="95" width="145" height="36" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="292" y="118" text-anchor="middle" class="code">5 (int)</text>
+  <path d="M 130 126 Q 170 175 215 178" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+  <text x="154" y="176" text-anchor="middle" class="small">poi</text>
+  <rect x="220" y="160" width="145" height="38" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="292" y="184" text-anchor="middle" class="code">"cinque" (str)</text>
+  <text x="42" y="226" class="small">Nessun errore: la scatola non ha tipo fisso.</text>
+
+  <rect x="420" y="54" width="376" height="190" rx="14" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+  <text x="438" y="80" class="sub">2. Due frecce sullo stesso oggetto</text>
+  <rect x="442" y="102" width="110" height="34" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <text x="497" y="124" text-anchor="middle" class="code">menu[0]</text>
+  <rect x="442" y="156" width="110" height="34" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <text x="497" y="178" text-anchor="middle" class="code">menu[1]</text>
+  <path d="M 552 119 L 614 140" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <path d="M 552 173 L 614 152" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <rect x="620" y="124" width="156" height="46" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text x="698" y="152" text-anchor="middle" class="code">["Margherita", 8.0]</text>
+  <text x="438" y="226" class="small">Cambiare da menu[0] cambia anche menu[1].</text>
+
+</svg>

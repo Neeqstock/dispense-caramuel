@@ -36,7 +36,12 @@ Molte librerie le scrive qualcun altro e le mette a disposizione su **PyPI** (*P
 Da PyPI, il magazzino pubblico di Python. Si installano con pip.
 </details>
 
-✏️ **Cerca (2 min).** Apri [pypi.org](https://pypi.org/) e cerca `requests`. Leggi la descrizione sotto il nome e scrivila con parole tue in una frase.
+✏️ **Cerca (2 min).** Apri [pypi.org](https://pypi.org/) e cerca `requests` (oppure `blessed`, che usiamo in S5 per il roguelike). Leggi la descrizione sotto il nome e scrivila con parole tue in una frase.
+
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+<code>requests</code> è una libreria per fare richieste HTTP (parlare con siti e API web) in modo semplice; <code>blessed</code> serve a colorare, posizionare il cursore e leggere i tasti in un terminale su Windows, macOS e Linux.
+</details>
 
 ### 🔍 Dove Python cerca un modulo
 
@@ -53,7 +58,12 @@ Prima nella cartella del programma, poi nella libreria standard, poi nelle libre
 
 ✏️ **Prevedi.** Hai una cartella con un file `random.py` che stampa `file mio`, e uno script `gioco.py` che contiene `import random`. Che cosa stampa lo script? Prevedilo prima di provarlo.
 
-🔧 In laboratorio: lo proviamo sul PC.
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Stampa <code>file mio</code>. Python cerca prima nella cartella del programma: trova il tuo <code>random.py</code> invece del modulo standard, e lo esegue al momento dell'<code>import</code>.
+</details>
+
+🔧 Da provare sul PC: evita sempre di chiamare un tuo file come un modulo della libreria standard.
 
 ## 🛠️ pip: il corriere delle librerie
 
@@ -92,6 +102,11 @@ Per vedere che cosa hai installato: `python -m pip list`.
 </details>
 
 ✏️ **Conta (2 min).** Scrivi `python -m pip list` e conta le righe dell'elenco. Confronta il numero con quello di un compagno: è lo stesso?
+
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Probabilmente no: ogni PC ha installato pacchetti diversi nel tempo (per esempio <code>jupyter</code>, <code>ipykernel</code> o <code>blessed</code>). Con un ambiente virtuale nuovo, invece, la lista torna minima e identica per tutti.
+</details>
 
 ### 🔍 Quale pip usare
 
@@ -139,12 +154,20 @@ Il rimedio è dare a ogni progetto la sua **cassetta**. Si chiama **ambiente vir
 
 *Figura: schema tipico, non il tuo PC.*
 
+<img src="Allegati/4ci-nov-dic-sx-pip-venv.svg" alt="Schema degli ambienti virtuali: Python di sistema separato dai venv dei singoli progetti" width="100%">
+*Schema originale per questa dispensa: ogni progetto usa la propria cartella `.venv` così le librerie non entrano in conflitto.*
+
 <details>
 <summary>🃏 <b>Che cos'è un ambiente virtuale?</b></summary>
 Una cartella con un Python e le sue librerie, separata da quelle degli altri progetti.
 </details>
 
 ✏️ **Spiega (1 min).** Con parole tue: perché il progetto A e il progetto B hanno bisogno di cassette separate?
+
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Perché possono richiedere versioni diverse della stessa libreria (o librerie incompatibili fra loro): con due ambienti virtuali separati, aggiornare un progetto non rompe l'altro.
+</details>
 
 ### ✅ Creare e attivare il venv
 
@@ -166,13 +189,19 @@ In PowerShell:
 .venv\Scripts\Activate.ps1
 ```
 
+Su Linux e macOS:
+
+```text
+source .venv/bin/activate
+```
+
 Quando il venv è attivo, il prompt inizia con `(.venv)`. Da quel momento `python` e `python -m pip` usano le librerie di quel progetto. Per uscire: `deactivate`.
 
 ⚠️ **Errore comune.** Se crei il venv ma non lo attivi, `python -m pip install` installa nel Python di sistema, e il venv resta vuoto.
 
 ⚠️ In PowerShell l'attivazione può essere bloccata dalle impostazioni di sicurezza degli script. In quel caso usa il prompt dei comandi o chiedi al docente.
 
-🔧 In laboratorio: creiamo il venv del dungeon.
+🔧 Da terminale: creiamo il `.venv` per installare pacchetti come `blessed` senza sporcare il Python di sistema.
 
 <details>
 <summary>🃏 <b>Come capisci che un venv è attivo?</b></summary>
@@ -180,6 +209,11 @@ Il prompt comincia con il nome del venv, per esempio `(.venv)`.
 </details>
 
 ✏️ **Prevedi.** Crei un venv nuovo, lo attivi e scrivi `python -m pip list`. Quante librerie compaiono, oltre a pip?
+
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Zero (o al massimo <code>setuptools</code> in alcune versioni meno recenti di Python): un venv nuovo parte quasi vuoto, con il solo <code>pip</code>.
+</details>
 
 ### 🔍 requirements.txt: la lista della spesa
 
@@ -204,7 +238,12 @@ python -m pip install -r requirements.txt
 A ricreare il venv su un altro PC, con le stesse librerie e le stesse versioni.
 </details>
 
-✏️ **Ordina (2 min).** Metti in ordine i passi per riprendere un progetto su un PC nuovo: installa da requirements, crea il venv, copia il progetto, attiva il venv. Soluzione per il docente: copia, crea, attiva, installa.
+✏️ **Ordina (2 min).** Metti in ordine i passi per riprendere un progetto su un PC nuovo: installa da requirements, crea il venv, copia il progetto, attiva il venv.
+
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Ordine corretto: 1) copia il progetto, 2) crea il venv, 3) attiva il venv, 4) installa da <code>requirements.txt</code>.
+</details>
 
 ### 🤓 Perché `.venv` non si condivide
 
@@ -241,6 +280,11 @@ Una cartella con dentro più moduli, che si importano con il nome della cartella
 </details>
 
 ✏️ **Disegna (2 min).** Disegna l'albero di cartelle che serve per importare `tira` da `dadi.py`, partendo dalla cartella del programma.
+
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Cartella del programma con dentro <code>main.py</code> (che importa <code>from giochi.dadi import tira</code>) e una sottocartella <code>giochi/</code> contenente <code>dadi.py</code> (ed eventualmente <code>__init__.py</code>).
+</details>
 
 ### 🤓 Il file `__init__.py`
 

@@ -27,7 +27,12 @@ print("Aria perde 4 punti vita.")
 
 ✏️ **Diagnosi a coppie (2 min).** Prima leggete il codice separatamente: quali messaggi stampa? Poi confrontatevi: quale riga deve dipendere dalla condizione, e come lo direste in Java? Non serve cambiare il danno.
 
-Questa è la missione della settimana: **distinguere un bug dell'algoritmo da una differenza del linguaggio**. Prima prevedi, poi controlla un esempio spiegato; gli esercizi ✏️ restano senza soluzioni. Se la sintassi ti è già chiara, concentrati sui casi in cui il risultato ti sorprende.
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Stampa <code>Aria perde 4 punti vita.</code> anche se il goblin è a 0: quella riga non è indentata, quindi è fuori dall'<code>if</code>. Per farla dipendere dalla condizione va spostata a destra di 4 spazi (in Java andrebbe dentro le graffe <code>{ ... }</code> insieme al resto del blocco).
+</details>
+
+Questa è la missione della settimana: **distinguere un bug dell'algoritmo da una differenza del linguaggio**. Prima prevedi, poi controlla e apri la soluzione solo dopo aver provato. Se la sintassi ti è già chiara, concentrati sui casi in cui il risultato ti sorprende.
 
 ## 📜 Dal codice-spaghetti ai blocchi
 
@@ -60,6 +65,9 @@ Fine del turno.
 
 La fine del turno è fuori dal blocco, quindi viene stampata comunque. Spostando anche quella riga a destra, con vita zero non comparirebbe nessun messaggio. Non cambia la logica dell'`if` che conosci: cambia **come si vede il suo confine**.
 
+<img src="Allegati/4ci-nov-dic-s2-blocchi-return.svg" alt="Schema dei confini dei blocchi per indentazione e differenza tra print e return" width="100%">
+*Schema originale per questa dispensa: l'indentazione segna il confine del blocco, mentre `return` consegna il valore al chiamante al contrario di `print`.*
+
 | Java | Python |
 | --- | --- |
 | `if (vita > 0) { ... }` | `if vita > 0:` e righe indentate |
@@ -79,7 +87,13 @@ Java apre una graffa <code>{</code>; Python mette i due punti <code>:</code>.
 
 ✏️ **Cambia il comportamento (1 min).** Aggiungi al programma una stampa `Aria beve una pozione.` che avvenga solo se Aria è viva, senza rendere condizionale la fine del turno.
 
-## 🔀 Decisioni
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Aggiungi <code>    print("Aria beve una pozione.")</code> indentata di 4 spazi sotto <code>if vita &gt; 0:</code>, lasciando <code>print("Fine del turno.")</code> allineata a sinistra.
+</details>
+
+<a id="decisioni"></a>
+## 🔀 Decisioni con `if`, `elif` ed `else`
 
 ### ✅ `if`, `elif`, `else`
 
@@ -123,7 +137,13 @@ Solo il primo: Python si ferma alla prima condizione vera.
 
 ✏️ **Bug di progettazione (2 min).** Un compagno mette `if dado >= 3:` con la stampa `Colpito.`, seguito da `elif dado == 6:` con la stampa `Colpo critico!`. Quale risultato del dado rivela il bug? Spiega perché il problema esisterebbe anche in Java.
 
-### 🔍 ` = ` dentro un `if`
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Il risultato <code>6</code>: soddisfa già <code>dado &gt;= 3</code>, quindi vince il primo ramo e <code>Colpo critico!</code> non viene mai stampato. Accadrebbe lo stesso anche in Java con <code>if / else if</code> perché anche lì viene eseguito solo il primo ramo vero.
+</details>
+
+<a id="dentro-un-if"></a>
+### 🔍 Scrivere `=` invece di `==` dentro un `if` blocca il programma
 #fatto👍 
 
 Chi arriva da Java sbaglia spesso una lettera. In un `if` serve il confronto ` == `, non l'assegnazione ` = `.
@@ -148,7 +168,8 @@ SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?
 <code>SyntaxError</code>: dentro un <code>if</code> serve il confronto <code>==</code>, non l'assegnazione <code>=</code>.
 </details>
 
-## 🔁 Cicli
+<a id="cicli"></a>
+## 🔁 Cicli `while` e `for` per ripetere azioni
 
 ### ✅ `while`: il combattimento in sei righe
 #fatto👍 
@@ -189,6 +210,11 @@ No: per Python è un intero valido; è il programma a dover far rispettare la re
 </details>
 
 ✏️ **Distingui i guasti (2 min).** Confronta due modifiche al ciclo: togliere `turno += 1`, oppure togliere `vita_goblin -= 8`. Quale rende il ciclo infinito? Quale altera solo i messaggi? Non eseguire un ciclo che hai previsto infinito.
+
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Togliere <code>vita_goblin -= 8</code> rende il ciclo infinito, perché <code>vita_goblin</code> resta sempre <code>30 &gt; 0</code>. Togliere <code>turno += 1</code> altera solo i messaggi (stampa sempre <code>Turno 0</code>), ma il ciclo termina comunque quando il goblin arriva a 0 o meno.
+</details>
 
 ### ✅ `for` e `range`: ripeti un numero preciso di volte
 #fatto👍 
@@ -243,6 +269,11 @@ a
 
 ✏️ **Il conto alla rovescia (2 min).** Scrivi un ciclo Python che mostri `3`, `2`, `1`, `0`, poi stampi `La porta si chiude.` una sola volta. Quale limite di `range` devi scegliere?
 
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Il limite finale di <code>range</code> è escluso, quindi per arrivare a <code>0</code> serve <code>-1</code>:<br><code>for n in range(3, -1, -1):</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>print(n)</code><br><code>print("La porta si chiude.")</code>
+</details>
+
 ### 🔍 `break` e `continue`
 
 `break` esce subito dal ciclo. `continue` salta il resto del giro e passa al successivo. Funzionano come in Java.
@@ -257,7 +288,6 @@ for tentativo in range(1, 8):
         print("La porta si apre.")
         break
     print("La porta resiste al tentativo", tentativo)
-print(cose)
 ```
 
 ```text
@@ -289,7 +319,13 @@ Con <code>while True:</code> e un <code>break</code> quando la condizione di usc
 
 ✏️ **Prevedi una modifica (1 min).** Nell'esempio dei tentativi, sostituisci mentalmente `continue` con `break`. Fino a quale tentativo arriva il programma?
 
-## 📦 Funzioni
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Si ferma al tentativo <code>2</code>: al tentativo 1 stampa <code>La porta resiste al tentativo 1</code>, poi al 2 la condizione <code>2 % 2 == 0</code> è vera e <code>break</code> esce dal ciclo prima ancora di stampare.
+</details>
+
+<a id="funzioni"></a>
+## 📦 Funzioni per organizzare e riusare il codice
 
 ### ✅ `def`: il metodo senza la classe
 
@@ -330,6 +366,11 @@ La riga `def` crea la funzione: **non esegue il suo corpo**. Il corpo parte con 
 
 ✏️ **Cambia la regola (2 min).** Scrivi `colpo_critico(forza, tiro)`, che restituisce il doppio della forza più il tiro. Scegli due chiamate che dimostrino che la funzione usa entrambi i parametri.
 
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+<code>def colpo_critico(forza, tiro):</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>return 2 * forza + tiro</code><br>Chiamate di prova: <code>colpo_critico(7, 4)</code> (dà <code>18</code>) e <code>colpo_critico(5, 4)</code> (dà <code>14</code>) mostrano l'effetto di <code>forza</code>; <code>colpo_critico(7, 1)</code> (dà <code>15</code>) mostra l'effetto di <code>tiro</code>.
+</details>
+
 ### ✅ `print` mostra, `return` consegna
 #fatto👍 
 
@@ -367,7 +408,13 @@ Perché la funzione stampa ma non restituisce: <code>x</code> vale <code>None</c
 
 ✏️ **Trova l'errore (2 min).** `def media(a, b): print((a + b) / 2)` e poi `voto = media(6, 8) + 1`. Che cosa succede? Correggi la funzione.
 
-### 🔍 Valori predefiniti
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+<code>media(6, 8)</code> stampa <code>7.0</code> ma restituisce <code>None</code>, quindi <code>None + 1</code> provoca un <code>TypeError</code>. Correzione: <code>def media(a, b): return (a + b) / 2</code>.
+</details>
+
+<a id="valori-predefiniti"></a>
+### 🔍 I valori predefiniti evitano argomenti ripetuti
 
 Un parametro può avere un **valore predefinito**: se non lo passi, vale quello. L'armatura di Aria normalmente protegge da 2 punti di danno; una corazza migliore può proteggere di più.
 
@@ -396,7 +443,13 @@ Usa 2 se chi chiama non specifica l'armatura; nella chiamata si può scegliere u
 
 ✏️ **Prova il bordo (1 min).** Scegli una chiamata a `danno_subito` in cui l'armatura supera il colpo. Prevedi il risultato e spiega quale regola del gioco sta proteggendo.
 
-### 🔍 Dove vive una variabile
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Esempio: <code>danno_subito(1, armatura=5)</code> restituisce <code>0</code> (e non <code>-4</code>). Protegge la regola secondo cui una parata o un'armatura non possono mai curare l'eroe.
+</details>
+
+<a id="dove-vive-una-variabile"></a>
+### 🔍 Dove vive una variabile: locale contro globale
 
 Una variabile **locale** appartiene a una chiamata della funzione; una **globale** è definita a livello del modulo, cioè fuori dalle funzioni. Il punto interessante è che lo stesso nome non indica per forza la stessa variabile.
 
@@ -472,7 +525,13 @@ Passarlo come parametro e usare il valore restituito con <code>return</code>, in
 
 ✏️ **Una cura dimenticata (2 min).** Nell'esempio con parametro e `return`, sostituisci `vita = cura(vita)` con `cura(vita)`. Che cosa stampa ora? Disegna la freccia esterna e spiega perché il risultato della cura è andato perso.
 
-## 📚 Moduli
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Stampa <code>100</code>. La funzione calcola <code>120</code> e lo restituisce, ma senza riassegnare <code>vita = cura(vita)</code> la freccia esterna <code>vita</code> continua a puntare a <code>100</code> e il valore restituito viene scartato.
+</details>
+
+<a id="moduli"></a>
+## 📚 Moduli per dividere e riusare i file
 
 ### ✅ `import`: usare il lavoro degli altri
 #fatto👍 
@@ -495,6 +554,11 @@ print(tira_dado())
 Il punto in `random.randint` significa «il nome `randint` nel modulo `random`». Ricorda `Math.sqrt` di Java, ma qui il contenitore è un modulo, non una classe.
 
 ✏️ **Collega i pezzi (2 min).** Usa `attacco(forza, tiro)` e `tira_dado` per calcolare il danno di Aria con forza 7. Quali sono il minimo e il massimo possibili?
+
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+<code>danno = attacco(7, tira_dado())</code>. Poiché <code>tira_dado()</code> va da <code>1</code> a <code>6</code>, il danno minimo è <code>8</code> e il massimo è <code>13</code>.
+</details>
 
 <details>
 <summary>🃏 <b>Che cos'è un modulo?</b></summary>
@@ -523,6 +587,11 @@ print(sqrt(25))         # 5.0
 ```
 
 ✏️ **Leggibilità (1 min).** Per una funzione chiamata `scelta` in un modulo `dadi`, preferisci leggere `dadi.scelta()` o `scelta()`? Motiva in base a chi dovrà capire il programma, non al numero di caratteri.
+
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+<code>dadi.scelta()</code>, perché chi legge il codice capisce subito da quale modulo arriva la funzione senza dover risalire agli <code>import</code> in cima al file, ed evita conflitti se un altro modulo ha una funzione con lo stesso nome.
+</details>
 
 ### 🔍 Importare può far partire il gioco
 #fatto👍 
@@ -594,6 +663,11 @@ Perché nel codice si vede da quale modulo arriva ogni nome.
 
 ✏️ **Un import invadente (2 min).** Immagina che `regole.py` contenga anche `nome = input("Eroe? ")` fuori dalle funzioni. Dove metteresti quella riga perché importare le regole non chieda il nome? Spiega la scelta senza avviare il gioco.
 
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Dentro una funzione (es. <code>chiedi_nome()</code>) oppure sotto <code>if __name__ == "__main__":</code>. Così viene eseguita solo quando avvii direttamente <code>regole.py</code> e non quando un altro file fa <code>import regole</code>.
+</details>
+
 ### 🤓 Le funzioni sono oggetti
 #fatto👍 
 
@@ -605,7 +679,6 @@ def attacco(forza, tiro):
 
 
 azione = attacco
-azione = difesa
 print(azione(7, 4))
 ```
 
@@ -642,7 +715,9 @@ Lo zaino «vuoto» è sempre lo stesso oggetto, che si riempie a ogni chiamata. 
 Quando viene eseguito il <code>def</code>, non a ogni chiamata: le chiamate che omettono quel parametro condividono la lista.
 </details>
 
-## 🛠️ Il debuggery
+<a id="il-debuggery"></a>
+<a id="il-debugger"></a>
+## 🛠️ Il debugger esegue il programma un passo alla volta
 
 Un **debugger** ferma il programma e mostra i valori, così puoi confrontare la tua previsione con l'esecuzione. Un **breakpoint** è il punto di arresto scelto su una riga; il **passo-passo** esegue una riga alla volta.
 
@@ -650,7 +725,7 @@ Un **debugger** ferma il programma e mostra i valori, così puoi confrontare la 
 
 In VS Code il passo successivo (`F10`) esegue una chiamata senza seguirne le righe interne; entrare nella funzione (`F11`) permette di seguirle.
 
-🔧 **In laboratorio:** useremo il debugger sul combattimento e sulle funzioni. Qui bastano il modello mentale e il tracciamento a mano; i comandi operativi sono nell'integrazione.
+🔧 **Nei quaderni Jupyter:** esercitiamoci su condizioni, cicli e funzioni in [S2 - Decisioni, cicli e funzioni](Jupyter/4CI%20nov-dic%20S2%20-%20Decisioni%2C%20cicli%20e%20funzioni.ipynb); fuori dal quaderno, i comandi del debugger in VS Code sono nell'integrazione.
 
 🔗 Più dettagli: [VS Code: trucchi, debug e Live Share](../../Integrazioni%20e%20curiosit%C3%A0/Approfondimenti%20didattici/VS%20Code%20-%20trucchi%2C%20debug%20e%20Live%20Share.md).
 
@@ -676,7 +751,15 @@ Scegli una sfida breve sul punto che ti ha sorpreso. La sfida finale collega tut
    for tentativo in range(1, 6):
        print("Tentativo", tentativo)
    ```
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Stampa <code>1, 2, 3, 4, 5</code> (solo cinque tentativi) perché il limite finale di <code>range</code> è escluso. Va corretto in <code>range(1, 7)</code>.
+</details>
 2. **L'eroe salta un turno (🔍, 3 min).** Il comando `"pausa"` deve saltare l'attacco, `"esci"` deve fermare il ciclo, ogni altro comando deve stampare `Aria attacca.`. Scrivi il ciclo usando `input`, `continue` e `break`. La condizione di uscita deve essere controllata a ogni giro.
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+<code>while True:</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>comando = input("Comando: ")</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>if comando == "esci":</code><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>break</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>if comando == "pausa":</code><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>continue</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>print("Aria attacca.")</code>
+</details>
 3. **La cura non cura (🔍, 2 min).** Perché questo programma non salva il risultato della cura? Quali due cambiamenti servono per farlo?
    ```python
    def pozione(vita):
@@ -687,8 +770,20 @@ Scegli una sfida breve sul punto che ti ha sorpreso. La sfida finale collega tut
    pozione(vita)
    print("Vita dopo la pozione:", vita)
    ```
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+<code>pozione</code> stampa il valore invece di restituirlo, quindi restituisce <code>None</code> e <code>vita</code> rimane <code>40</code>. Due cambiamenti: nella funzione usa <code>return vita + 15</code> al posto di <code>print</code>, e fuori assegna il risultato con <code>vita = pozione(vita)</code>.
+</details>
 4. **Conta i critici (✅, 3 min).** Metti in ordine e indenta queste righe: `return quanti`, `for tiro in range(10):`, `quanti = 0`, `def conta_sei():`, `if tira_dado(6) == 6:`, `quanti += 1`. La funzione deve usare `tira_dado` della sezione Moduli e restituire il numero di 6 su dieci tiri.
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+<code>def conta_sei():</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>quanti = 0</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>for tiro in range(10):</code><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>if tira_dado(6) == 6:</code><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>quanti += 1</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>return quanti</code>
+</details>
 5. **Il goblin più resistente (🔍, 4 min).** Progetta `turni_necessari(vita, danno)`: restituisce quanti colpi costanti servono per portare la vita a zero o meno, senza stampare. Assumi `vita >= 0` e `danno > 0`. Scegli due esempi, uno con vita già zero, e prevedi i risultati prima di scrivere la funzione.
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Esempi: <code>turni_necessari(0, 8) == 0</code>, <code>turni_necessari(20, 8) == 3</code>.<br><code>def turni_necessari(vita, danno):</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>turni = 0</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>while vita &gt; 0:</code><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>vita -= danno</code><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>turni += 1</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>return turni</code>
+</details>
 
 ### 🔍 Sfida finale: le due regole del combattimento
 
@@ -698,6 +793,11 @@ Scegli una sfida breve sul punto che ti ha sorpreso. La sfida finale collega tut
 - Se il goblin sopravvive, morde per 4 e la funzione restituisce la vita dell'eroe diminuita di 4, senza scendere sotto zero.
 
 Non servono liste né classi. Assumi che entrambi siano vivi all'inizio del turno e che `danno >= 0`. La funzione non stampa e non tira il dado: riceve un danno già calcolato. Provala mentalmente con `(100, 8, 8)`, `(100, 30, 8)` e `(3, 30, 8)`. Poi confronta con un compagno **l'ordine delle istruzioni**, non soltanto il risultato.
+
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+<code>def risolvi_turno(vita_eroe, vita_goblin, danno):</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>if vita_goblin - danno &lt;= 0:</code><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>return vita_eroe</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>return max(0, vita_eroe - 4)</code><br>Con <code>(100, 8, 8)</code> il goblin muore e resta <code>100</code>; con <code>(100, 30, 8)</code> morde e diventa <code>96</code>; con <code>(3, 30, 8)</code> si ferma a <code>0</code> (non <code>-1</code>). L'ordine conta: prima si sottrae il danno al goblin e se è vivo si applica il morso.
+</details>
 
 **Uscita:** completa «Il goblin morto che morde è un problema di ...; la cura che restituisce `None` è un problema di ...; per distinguerli controllo ...».
 

@@ -1,46 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-580 -329 1321 659" width="1321" height="659" role="img" aria-label="🏰 Progettare un programma" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif, Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji" font-size="16">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-726 -260 1474 519" width="1474" height="519" role="img" aria-label="🏰 Progettare un programma" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif, Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji" font-size="16">
 <title>🏰 Progettare un programma</title>
-<rect x="-580" y="-329" width="1321" height="659" rx="14" fill="#ffffff"/>
-<path d="M428.8251722891306 -189.39999999999998 C455.8251722891306 -189.39999999999998 455.8251722891306 -209.79999999999995 482.8251722891306 -209.79999999999995" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M428.8251722891306 -189.39999999999998 C455.8251722891306 -189.39999999999998 455.8251722891306 -158.59999999999997 482.8251722891306 -158.59999999999997" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M368.9211722891306 -38.19999999999996 C395.9211722891306 -38.19999999999996 395.9211722891306 -99.79999999999995 422.9211722891306 -99.79999999999995" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M368.9211722891306 -38.19999999999996 C395.9211722891306 -38.19999999999996 395.9211722891306 -48.599999999999966 422.9211722891306 -48.599999999999966" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M368.9211722891306 -38.19999999999996 C395.9211722891306 -38.19999999999996 395.9211722891306 13.000000000000039 422.9211722891306 13.000000000000039" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M408.85717228913063 184.60000000000005 C435.85717228913063 184.60000000000005 435.85717228913063 92.60000000000004 462.85717228913063 92.60000000000004" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M408.85717228913063 184.60000000000005 C435.85717228913063 184.60000000000005 435.85717228913063 154.20000000000005 462.85717228913063 154.20000000000005" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M408.85717228913063 184.60000000000005 C435.85717228913063 184.60000000000005 435.85717228913063 205.40000000000003 462.85717228913063 205.40000000000003" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M408.85717228913063 184.60000000000005 C435.85717228913063 184.60000000000005 435.85717228913063 246.20000000000002 462.85717228913063 246.20000000000002" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M408.85717228913063 184.60000000000005 C435.85717228913063 184.60000000000005 435.85717228913063 287 462.85717228913063 287" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M-377.2411722891306 -33.4 C-404.2411722891306 -33.4 -404.2411722891306 -33.4 -431.2411722891306 -33.4" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M72.8 -104.4 C135.05645956933637 -104.4 135.05645956933637 -283 197.3051722891306 -283" fill="none" stroke="#3b82f6" stroke-width="3.5" stroke-linecap="round"/>
-<path d="M91.8 -88.2 C144.57226220318876 -88.2 144.57226220318876 -189.39999999999998 197.3051722891306 -189.39999999999998" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
-<path d="M125.0 -24.2 C161.14470927152712 -24.2 161.14470927152712 -38.19999999999996 197.3051722891306 -38.19999999999996" fill="none" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round"/>
-<path d="M93.0 87.0 C145.1334066774179 87.0 145.1334066774179 184.60000000000005 197.3051722891306 184.60000000000005" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
-<path d="M-125.5 -21.2 C-161.41230156002584 -21.2 -161.41230156002584 -33.4 -197.3051722891306 -33.4" fill="none" stroke="#8b5cf6" stroke-width="3.5" stroke-linecap="round"/>
-<path d="M-125.5 21.2 C-161.41230156002584 21.2 -161.41230156002584 33.4 -197.3051722891306 33.4" fill="none" stroke="#14b8a6" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="-726" y="-260" width="1474" height="519" rx="14" fill="#ffffff"/>
+<path d="M435.48117228913065 -98.8 C462.48117228913065 -98.8 462.48117228913065 -119.2 489.48117228913065 -119.2" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M435.48117228913065 -98.8 C462.48117228913065 -98.8 462.48117228913065 -68 489.48117228913065 -68" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M368.9211722891306 104 C395.9211722891306 104 395.9211722891306 1.2000000000000064 422.9211722891306 1.2000000000000064" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M368.9211722891306 104 C395.9211722891306 104 395.9211722891306 73.20000000000002 422.9211722891306 73.20000000000002" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M368.9211722891306 104 C395.9211722891306 104 395.9211722891306 145.20000000000002 422.9211722891306 145.20000000000002" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M368.9211722891306 104 C395.9211722891306 104 395.9211722891306 206.8 422.9211722891306 206.8" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M-408.85717228913063 -87.60000000000002 C-435.85717228913063 -87.60000000000002 -435.85717228913063 -179.60000000000002 -462.85717228913063 -179.60000000000002" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M-408.85717228913063 -87.60000000000002 C-435.85717228913063 -87.60000000000002 -435.85717228913063 -118.00000000000004 -462.85717228913063 -118.00000000000004" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M-408.85717228913063 -87.60000000000002 C-435.85717228913063 -87.60000000000002 -435.85717228913063 -66.80000000000004 -462.85717228913063 -66.80000000000004" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M-408.85717228913063 -87.60000000000002 C-435.85717228913063 -87.60000000000002 -435.85717228913063 -26.00000000000005 -462.85717228913063 -26.00000000000005" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M-408.85717228913063 -87.60000000000002 C-435.85717228913063 -87.60000000000002 -435.85717228913063 14.79999999999995 -462.85717228913063 14.79999999999995" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M-377.2411722891306 77.6 C-404.2411722891306 77.6 -404.2411722891306 77.6 -431.2411722891306 77.6" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M88.8 -91.2 C143.03944415581097 -91.2 143.03944415581097 -202.79999999999998 197.3051722891306 -202.79999999999998" fill="none" stroke="#3b82f6" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M113.8 -57.0 C155.56817032656738 -57.0 155.56817032656738 -98.8 197.3051722891306 -98.8" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M112.6 59.4 C154.96165698475738 59.4 154.96165698475738 104 197.3051722891306 104" fill="none" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M-116.4 -51.7 C-156.82902886832295 -51.7 -156.82902886832295 -87.60000000000002 -197.3051722891306 -87.60000000000002" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M-118.5 46.6 C-157.8884061921336 46.6 -157.8884061921336 77.6 -197.3051722891306 77.6" fill="none" stroke="#8b5cf6" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M-97.6 81.7 C-147.45695702263168 81.7 -147.45695702263168 165.2 -197.3051722891306 165.2" fill="none" stroke="#14b8a6" stroke-width="3.5" stroke-linecap="round"/>
 <circle cx="0" cy="0" r="127.3" fill="#ffffff" stroke="#9ca3af" stroke-width="2"/>
 <text text-anchor="middle" dominant-baseline="central" fill="#111827" font-weight="600"><tspan x="0" y="0.0">🏰 Progettare un programma</tspan></text>
-<rect x="197.3051722891306" y="-301.4" width="251.48800000000003" height="36.8" rx="18" fill="#e4eefe" stroke="#3b82f6" stroke-width="2"/>
-<text text-anchor="middle" dominant-baseline="central" fill="#1b3b6f" font-weight="600"><tspan x="323.04917228913064" y="-283.0">📜 Una caverna nel Kentucky</tspan></text>
-<rect x="197.3051722891306" y="-207.79999999999998" width="231.52" height="36.8" rx="18" fill="#fef1dd" stroke="#f59e0b" stroke-width="2"/>
-<text text-anchor="middle" dominant-baseline="central" fill="#6e4705" font-weight="600"><tspan x="313.0651722891306" y="-189.4">🧩 Scomporre il problema</tspan></text>
-<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="490.8251722891306" y="-220.2">✅ Dai verbi alle funzioni,</tspan><tspan x="490.8251722891306" y="-199.4">dai nomi ai dati</tspan></text>
-<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="490.8251722891306" y="-158.6">✅ Una funzione, un compito</tspan></text>
-<rect x="197.3051722891306" y="-66.99999999999996" width="171.61599999999999" height="57.6" rx="18" fill="#e0f7e8" stroke="#22c55e" stroke-width="2"/>
-<text text-anchor="middle" dominant-baseline="central" fill="#0f592a" font-weight="600"><tspan x="283.1131722891306" y="-48.6">🏗️ La forma di un</tspan><tspan x="283.1131722891306" y="-27.8">programma</tspan></text>
-<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="430.9211722891306" y="-99.8">✅ Costanti, funzioni, main</tspan></text>
-<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="430.9211722891306" y="-59.0">✅ Il ciclo principale e il</tspan><tspan x="430.9211722891306" y="-38.2">menu</tspan></text>
-<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="430.9211722891306" y="2.6">🔍 Funzioni che calcolano e</tspan><tspan x="430.9211722891306" y="23.4">funzioni che parlano</tspan></text>
-<rect x="197.3051722891306" y="166.20000000000005" width="211.55200000000002" height="36.8" rx="18" fill="#fde5e5" stroke="#ef4444" stroke-width="2"/>
-<text text-anchor="middle" dominant-baseline="central" fill="#6c1f1f" font-weight="600"><tspan x="303.0811722891306" y="184.6">✔️ Sapere che funziona</tspan></text>
-<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="470.85717228913063" y="82.2">✅ «Non dà errori» non vuol</tspan><tspan x="470.85717228913063" y="103.0">dire «funziona»</tspan></text>
-<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="470.85717228913063" y="143.8">✅ assert: scrivere che cosa</tspan><tspan x="470.85717228913063" y="164.6">ti aspetti</tspan></text>
-<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="470.85717228913063" y="205.4">🔍 I casi limite</tspan></text>
-<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="470.85717228913063" y="246.2">🔍 Moduli propri e __name__</tspan></text>
-<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="470.85717228913063" y="287.0">🔍 Docstring e nomi chiari</tspan></text>
-<rect x="-377.2411722891306" y="-51.8" width="179.93599999999998" height="36.8" rx="18" fill="#efe8fe" stroke="#8b5cf6" stroke-width="2"/>
-<text text-anchor="middle" dominant-baseline="central" fill="#3f296f" font-weight="600"><tspan x="-287.27317228913057" y="-33.4">🛠️ assert e pytest</tspan></text>
-<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-439.2411722891306" y="-33.4">🤓 37 secondi</tspan></text>
-<rect x="-415.5131722891306" y="15" width="218.208" height="36.8" rx="18" fill="#def5f3" stroke="#14b8a6" stroke-width="2"/>
-<text text-anchor="middle" dominant-baseline="central" fill="#09534b" font-weight="600"><tspan x="-306.4091722891306" y="33.4">🚪 Il limite dei dizionari</tspan></text>
+<rect x="197.3051722891306" y="-231.6" width="244.832" height="57.6" rx="18" fill="#e4eefe" stroke="#3b82f6" stroke-width="2"/>
+<text text-anchor="middle" dominant-baseline="central" fill="#1b3b6f" font-weight="600"><tspan x="319.7211722891306" y="-213.2">📜 Colossal Cave Adventure</tspan><tspan x="319.7211722891306" y="-192.4">ispira i programmi a moduli</tspan></text>
+<rect x="197.3051722891306" y="-127.6" width="238.17600000000004" height="57.6" rx="18" fill="#fef1dd" stroke="#f59e0b" stroke-width="2"/>
+<text text-anchor="middle" dominant-baseline="central" fill="#6e4705" font-weight="600"><tspan x="316.39317228913063" y="-109.2">🧩 Scomporre un problema</tspan><tspan x="316.39317228913063" y="-88.4">in funzioni e dati</tspan></text>
+<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="497.48117228913065" y="-129.6">✅ Dai verbi alle funzioni,</tspan><tspan x="497.48117228913065" y="-108.8">dai nomi ai dati</tspan></text>
+<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="497.48117228913065" y="-68.0">✅ Una funzione, un compito</tspan></text>
+<rect x="197.3051722891306" y="75.2" width="171.61599999999999" height="57.6" rx="18" fill="#e0f7e8" stroke="#22c55e" stroke-width="2"/>
+<text text-anchor="middle" dominant-baseline="central" fill="#0f592a" font-weight="600"><tspan x="283.1131722891306" y="93.6">🏗️ La forma di un</tspan><tspan x="283.1131722891306" y="114.4">programma</tspan></text>
+<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="430.9211722891306" y="-9.2">✅ Un file ordinato separa</tspan><tspan x="430.9211722891306" y="11.6">costanti, funzioni e main</tspan></text>
+<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="430.9211722891306" y="52.4">✅ Il ciclo principale legge</tspan><tspan x="430.9211722891306" y="73.2">un comando e aggiorna il</tspan><tspan x="430.9211722891306" y="94.0">gioco</tspan></text>
+<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="430.9211722891306" y="134.8">🔍 Dal prototipo al roguelike</tspan><tspan x="430.9211722891306" y="155.6">con blessed (metodo agile)</tspan></text>
+<text text-anchor="start" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="430.9211722891306" y="196.4">🔍 Funzioni che calcolano e</tspan><tspan x="430.9211722891306" y="217.2">funzioni che parlano</tspan></text>
+<rect x="-408.85717228913063" y="-106.00000000000003" width="211.55200000000002" height="36.8" rx="18" fill="#fde5e5" stroke="#ef4444" stroke-width="2"/>
+<text text-anchor="middle" dominant-baseline="central" fill="#6c1f1f" font-weight="600"><tspan x="-303.0811722891306" y="-87.6">✔️ Sapere che funziona</tspan></text>
+<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-470.85717228913063" y="-190.0">✅ «Non dà errori» non vuol</tspan><tspan x="-470.85717228913063" y="-169.2">dire «funziona»</tspan></text>
+<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-470.85717228913063" y="-128.4">✅ assert: scrivere che cosa</tspan><tspan x="-470.85717228913063" y="-107.6">ti aspetti</tspan></text>
+<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-470.85717228913063" y="-66.8">🔍 I casi limite</tspan></text>
+<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-470.85717228913063" y="-26.0">🔍 Moduli propri e __name__</tspan></text>
+<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-470.85717228913063" y="14.8">🔍 Docstring e nomi chiari</tspan></text>
+<rect x="-377.2411722891306" y="59.199999999999996" width="179.93599999999998" height="36.8" rx="18" fill="#efe8fe" stroke="#8b5cf6" stroke-width="2"/>
+<text text-anchor="middle" dominant-baseline="central" fill="#3f296f" font-weight="600"><tspan x="-287.27317228913057" y="77.6">🛠️ assert e pytest</tspan></text>
+<text text-anchor="end" dominant-baseline="central" fill="#1f2937" font-weight="400"><tspan x="-439.2411722891306" y="77.6">🤓 37 secondi</tspan></text>
+<rect x="-401.36917228913063" y="125.99999999999999" width="204.06400000000002" height="78.4" rx="18" fill="#def5f3" stroke="#14b8a6" stroke-width="2"/>
+<text text-anchor="middle" dominant-baseline="central" fill="#09534b" font-weight="600"><tspan x="-299.33717228913065" y="144.4">🚪 I dizionari non</tspan><tspan x="-299.33717228913065" y="165.2">proteggono i dati dalle</tspan><tspan x="-299.33717228913065" y="186.0">modifiche esterne</tspan></text>
 </svg>

@@ -20,7 +20,8 @@ Rogue gira sulle macchine delle università americane e crea un intero genere, c
 
 Il segreto tecnico è semplice. Una mappa è una tabella di caselle; una tabella è una fila di righe; una riga è una fila di caselle. Oggi costruiamo proprio questo: <u>la fila (lista) e la fila di file (matrice)</u>. Anche il nostro eroe sarà una `@`.
 
-## 🎒 Liste
+<a id="liste"></a>
+## 🎒 Le liste raccolgono dati in ordine
 
 ### ✅ Una fila di caselle numerate
 
@@ -59,7 +60,13 @@ L'ultimo elemento della lista: gli indici negativi contano dalla fine.
 
 ✏️ **Disegna (2 min).** Disegna la fila di `zaino = ["arco", "frecce", "mantello", "pane"]` con gli indici positivi sopra e negativi sotto.
 
-### ✅ Aggiungere, togliere, cercare
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Sopra gli indici positivi sono <code>0, 1, 2, 3</code>; sotto gli indici negativi sono <code>-4, -3, -2, -1</code>.<br>Criteri per controllare: <code>zaino[0]</code> e <code>zaino[-4]</code> indicano entrambi <code>"arco"</code>, mentre <code>zaino[3]</code> e <code>zaino[-1]</code> indicano <code>"pane"</code>?
+</details>
+
+<a id="aggiungere-togliere-cercare"></a>
+### ✅ Aggiungere, togliere e cercare elementi
 
 ```python
 zaino = ["spada", "pozione", "torcia"]
@@ -121,6 +128,11 @@ Hai chiesto una casella che non esiste: l'indice è maggiore o uguale alla lungh
 
 ✏️ **Prevedi (2 min).** Parti da `zaino = ["pane", "corda"]`. Dopo `zaino.insert(1, "mappa")` e `zaino.pop()`, che cosa contiene la lista?
 
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+<code>['pane', 'mappa']</code>. Prima <code>insert(1, "mappa")</code> inserisce <code>"mappa"</code> all'indice 1 (<code>['pane', 'mappa', 'corda']</code>), poi <code>pop()</code> toglie l'ultimo elemento (<code>'corda'</code>).
+</details>
+
 ### ✅ Scorrere una lista
 
 In S2 hai visto che `for` prende uno alla volta gli elementi di una sequenza. Una lista è una sequenza.
@@ -161,7 +173,13 @@ A scorrere una lista avendo, a ogni giro, sia la posizione sia l'elemento.
 
 ✏️ **Riscrivi (2 min).** Trasforma `for i in range(len(zaino)): print(zaino[i])` nella forma tipica di Python.
 
-### ✅ Somme, massimi, ordinamenti
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+<code>for oggetto in zaino:</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>print(oggetto)</code>
+</details>
+
+<a id="somme-massimi-ordinamenti"></a>
+### ✅ Somme, massimi e ordinamenti in una riga
 
 Le funzioni già pronte lavorano su tutta la lista in una riga. Ecco i danni di quattro turni:
 
@@ -231,7 +249,8 @@ Un oggetto che non si può modificare si dice **immutabile**. Per «cambiare» u
 No: i testi sono immutabili. Si crea un testo nuovo.
 </details>
 
-## 🏹 Copie e frecce
+<a id="copie-e-frecce"></a>
+## 🏹 Copiare una lista non è uguale a copiarne il riferimento
 
 ### 🔍 `b = a` non copia la lista
 
@@ -270,6 +289,9 @@ zaino_aria ───▶ ["spada", "pozione", "torcia"]
 copia ────────▶ ["spada", "pozione", "torcia", "corda"]
 ```
 
+<img src="Allegati/4ci-nov-dic-s3-aliasing-matrice.svg" alt="Schema scatole e frecce: aliasing con b = a contro copia indipendente con a.copy()" width="100%">
+*Schema originale per questa dispensa: con `zaino_kofi = zaino_aria` le due frecce puntano allo stesso zaino, mentre `.copy()` crea una seconda lista indipendente.*
+
 Anche `zaino_aria[:]` e `list(zaino_aria)` creano una copia.
 
 <details>
@@ -282,6 +304,11 @@ Con <code>a.copy()</code>, oppure <code>a[:]</code> o <code>list(a)</code>.
 </details>
 
 ✏️ **Disegna (3 min).** Disegna scatole e frecce dopo queste righe, poi scrivi che cosa stampa l'ultima: `a = [1, 2]`, `b = a`, `c = a.copy()`, `b.append(3)`, `print(a, c)`.
+
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Stampa <code>[1, 2, 3] [1, 2]</code>. Le frecce <code>a</code> e <code>b</code> puntano alla stessa lista, quindi <code>b.append(3)</code> si vede anche da <code>a</code>; la freccia <code>c</code> punta a una seconda lista separata rimasta <code>[1, 2]</code>.
+</details>
 
 ### 🔍 Tuple: liste che non cambiano
 
@@ -302,7 +329,8 @@ Le tuple permettono anche di assegnare più variabili in una riga: `riga, colonn
 La lista si può modificare; la tupla no. La lista usa le quadre, la tupla le tonde.
 </details>
 
-## 🗺️ Matrici
+<a id="matrici"></a>
+## 🗺️ Le matrici rappresentano griglie e mappe
 
 ### ✅ Una lista di liste
 
@@ -342,7 +370,13 @@ Come una lista di liste: ogni lista interna è una riga.
 
 ✏️ **Trova (2 min).** Nella mappa sopra, quali indici ha il tesoro `$`? Che cosa c'è in `mappa[2][2]`?
 
-### ✅ Cicli annidati
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Il tesoro <code>$</code> si trova in <code>mappa[2][4]</code> (riga 2, colonna 4). In <code>mappa[2][2]</code> c'è un muro <code>'#'</code>.
+</details>
+
+<a id="cicli-annidati"></a>
+### ✅ I cicli annidati leggono ogni casella
 
 Per visitare ogni casella servono due cicli, uno dentro l'altro: il primo scorre le righe, il secondo le caselle della riga.
 
@@ -411,6 +445,11 @@ Un passo in alto è `riga - 1`, in basso `riga + 1`, a sinistra `colonna - 1`.
 
 ✏️ **Traccia (3 min).** Parti da `riga, colonna = 1, 1` e prova a fare un passo in basso e poi uno a destra. In quale casella finisce l'eroe? Il secondo passo è permesso?
 
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Il primo passo in basso porta l'eroe in <code>(2, 1)</code>, che è <code>'.'</code> (permesso). Il passo successivo a destra prova ad andare in <code>(2, 2)</code>, che è <code>'#'</code>: non è permesso, quindi l'eroe resta fermo in <code>(2, 1)</code>.
+</details>
+
 ### 🤓 Comprehension e una matrice traditrice
 
 Una **list comprehension** costruisce una lista in una riga: `[n * n for n in range(5)]` dà `[0, 1, 4, 9, 16]`. Si legge «n per n, per ogni n in range(5)».
@@ -460,7 +499,7 @@ Hai due modi comodi per partire:
 
 📖 Per scorciatoie, celle Markdown e risoluzione dei problemi comuni, guarda la guida completa: [Jupyter - istruzioni per l'uso](<../../Integrazioni e curiosità/Approfondimenti didattici/Jupyter - istruzioni per l'uso.md>).
 
-🔧 **In laboratorio:** lo zaino e la mappa del dungeon, e una prima prova con un notebook.
+🔧 **Nei quaderni Jupyter:** lavoriamo su liste, copie e mappa del dungeon in [S3 - Liste e matrici](Jupyter/4CI%20nov-dic%20S3%20-%20Liste%20e%20matrici.ipynb).
 
 <details>
 <summary>🃏 <b>Che cos'è un notebook Jupyter?</b></summary>
@@ -474,14 +513,34 @@ Il risultato delle celle eseguite in un ordine diverso da quello in cui sono scr
 ## ✏️ Esercizi
 
 1. **Prevedi.** `l = [10, 20, 30, 40]`. Che cosa danno `l[1]`, `l[-1]`, `l[1:3]`, `len(l)`?
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+<code>20</code>, <code>40</code>, <code>[20, 30]</code> e <code>4</code>.
+</details>
 2. **Prevedi.** Dopo `a = ["x"]`, `b = a`, `b.append("y")`, che cosa stampa `print(len(a))`? Disegna le frecce.
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+Stampa <code>2</code>: <code>a</code> e <code>b</code> puntano alla stessa lista <code>['x', 'y']</code>.
+</details>
 3. **Trova l'errore.** Il programma deve stampare l'ultimo oggetto dello zaino, ma si ferma con un `IndexError`. Perché? Correggilo in due modi.
    ```python
    zaino = ["spada", "pozione", "torcia"]
    print(zaino[len(zaino)])
    ```
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+<code>len(zaino)</code> è <code>3</code>, ma gli indici vanno da <code>0</code> a <code>2</code>. Due modi per correggere: <code>print(zaino[-1])</code> oppure <code>print(zaino[len(zaino) - 1])</code>.
+</details>
 4. **Scrivi.** Una funzione `conta_muri(mappa)` che restituisce quanti `#` ci sono in una matrice.
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+<code>def conta_muri(mappa):</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>totale = 0</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>for riga in mappa:</code><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>for cella in riga:</code><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>if cella == "#":</code><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>totale += 1</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>return totale</code>
+</details>
 5. **Scrivi.** Una funzione `piu_forte(danni)` che restituisce il danno più alto senza usare `max`: scorri la lista e tieni il record.
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+<code>def piu_forte(danni):</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>record = danni[0]</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>for d in danni:</code><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>if d &gt; record:</code><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>record = d</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>return record</code>
+</details>
 6. **Traduci.** Da Java a Python:
    ```java
    ArrayList<String> nemici = new ArrayList<>();
@@ -489,6 +548,10 @@ Il risultato delle celle eseguite in un ordine diverso da quello in cui sono scr
    nemici.add("ragno");
    for (String n : nemici) System.out.println(n);
    ```
+<details>
+<summary>🃏 <b>Soluzione</b></summary>
+<code>nemici = []</code><br><code>nemici.append("goblin")</code><br><code>nemici.append("ragno")</code><br><code>for n in nemici:</code><br>&nbsp;&nbsp;&nbsp;&nbsp;<code>print(n)</code>
+</details>
 
 **Uscita:** «Una lista è ...; per leggere una casella di una matrice scrivo prima ... e poi ...; `b = a` non crea una copia perché ...».
 

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 260" width="820" height="260" style="background:#fffdf8;border-radius:12px;">
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#16a34a"/>
+    </marker>
+    <style>
+      .title { font: 700 18px "Segoe UI", system-ui, sans-serif; fill: #1e293b; }
+      .sub { font: 600 14px "Segoe UI", system-ui, sans-serif; fill: #334155; }
+      .txt { font: 500 13px "Segoe UI", system-ui, sans-serif; fill: #334155; }
+      .code { font: 600 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+      .small { font: 500 11.5px "Segoe UI", system-ui, sans-serif; fill: #475569; }
+    </style>
+  </defs>
+
+
+  <text x="24" y="32" class="title">Aliasing (b = a) contro copia indipendente (a.copy())</text>
+  <rect x="24" y="52" width="370" height="186" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="42" y="78" class="sub">b = a  (stessa lista, due frecce)</text>
+  <rect x="46" y="102" width="94" height="32" rx="8" fill="#fff" stroke="#334155" stroke-width="2"/>
+  <text x="93" y="123" text-anchor="middle" class="code">zaino_aria</text>
+  <rect x="46" y="152" width="94" height="32" rx="8" fill="#fff" stroke="#334155" stroke-width="2"/>
+  <text x="93" y="173" text-anchor="middle" class="code">zaino_kofi</text>
+  <path d="M 140 118 L 198 136" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+  <path d="M 140 168 L 198 150" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+  <rect x="204" y="120" width="170" height="46" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="289" y="148" text-anchor="middle" class="code">["spada", "torcia"]</text>
+  <text x="42" y="218" class="small">Stesso problema di [[0] * 3] * 3: 3 frecce alla stessa riga.</text>
+
+  <rect x="420" y="52" width="376" height="186" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="438" y="78" class="sub">copia = a.copy()  (due liste separate)</text>
+  <rect x="442" y="102" width="94" height="32" rx="8" fill="#fff" stroke="#334155" stroke-width="2"/>
+  <text x="489" y="123" text-anchor="middle" class="code">zaino_aria</text>
+  <path d="M 536 118 L 584 118" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <rect x="590" y="100" width="186" height="36" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="683" y="123" text-anchor="middle" class="code">["spada", "pozione"]</text>
+
+  <rect x="442" y="154" width="94" height="32" rx="8" fill="#fff" stroke="#334155" stroke-width="2"/>
+  <text x="489" y="175" text-anchor="middle" class="code">copia</text>
+  <path d="M 536 170 L 584 170" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <rect x="590" y="152" width="186" height="36" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <text x="683" y="175" text-anchor="middle" class="code">["spada", "corda"]</text>
+  <text x="438" y="218" class="small">Per le matrici usa: [[0] * 3 for r in range(3)].</text>
+
+</svg>
