@@ -118,7 +118,11 @@
     </div>
     <div class="card knowledge">
       <h2 id="ls-detail-title"></h2>
-      <p id="ls-detail"></p>
+      <p class="small">Una riga per router: una versione più alta indica un annuncio più recente.</p>
+      <table>
+        <thead><tr><th scope="col">Router</th><th scope="col">Versione</th><th scope="col">Collegamenti (costo)</th></tr></thead>
+        <tbody id="ls-announcements"></tbody>
+      </table>
     </div>
   </section>
   </div>
@@ -425,11 +429,11 @@ function render() {
   } else {
     const database = state.maps[observed];
     $('ls-detail-title').textContent = `Annunci conosciuti da ${observed} (${Object.keys(database).length}/${NODES.length})`;
-    $('ls-detail').textContent = NODES.filter(node => database[node]).map(node => {
+    $('ls-announcements').replaceChildren(...NODES.filter(node => database[node]).map(node => {
       const info = database[node];
-      const links = Object.entries(info.links).map(([neighbor, cost]) => `${neighbor} costo ${cost}`).join(', ') || 'nessun collegamento';
-      return `${node} v${info.version}: ${links}`;
-    }).join(' · ') + '.';
+      const links = Object.entries(info.links).map(([neighbor, cost]) => `${neighbor} (${cost})`).join(', ') || 'nessuno';
+      return makeRow([node, String(info.version), links]);
+    }));
     $('dijkstra-step').disabled = !calc || calc.done;
     $('dijkstra-reset').disabled = !calc;
     $('dijkstra-message').textContent = calc ? calc.message : 'Attendi la fine della diffusione per calcolare sulla mappa aggiornata.';
