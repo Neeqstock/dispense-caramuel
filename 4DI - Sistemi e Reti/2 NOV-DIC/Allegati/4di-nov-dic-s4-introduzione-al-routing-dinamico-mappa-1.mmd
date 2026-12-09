@@ -1,16 +1,16 @@
 mindmap
   root((Introduzione al routing dinamico))
-    Perché serve il routing dinamico
-      ✅ Tre sedi e un collegamento guasto
-      ✅ Che cosa manca alle rotte statiche
-    Distance Vector: distanze dai vicini
-      ✅ Dal messaggio alla rotta
-      🔍 Il guasto e le notizie vecchie
-      🤓 RIP e la protezione dal passaparola circolare
-    Link State: mappa dei collegamenti
-      ✅ Dagli annunci alla mappa
-      🔍 Il guasto cambia la mappa
-      🤓 OSPF nella pratica
-    Confrontare i metodi durante un guasto
-      ✅ Informazioni diverse, stessa destinazione
-      🔍 Convergenza e prova interattiva
+    Il routing dinamico adatta le rotte ai guasti
+      ✅ Esempio con tre sedi e un collegamento guasto
+      ✅ Alle rotte statiche mancano sistemi di controllo
+    Distance Vector usa le distanze annunciate dai vicini
+      ✅ Il router sceglie il vicino con il costo totale minore
+      🔍 Le notizie vecchie dopo un guasto creano cicli
+      🤓 RIP evita i cicli diretti con il poison reverse
+    Link State costruisce una mappa dei collegamenti
+      ✅ I router diffondono i collegamenti per creare la mappa
+      🔍 Dopo un guasto i router aggiornano la mappa
+      🤓 OSPF applica il Link State dividendo la rete in aree
+    I tre metodi reagiscono diversamente a un guasto
+      ✅ Messaggi diversi portano alla stessa destinazione
+      🔍 La convergenza allinea le tabelle dopo un guasto

@@ -16,9 +16,9 @@ Con il **routing dinamico**, i router si scambiano informazioni sulla rete e agg
 
 <img src="Allegati/4di-nov-dic-s4-introduzione-al-routing-dinamico-mappa-1.svg" alt="Mappa degli argomenti: routing dinamico" width="100%">
 
-## Perché serve il routing dinamico
+## Il routing dinamico adatta le rotte ai guasti
 
-### ✅ Tre sedi e un collegamento guasto
+### ✅ Esempio con tre sedi e un collegamento guasto
 
 🧪 Un'azienda ha uffici a **Vigevano**, un magazzino a **Mortara** e i server a **Pavia**. Nello schema, i router delle tre sedi sono indicati con le lettere A, B e C. Un PC degli uffici deve raggiungere un server nella rete `192.168.30.0/24`, collegata al router C.
 
@@ -59,7 +59,7 @@ Il collegamento B–C si interrompe. A–B e A–C funzionano ancora: A potrebbe
 Perché A confronta i costi totali dei due percorsi: passando da B il totale è 3, mentre il collegamento diretto con C costa 5. Un percorso con meno collegamenti non ha sempre il costo minore.
 </details>
 
-### ✅ Che cosa manca alle rotte statiche
+### ✅ Alle rotte statiche mancano sistemi di controllo
 
 Supponiamo che i router abbiano **solo rotte statiche scritte a mano**, senza rotte di riserva e senza sistemi automatici di controllo. Per raggiungere la LAN, la tabella di A indica **B** come prossimo passo; quella di B indica **C**.
 
@@ -85,9 +85,9 @@ A può osservare da solo che il proprio collegamento A–B funziona. Per sapere 
 Perché i router devono anche avere una rotta che usi quella strada. Nel caso statico A continua a scegliere B, e B non ha nessuna alternativa configurata.
 </details>
 
-## Distance Vector: distanze dai vicini
+## Distance Vector usa le distanze annunciate dai vicini
 
-### ✅ Dal messaggio alla rotta
+### ✅ Il router sceglie il vicino con il costo totale minore
 
 Un **vicino** è un router raggiungibile direttamente, senza passare da altri router. Per esempio, B e C sono vicini di A. Nel **Distance Vector** ogni router comunica ai vicini le destinazioni che conosce e il costo per raggiungerle. Per esempio, B dice ad A: «io raggiungo `192.168.30.0/24` con costo 2».
 
@@ -121,7 +121,7 @@ Passando da D il costo è 2 + 4 = 6. No, A non deve sostituire la rotta: con tut
 B annuncia una destinazione e il costo per raggiungerla da B. A aggiunge il costo del collegamento A–B; se il totale è il più basso, sceglie B come next hop.
 </details>
 
-### 🔍 Il guasto e le notizie vecchie
+### 🔍 Le notizie vecchie dopo un guasto creano cicli
 
 Dopo il guasto B–C, la tabella di A contiene ancora **LAN → B, costo 3**. A non sa ancora che la strada offerta da B non funziona più, quindi continua a usare una rotta ormai superata.
 
@@ -142,7 +142,7 @@ Ora i pacchetti per la LAN che partono da B seguono il percorso **B → A → C 
 Perché la strada di A passava proprio da B. Se B scegliesse A, i pacchetti tornerebbero a B e formerebbero un ciclo.
 </details>
 
-### 🤓 RIP e la protezione dal passaparola circolare
+### 🤓 RIP evita i cicli diretti con il poison reverse
 
 **RIP** (*Routing Information Protocol*) è un protocollo Distance Vector descritto nella **RFC 1058**, un documento tecnico della IETF (*Internet Engineering Task Force*, la comunità che sviluppa gli standard di Internet). RIP usa come costo il numero di salti fra router, quindi **i nostri costi 1, 2 e 5 non sono una simulazione fedele di RIP**.
 
@@ -153,9 +153,9 @@ Una protezione contro il ciclo appena visto si chiama **poison reverse**. Se A r
 Impedisce che B scelga A per una destinazione che A raggiunge passando proprio da B. A dice a B: «non usarmi per tornare da te».
 </details>
 
-## Link State: mappa dei collegamenti
+## Link State costruisce una mappa dei collegamenti
 
-### ✅ Dagli annunci alla mappa
+### ✅ I router diffondono i collegamenti per creare la mappa
 
 Nel **Link State** ogni router descrive i propri collegamenti e i loro costi. I router **diffondono** queste descrizioni: quando un router riceve un nuovo annuncio, lo inoltra ai propri vicini, e così via. In questo modo l'annuncio raggiunge gli altri router della rete considerata, per esempio quella di un'azienda.
 
@@ -195,7 +195,7 @@ Ogni router esegue poi tre operazioni:
 Perché ogni router calcola i percorsi partendo da sé stesso. Prima del guasto, per esempio, A sceglie B come next hop verso la LAN, mentre B sceglie C.
 </details>
 
-### 🔍 Il guasto cambia la mappa
+### 🔍 Dopo un guasto i router aggiornano la mappa
 
 Quando B e C si accorgono che il loro collegamento è caduto, ciascuno manda un nuovo annuncio. Per esempio B annuncia ora **«ho soltanto il collegamento con A, costo 1»**: rispetto all'annuncio precedente non c'è più il collegamento con C.
 
@@ -214,7 +214,7 @@ A riceve la notizia del guasto e calcola da solo il nuovo percorso: B non gli di
 A riceve un annuncio sui collegamenti, per esempio che B non è più collegato a C. Poi calcola da solo il nuovo percorso A–C, di costo 5.
 </details>
 
-### 🤓 OSPF nella pratica
+### 🤓 OSPF applica il Link State dividendo la rete in aree
 
 **OSPF** è un protocollo Link State usato nelle reti aziendali e descritto nella **RFC 2328**. Una rete OSPF può essere divisa in parti chiamate **aree**: ogni router costruisce la mappa delle aree a cui appartiene, non una mappa di tutta Internet. Qui basta riconoscere il principio, senza imparare le configurazioni.
 
@@ -223,9 +223,9 @@ A riceve un annuncio sui collegamenti, per esempio che B non è più collegato a
 Usa il Link State: ogni router calcola i percorsi dalle informazioni sui collegamenti della propria rete, non da una mappa di tutta Internet.
 </details>
 
-## Confrontare i metodi durante un guasto
+## I tre metodi reagiscono diversamente a un guasto
 
-### ✅ Informazioni diverse, stessa destinazione
+### ✅ Messaggi diversi portano alla stessa destinazione
 
 Dopo la caduta di B–C, i tre metodi lavorano con informazioni diverse, ma A deve arrivare alla stessa destinazione, la LAN.
 
@@ -241,7 +241,7 @@ Dopo la caduta di B–C, i tre metodi lavorano con informazioni diverse, ma A de
 
 Il routing dinamico richiede risorse: i messaggi **occupano banda** e i router devono **conservare informazioni ed eseguire calcoli**. Le rotte statiche restano utili per percorsi semplici che cambiano raramente. Il routing dinamico riduce il lavoro manuale quando la rete cresce o cambia spesso.
 
-### 🔍 Convergenza e prova interattiva
+### 🔍 La convergenza allinea le tabelle dopo un guasto
 
 La **convergenza** è il processo con cui i router aggiornano le proprie informazioni dopo un cambiamento della rete, finché le rotte sono coerenti fra loro e smettono di cambiare. Nel nostro esempio, dopo il guasto A sceglie C e B sceglie A: entrambi hanno una rotta funzionante verso la LAN.
 
