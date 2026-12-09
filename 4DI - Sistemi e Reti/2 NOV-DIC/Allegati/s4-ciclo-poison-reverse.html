@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distance Vector: il ciclo e il poison reverse</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 14px; color: #263345; background: #fffdf8; font: 16px/1.45 system-ui, sans-serif; }
+  main { max-width: 610px; margin: auto; }
+  h1 { margin: 0; font-size: 1.25rem; }
+  h2 { margin: 0 0 4px; font-size: 1rem; }
+  p { margin: 5px 0; }
+  .intro, .note { color: #48566b; font-size: .9rem; }
+  .controls, .modes { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+  button { min-height: 44px; padding: 8px 12px; border: 2px solid #687386; border-radius: 9px; color: inherit; background: #edf2fb; font: 600 1rem system-ui, sans-serif; cursor: pointer; }
+  button[aria-pressed="true"], button.primary { background: #dcefdc; border-color: #527a60; }
+  button:disabled { opacity: .55; cursor: default; }
+  :focus-visible { outline: 3px solid #325ba0; outline-offset: 3px; }
+  .map, .card { margin: 10px 0; padding: 10px 12px; border: 2px solid #d5dadc; border-radius: 12px; background: #fff; }
+  .map { max-width: 490px; margin: 10px auto; padding: 5px; }
+  .event { background: #fff4d8; border-color: #e2c681; }
+  .message { background: #edf2fb; border-color: #b8c9e6; }
+  .routes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .route { padding: 8px; border: 1px solid #c9d2d2; border-radius: 9px; background: #f9fbf8; }
+  .route strong { display: block; }
+  svg { display: block; width: 100%; height: auto; }
+  svg text { fill: #263345; font-family: system-ui, sans-serif; }
+  .link { fill: none; stroke: #658476; stroke-width: 4; stroke-linecap: round; }
+  .link.down { stroke: #a63e47; stroke-dasharray: 8 6; }
+  .router { stroke: #465368; stroke-width: 2; }
+  [hidden] { display: none !important; }
+  @media (max-width: 360px) {
+    body { padding: 10px; font-size: 15px; }
+    .routes { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Una falsa strada torna al punto di partenza</h1>
+  <p class="intro">Destinazione: LAN <strong>192.168.30.0/24</strong>, collegata a C. Scegli una sequenza e segui i passi; poi confrontala con l'altra.</p>
+  <div class="modes" role="group" aria-label="Scegli la sequenza">
+    <button id="without" type="button" aria-pressed="true">Senza protezione</button>
+    <button id="with" type="button" aria-pressed="false">Con poison reverse</button>
+  </div>
+  <div class="controls">
+    <button id="back" type="button" disabled>Indietro</button>
+    <button id="next" type="button" class="primary">Prossimo passo</button>
+    <button id="reset" type="button">Ricomincia</button>
+    <span id="count"></span>
+  </div>
+  <div class="map">
+    <svg viewBox="0 0 600 245" role="img" aria-labelledby="map-title map-desc">
+      <title id="map-title">Rete con tre router e una LAN</title>
+      <desc id="map-desc">A–B costa 1, B–C costa 2 e A–C costa 5. La LAN è collegata a C.</desc>
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#b55b25"/></marker>
+      </defs>
+      <path class="link" d="M88 136 L300 55"/>
+      <path id="bc" class="link" d="M300 55 L510 136"/>
+      <path class="link" d="M88 136 L510 136"/>
+      <path class="link" d="M510 136 L555 203"/>
+      <g text-anchor="middle" font-size="17" font-weight="600">
+        <text x="182" y="71">costo 1</text>
+        <text x="418" y="71">costo 2</text>
+        <text x="300" y="161">costo 5</text>
+      </g>
+      <g id="fault" hidden>
+        <circle cx="405" cy="96" r="15" fill="#fffdf8" stroke="#a63e47" stroke-width="2"/>
+        <path d="M399 90 L411 102 M411 90 L399 102" stroke="#a63e47" stroke-width="3"/>
+        <text x="405" y="127" text-anchor="middle" font-size="16" font-weight="700">guasto</text>
+      </g>
+      <g class="router">
+        <rect x="60" y="114" width="56" height="44" rx="12" fill="#dbeaf8"/>
+        <rect x="272" y="33" width="56" height="44" rx="12" fill="#e1edce"/>
+        <rect x="482" y="114" width="56" height="44" rx="12" fill="#eaddf4"/>
+        <rect x="526" y="184" width="62" height="38" rx="8" fill="#f3e7d0"/>
+      </g>
+      <g text-anchor="middle" font-weight="700" font-size="23">
+        <text x="88" y="144">A</text><text x="300" y="63">B</text><text x="510" y="144">C</text>
+        <text x="557" y="209" font-size="17">LAN</text>
+      </g>
+      <g id="packet-ab" hidden>
+        <path d="M121 113 Q165 72 249 57" fill="none" stroke="#b55b25" stroke-width="4" marker-end="url(#arrow)"/>
+        <circle cx="175" cy="78" r="8" fill="#b55b25"/>
+      </g>
+      <g id="packet-ba" hidden>
+        <path d="M260 86 Q202 118 130 140" fill="none" stroke="#b55b25" stroke-width="4" marker-end="url(#arrow)"/>
+        <circle cx="198" cy="115" r="8" fill="#b55b25"/>
+      </g>
+    </svg>
+  </div>
+  <p class="note">Le linee sono collegamenti; la freccia arancione è un <strong>pacchetto</strong>. Gli annunci dei router sono descritti sotto, separati dal pacchetto.</p>
+  <section class="card event" role="status" aria-live="polite" aria-atomic="true">
+    <h2 id="event-title"></h2>
+    <p id="event"></p>
+  </section>
+  <section class="card message">
+    <h2>Annunci dei router</h2>
+    <p id="announcement"></p>
+  </section>
+  <section class="card">
+    <h2>Rotte verso la LAN</h2>
+    <div class="routes">
+      <div class="route"><strong>Tabella di A</strong><span id="route-a"></span></div>
+      <div class="route"><strong>Tabella di B</strong><span id="route-b"></span></div>
+    </div>
+  </section>
+  <p class="note">C contribuisce con costo 0 verso la LAN; gli altri costi sono inventati. È un modello didattico, non una simulazione fedele di RIP. I clic non misurano il tempo reale.</p>
+  <noscript>Per usare la visualizzazione serve JavaScript. Il ciclo e la protezione sono descritti anche nella dispensa.</noscript>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const noProtection = [
+  {
+    title: '1 · La rete funziona',
+    event: 'A raggiunge la LAN passando da B: il costo è 1 + 2 = 3. B passa direttamente da C. A ha annunciato a B la propria distanza 3.',
+    announcement: 'A → B: «Da me la LAN costa 3». B conserva questo annuncio.',
+    a: 'LAN → B, costo 3', b: 'LAN → C, costo 2',
+    next: 'Interrompi B–C'
+  },
+  {
+    title: '2 · B–C si guasta',
+    event: 'B rileva il guasto e perde la rotta diretta. A non ha ancora ricevuto la notizia e continua a passare da B.',
+    announcement: 'A → B: «LAN, costo 3» è l’ultimo annuncio ricevuto, ma descrive una strada ormai superata.',
+    a: 'LAN → B, costo 3 (vecchia)', b: 'La rotta diretta non è più utilizzabile',
+    broken: true, next: 'B considera l’annuncio'
+  },
+  {
+    title: '3 · B sceglie una falsa alternativa',
+    event: 'B usa il vecchio annuncio: 1 per arrivare ad A + 3 annunciato da A = 4. B sceglie A, senza sapere che quella strada di A passa proprio da B.',
+    announcement: 'A → B: «LAN, costo 3»; l’annuncio non dice a B quale prossimo passo usa A.',
+    a: 'LAN → B, costo 3 (vecchia)', b: 'LAN → A, costo 4 (falsa)',
+    broken: true, next: 'Invia un pacchetto da A'
+  },
+  {
+    title: '4 · Il pacchetto arriva a B',
+    event: 'A consulta la propria tabella e invia il pacchetto a B. B consulta la sua e vede A come prossimo passo.',
+    announcement: 'Il vecchio annuncio di A ha contribuito alla scelta sbagliata di B.',
+    a: 'LAN → B, costo 3 (vecchia)', b: 'LAN → A, costo 4 (falsa)',
+    broken: true, packet: 'ab', next: 'Segui il pacchetto'
+  },
+  {
+    title: '5 · Il pacchetto torna ad A',
+    event: 'B rimanda il pacchetto ad A. A lo rimanderebbe a B: finché le tabelle restano così, il pacchetto gira in ciclo invece di arrivare alla LAN.',
+    announcement: 'La falsa alternativa riporta B proprio al router che dipende da lui.',
+    a: 'LAN → B, costo 3 (vecchia)', b: 'LAN → A, costo 4 (falsa)',
+    broken: true, packet: 'ba', next: null
+  }
+];
+const withProtection = [
+  {
+    title: '1 · La rete funziona',
+    event: 'A raggiunge la LAN passando da B: il costo è 3. Poiché usa B, A annuncia proprio a B che la LAN è irraggiungibile tramite A.',
+    announcement: 'A → B: «LAN irraggiungibile tramite me» (costo ∞). È poison reverse: A non offre a B una strada che passa da B.',
+    a: 'LAN → B, costo 3', b: 'LAN → C, costo 2',
+    next: 'Interrompi B–C'
+  },
+  {
+    title: '2 · B–C si guasta',
+    event: 'B rileva il guasto e perde la rotta diretta. A non ha ancora ricevuto la notizia e continua a passare da B.',
+    announcement: 'L’ultimo annuncio di A a B dice già «irraggiungibile tramite me»: era stato inviato prima del guasto.',
+    a: 'LAN → B, costo 3 (vecchia)', b: 'La rotta diretta non è più utilizzabile',
+    broken: true, next: 'B considera l’annuncio'
+  },
+  {
+    title: '3 · B non sceglie A',
+    event: 'B non usa A come alternativa: A gli ha annunciato un costo infinito. Per ora B non ha una rotta verso la LAN, quindi il ciclo A–B–A non nasce.',
+    announcement: 'A → B: «LAN irraggiungibile tramite me» (∞). Questo messaggio non significa che A non raggiungesse la LAN prima del guasto.',
+    a: 'LAN → B, costo 3 (vecchia)', b: 'Nessuna rotta utilizzabile',
+    broken: true, next: 'B avvisa A'
+  },
+  {
+    title: '4 · A trova un’altra strada',
+    event: 'B annuncia ad A che la LAN non è raggiungibile da B. A elimina la vecchia offerta e sceglie C: 5 + 0 = 5.',
+    announcement: 'B → A: «LAN irraggiungibile da me». A ora passa da C, non più da B.',
+    a: 'LAN → C, costo 5', b: 'Nessuna rotta utilizzabile',
+    broken: true, next: 'A annuncia la nuova strada'
+  },
+  {
+    title: '5 · Anche B trova una strada',
+    event: 'A ora annuncia a B il costo 5: la strada di A non passa più da B. B calcola 1 + 5 = 6 e sceglie A. Il percorso è B → A → C → LAN.',
+    announcement: 'A → B: «Da me la LAN costa 5». Ora questa è una strada valida, perché A passa da C.',
+    a: 'LAN → C, costo 5', b: 'LAN → A, costo 6',
+    broken: true, next: null
+  }
+];
+let mode = 'without';
+let index = 0;
+function render() {
+  const steps = mode === 'without' ? noProtection : withProtection;
+  const step = steps[index];
+  $('without').setAttribute('aria-pressed', String(mode === 'without'));
+  $('with').setAttribute('aria-pressed', String(mode === 'with'));
+  $('event-title').textContent = step.title;
+  $('event').textContent = step.event;
+  $('announcement').textContent = step.announcement;
+  $('route-a').textContent = step.a;
+  $('route-b').textContent = step.b;
+  $('count').textContent = `Passo ${index + 1} di ${steps.length}`;
+  $('next').textContent = step.next || 'Sequenza completata';
+  $('next').disabled = !step.next;
+  $('back').disabled = index === 0;
+  $('bc').classList.toggle('down', Boolean(step.broken));
+  $('fault').toggleAttribute('hidden', !step.broken);
+  $('packet-ab').toggleAttribute('hidden', step.packet !== 'ab');
+  $('packet-ba').toggleAttribute('hidden', step.packet !== 'ba');
+  $('map-desc').textContent = `A–B costa 1, B–C costa 2 e A–C costa 5. La LAN è collegata a C. ${step.broken ? 'B–C è guasto.' : 'Tutti i collegamenti funzionano.'} ${step.packet === 'ab' ? 'Un pacchetto va da A a B.' : step.packet === 'ba' ? 'Il pacchetto torna da B ad A.' : ''}`;
+}
+function selectMode(value) {
+  mode = value;
+  index = 0;
+  render();
+}
+$('without').addEventListener('click', () => selectMode('without'));
+$('with').addEventListener('click', () => selectMode('with'));
+$('back').addEventListener('click', () => { if (index > 0) { index--; render(); } });
+$('next').addEventListener('click', () => {
+  const steps = mode === 'without' ? noProtection : withProtection;
+  if (index < steps.length - 1) { index++; render(); }
+});
+$('reset').addEventListener('click', () => { index = 0; render(); });
+render();
+</script>
+</body>
+</html>

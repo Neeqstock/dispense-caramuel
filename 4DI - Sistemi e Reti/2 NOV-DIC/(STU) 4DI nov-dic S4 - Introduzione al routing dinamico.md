@@ -137,6 +137,10 @@ Ora i pacchetti per la LAN che partono da B seguono il percorso **B → A → C 
 
 ⚠️ **Perché abbiamo fatto l'ipotesi iniziale?** Senza questa cautela, B potrebbe dare retta al vecchio annuncio di A, «LAN con costo 3», e calcolare 1 + 3 = 4 passando da A. Ma A raggiunge la LAN proprio passando da B: i pacchetti rimbalzerebbero fra A e B senza arrivare. I protocolli reali hanno meccanismi per limitare questi problemi, ma non basta «avvisare i vicini» per garantire che tutti si aggiornino in modo corretto.
 
+<iframe src="Allegati/s4-ciclo-poison-reverse.html" title="Distance Vector: ciclo fra router e protezione poison reverse" width="100%" height="1250" style="border:0;max-width:640px" loading="lazy"></iframe>
+
+🎮 **Prova:** segui prima «Senza protezione» e osserva il pacchetto che torna ad A. Poi scegli «Con poison reverse» e confronta l'annuncio che A invia a B **prima** del guasto. [Apri la visualizzazione a pagina intera](https://neeqstock.github.io/dispense-caramuel/4DI%20-%20Sistemi%20e%20Reti/2%20NOV-DIC/Allegati/s4-ciclo-poison-reverse.html).
+
 <details>
 <summary>🃏 <b>Perché B non può fidarsi della vecchia distanza 3 annunciata da A?</b></summary>
 Perché la strada di A passava proprio da B. Se B scegliesse A, i pacchetti tornerebbero a B e formerebbero un ciclo.
@@ -147,6 +151,8 @@ Perché la strada di A passava proprio da B. Se B scegliesse A, i pacchetti torn
 **RIP** (*Routing Information Protocol*) è un protocollo Distance Vector descritto nella **RFC 1058**, un documento tecnico della IETF (*Internet Engineering Task Force*, la comunità che sviluppa gli standard di Internet). RIP usa come costo il numero di salti fra router, quindi **i nostri costi 1, 2 e 5 non sono una simulazione fedele di RIP**.
 
 Una protezione contro il ciclo appena visto si chiama **poison reverse**. Se A raggiunge la LAN passando da B, A la annuncia **a B** come irraggiungibile, invece di offrirgli la propria rotta come alternativa. A può continuare ad annunciare la rotta agli altri vicini. Il poison reverse impedisce il ciclo fra A e B descritto qui, ma **non impedisce tutti i cicli possibili in reti più grandi**. La simulazione finale usa questa regola.
+
+Nella visualizzazione qui sopra, scegli «Con poison reverse» per vedere come cambia l'annuncio di A a B e perché, dopo il guasto, B non sceglie la vecchia rotta di A.
 
 <details>
 <summary>🃏 <b>Quale falsa alternativa cerca di impedire il poison reverse?</b></summary>
@@ -280,6 +286,24 @@ Perché può viaggiare durante la convergenza, quando una tabella usa ancora inf
 [**Operazione Next Hop**](./Operazione%20Next%20Hop.html) · [Apri su GitHub Pages](https://neeqstock.github.io/dispense-caramuel/4DI%20-%20Sistemi%20e%20Reti/2%20NOV-DIC/Operazione%20Next%20Hop.html)
 
 Metti alla prova le tue scelte di instradamento: completa le rotte e verifica se i pacchetti arrivano a destinazione.
+
+## 🎮 Una rete più grande mette alla prova i due metodi
+
+Queste visualizzazioni facoltative usano la stessa rete inventata di **sei router**: la LAN da raggiungere è collegata a F. Inizia dalla rete funzionante, poi interrompi un collegamento e osserva che cosa cambia.
+
+**Distance Vector.** Ogni router confronta le distanze annunciate dai vicini. Scegli un router per vedere i suoi calcoli: il simbolo ∞ indica una strada non disponibile o non offerta a quel vicino.
+
+<iframe src="Allegati/s4-routing-rete-grande.html?metodo=distance" title="Distance Vector in una rete di sei router" width="100%" height="1550" style="border:0;max-width:760px" loading="lazy"></iframe>
+
+🎮 **Prova:** scambia i turni fino alla stabilità, poi interrompi D–E e segui le nuove distanze. [Apri Distance Vector a pagina intera](https://neeqstock.github.io/dispense-caramuel/4DI%20-%20Sistemi%20e%20Reti/2%20NOV-DIC/Allegati/s4-routing-rete-grande.html?metodo=distance).
+
+**Link State e Dijkstra.** I router diffondono gli annunci sui propri collegamenti. Quando la mappa è completa, l'**algoritmo di Dijkstra** calcola i percorsi dal router scelto: a ogni passo rende definitivo il costo provvisorio più basso e verifica se può migliorare i costi dei vicini. Alla fine puoi leggere il percorso verso F e il suo primo passo.
+
+<iframe src="Allegati/s4-routing-rete-grande.html?metodo=link" title="Link State e algoritmo di Dijkstra in una rete di sei router" width="100%" height="2100" style="border:0;max-width:760px" loading="lazy"></iframe>
+
+🎮 **Prova:** diffondi gli annunci, osserva i passi di Dijkstra dal router A e poi ripeti dopo il guasto D–E. [Apri Link State e Dijkstra a pagina intera](https://neeqstock.github.io/dispense-caramuel/4DI%20-%20Sistemi%20e%20Reti/2%20NOV-DIC/Allegati/s4-routing-rete-grande.html?metodo=link).
+
+I turni sono una semplificazione per vedere i passaggi: non rappresentano tempi reali e non sono una riproduzione completa di RIP o OSPF. Nel modello Link State il calcolo parte dopo la diffusione; un router reale può ricalcolare anche prima.
 
 ## 📚 Fonti e risorse
 
