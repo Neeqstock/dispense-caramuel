@@ -26,4 +26,4 @@ I quaderni interattivi che svolgiamo insieme in classe. Ogni quaderno contiene u
 2. In alto a destra clicca **Select Kernel** e scegli il tuo Python (se chiede `ipykernel`, accetta l'installazione).
 3. Esegui le celle dall'alto in basso con **Shift + Invio**: prima la tua cella di codice, poi la cella **Verifica**.
 4. Non modificare i file `assert_s*.py` e `assert_utils.py`: servono a verificare gli esercizi.
-5. Per lo script terminale di **S5** (il roguelike giocabile con `blessed`), installa `blessed` una sola volta con `python -m pip install blessed` ed eseguilo nel terminale integrato di VS Code.
+5. Per lo script terminale di **S5** (il roguelike giocabile con `blessed`), installa `blessed` una sola volta con `python -m pip install blessed` ed eseguilo nel terminale integrato di VS Code. Puoi usare il [set di caratteri ASCII, Unicode ed Emoji](../%28STU%29%204CI%20nov-dic%20-%20Set%20di%20caratteri%20per%20roguelike.md) per personalizzare mappa, nemici e barre vita.

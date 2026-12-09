@@ -85,6 +85,7 @@ I quaderni interattivi che svolgiamo insieme in classe (proposta 2+1: due ore co
 - [ ] [Quaderno S5 - Progettare un programma](2%20NOV-DIC/Jupyter/4CI%20nov-dic%20S5%20-%20Progettare%20un%20programma.ipynb) — Funzioni pure, casi limite e test.
 - [ ] [Esercitazione completa di ripasso](2%20NOV-DIC/Jupyter/4CI%20nov-dic%20-%20Esercitazione.ipynb) — Quaderno unico su tutto il bimestre.
 - [ ] [Prototipo roguelike con `blessed`](2%20NOV-DIC/Jupyter/roguelike_blessed.py) — Script da eseguire nel terminale di VS Code (`python roguelike_blessed.py`).
+- [Set di caratteri ASCII, Unicode ed Emoji per il roguelike](2%20NOV-DIC/%28STU%29%204CI%20nov-dic%20-%20Set%20di%20caratteri%20per%20roguelike.md) — Tabelle di simboli pronti (`@`, `#`, `█`, `·`, `🧱`, `🧙`) e dizionari Python per disegnare mappa e barre vita.
 
 ## Integrazioni
 
