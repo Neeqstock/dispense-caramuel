@@ -293,13 +293,13 @@ Queste visualizzazioni facoltative usano la stessa rete inventata di **sei route
 
 **Distance Vector.** Ogni router confronta le distanze annunciate dai vicini. Scegli un router per vedere i suoi calcoli: il simbolo ∞ indica una strada non disponibile o non offerta a quel vicino.
 
-<iframe src="Allegati/s4-routing-rete-grande.html?metodo=distance" title="Distance Vector in una rete di sei router" width="100%" height="1550" style="border:0;max-width:760px" loading="lazy"></iframe>
+<iframe src="Allegati/s4-routing-rete-grande.html?metodo=distance" title="Distance Vector in una rete di sei router" width="100%" height="1550" style="border:0;max-width:1100px" loading="lazy"></iframe>
 
 🎮 **Prova:** scambia i turni fino alla stabilità, poi interrompi D–E e segui le nuove distanze. [Apri Distance Vector a pagina intera](https://neeqstock.github.io/dispense-caramuel/4DI%20-%20Sistemi%20e%20Reti/2%20NOV-DIC/Allegati/s4-routing-rete-grande.html?metodo=distance).
 
 **Link State e Dijkstra.** I router diffondono gli annunci sui propri collegamenti. Quando la mappa è completa, l'**algoritmo di Dijkstra** calcola i percorsi dal router scelto: a ogni passo rende definitivo il costo provvisorio più basso e verifica se può migliorare i costi dei vicini. Alla fine puoi leggere il percorso verso F e il suo primo passo.
 
-<iframe src="Allegati/s4-routing-rete-grande.html?metodo=link" title="Link State e algoritmo di Dijkstra in una rete di sei router" width="100%" height="2100" style="border:0;max-width:760px" loading="lazy"></iframe>
+<iframe src="Allegati/s4-routing-rete-grande.html?metodo=link" title="Link State e algoritmo di Dijkstra in una rete di sei router" width="100%" height="2100" style="border:0;max-width:1100px" loading="lazy"></iframe>
 
 🎮 **Prova:** diffondi gli annunci, osserva i passi di Dijkstra dal router A e poi ripeti dopo il guasto D–E. [Apri Link State e Dijkstra a pagina intera](https://neeqstock.github.io/dispense-caramuel/4DI%20-%20Sistemi%20e%20Reti/2%20NOV-DIC/Allegati/s4-routing-rete-grande.html?metodo=link).
 

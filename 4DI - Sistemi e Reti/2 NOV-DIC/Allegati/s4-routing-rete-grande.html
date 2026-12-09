@@ -8,7 +8,9 @@
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   body { margin: 0; padding: 14px; background: #fffdf8; color: #263345; font: 16px/1.45 system-ui, sans-serif; }
-  main { max-width: 720px; margin: auto; }
+  main { max-width: 1100px; margin: auto; }
+  .workspace { display: grid; gap: 12px; }
+  .workspace > * { min-width: 0; }
   h1 { margin: 0 0 5px; font-size: 1.35rem; }
   h2 { margin: 0 0 6px; font-size: 1rem; }
   p { margin: 5px 0 9px; }
@@ -32,6 +34,7 @@
   .node.selected.settled rect { fill: #fff0c8; }
   svg text { fill: #263345; font-family: system-ui, sans-serif; }
   .edge-label { paint-order: stroke; stroke: #fffdf8; stroke-width: 5; stroke-linejoin: round; }
+  .message-dot { fill: #b46a18; stroke: #fffdf8; stroke-width: 2; }
   table { width: 100%; border-collapse: collapse; }
   th, td { padding: 5px 6px; text-align: left; border-bottom: 1px solid #d8dce2; }
   caption { text-align: left; font-weight: 700; margin-bottom: 4px; }
@@ -39,6 +42,11 @@
   .definitive { background: #eaf5e4; }
   details { margin: 10px 0; }
   summary { cursor: pointer; }
+  @media (min-width: 800px) {
+    .workspace { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+    #topology { max-height: 230px; }
+    .card:first-child { margin-top: 0; }
+  }
   @media (max-width: 430px) {
     body { padding: 10px; font-size: 15px; }
     th, td { padding: 4px 3px; font-size: .9em; }
@@ -49,6 +57,8 @@
 <main>
   <h1 id="title"></h1>
   <p id="intro"></p>
+  <div class="workspace">
+  <div>
   <svg id="topology" viewBox="0 0 570 300" role="img" aria-labelledby="graph-title graph-description">
     <title id="graph-title">Rete fisica di sei router</title>
     <desc id="graph-description"></desc>
@@ -58,8 +68,9 @@
     <path d="M518 150 L542 150 L542 181" fill="none" stroke="#465368" stroke-width="2"/>
     <rect x="520" y="181" width="44" height="32" rx="6" fill="#f3e7d0" stroke="#465368" stroke-width="2"/>
     <text x="542" y="202" text-anchor="middle" font-size="15" font-weight="700">LAN</text>
+    <g id="messages" aria-hidden="true"></g>
   </svg>
-  <p class="small">Questa è la rete fisica vista da noi; non è necessariamente ciò che ogni router sa già. La LAN è dietro F, con costo locale 0. I numeri sono costi inventati. Linea tratteggiata: guasto. Bordo dorato: router osservato. Nel Link State, la linea arancione mostra il percorso definitivo verso F.</p>
+  <p class="small">Rete fisica vista da noi; la LAN è dietro F. Costi inventati. Tratteggio: guasto; bordo dorato: router osservato. I pallini rappresentano gli annunci scambiati tra vicini, non i pacchetti diretti alla LAN. Nel Link State, la linea arancione mostra il percorso definitivo verso F.</p>
   <div class="controls">
     <label>Osserva il router <select id="observer"></select></label>
     <button id="reset" type="button">Ricomincia</button>
@@ -74,6 +85,8 @@
     <span id="round"></span>
   </div>
   <div id="feedback" class="card notice" role="status" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <div>
   <section id="dv-section">
     <div class="card">
       <table>
@@ -88,10 +101,6 @@
     </div>
   </section>
   <section id="ls-section" hidden>
-    <div class="card knowledge">
-      <h2 id="ls-detail-title"></h2>
-      <p id="ls-detail"></p>
-    </div>
     <div class="card">
       <h2>Calcolo di Dijkstra</h2>
       <p>Il router parte da sé con costo 0. A ogni passo rende definitivo il costo provvisorio più basso e controlla se passando da quel router può migliorare i costi dei suoi vicini.</p>
@@ -107,7 +116,13 @@
       </table>
       <p id="dijkstra-path"></p>
     </div>
+    <div class="card knowledge">
+      <h2 id="ls-detail-title"></h2>
+      <p id="ls-detail"></p>
+    </div>
   </section>
+  </div>
+  </div>
   <details>
     <summary>Come funziona questo modello</summary>
     <p id="model"></p>
@@ -139,6 +154,8 @@ const neighbors = (node, edges) => edges.filter(edge => edge.a === node || edge.
   .sort((a, b) => a.node.localeCompare(b.node));
 let state;
 let calc = null;
+let animationFrame = null;
+let animating = false;
 
 function svgElement(name, attrs, text) {
   const element = document.createElementNS('http://www.w3.org/2000/svg', name);
@@ -174,6 +191,10 @@ function adjacency(node) {
 }
 function makeRoute(cost = Infinity, next = null) { return {cost, next}; }
 function reset() {
+  if (animationFrame !== null) cancelAnimationFrame(animationFrame);
+  animationFrame = null;
+  animating = false;
+  $('messages').replaceChildren();
   state = {failed:null, round:0, stable:false, changed:[], offers:null};
   if (mode === 'distance') {
     state.routes = Object.fromEntries(NODES.map(node => [node, makeRoute(node === DESTINATION ? 0 : Infinity)]));
@@ -261,6 +282,44 @@ function lsStep() {
     : `Annunci nuovi o aggiornati ricevuti da: ${state.changed.join(', ')}. Ogni router li potrà inoltrare nel turno successivo.`;
   if (state.stable) resetDijkstra();
 }
+function completeRound() {
+  animationFrame = null;
+  animating = false;
+  $('messages').replaceChildren();
+  if (mode === 'distance') dvStep();
+  else lsStep();
+  render();
+}
+function startRound() {
+  if (state.stable || animating) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    completeRound();
+    return;
+  }
+  animating = true;
+  const dots = activeEdges().flatMap(edge => [[edge.a, edge.b], [edge.b, edge.a]]).map(([from, to]) => {
+    const circle = svgElement('circle', {r:6, class:'message-dot'});
+    $('messages').append(circle);
+    return {from:POINTS[from], to:POINTS[to], circle};
+  });
+  render();
+  let started;
+  function move(timestamp) {
+    if (started === undefined) started = timestamp;
+    const progress = Math.min((timestamp - started) / 1400, 1);
+    for (const {from, to, circle} of dots) {
+      const dx = to[0] - from[0];
+      const dy = to[1] - from[1];
+      const length = Math.hypot(dx, dy);
+      const position = .15 + progress * .7;
+      circle.setAttribute('cx', from[0] + dx * position - dy / length * 4);
+      circle.setAttribute('cy', from[1] + dy * position + dx / length * 4);
+    }
+    if (progress < 1) animationFrame = requestAnimationFrame(move);
+    else completeRound();
+  }
+  animationFrame = requestAnimationFrame(move);
+}
 function knownEdges(node) {
   const database = state.maps[node];
   return EDGES.filter(edge => database[edge.a]?.links[edge.b] === edge.cost &&
@@ -323,13 +382,16 @@ function makeRow(values, className = '') {
 }
 function render() {
   const observed = $('observer').value;
-  $('feedback').textContent = state.feedback;
+  $('feedback').textContent = animating
+    ? 'Gli annunci viaggiano tra i vicini. Le tabelle si aggiornano quando arrivano.'
+    : state.feedback;
   $('round').textContent = `Turno ${state.round}${state.stable ? ' · stabile' : ''}`;
-  $('step').textContent = state.stable ? 'Diffusione completata' :
+  $('step').textContent = animating ? 'Annunci in viaggio…' : state.stable ? 'Diffusione completata' :
     mode === 'distance' ? 'Scambia un turno di distanze' : 'Diffondi un turno di annunci';
-  $('step').disabled = state.stable;
-  $('cut').disabled = !state.stable || Boolean(state.failed);
-  $('failure').disabled = !state.stable || Boolean(state.failed);
+  $('step').disabled = state.stable || animating;
+  $('observer').disabled = animating;
+  $('cut').disabled = !state.stable || Boolean(state.failed) || animating;
+  $('failure').disabled = !state.stable || Boolean(state.failed) || animating;
   $('cut-help').textContent = state.failed ? 'Per provare un altro guasto, scegli «Ricomincia».' :
     state.stable ? 'Ora puoi interrompere un collegamento e osservare gli aggiornamenti.' :
       'Prima attendi che la rete sia stabile, scambiando i turni.';
@@ -394,7 +456,7 @@ $('model').textContent = mode === 'distance'
   : 'Ogni turno ogni router condivide con i vicini gli annunci più recenti che conosce. Gli annunci hanno un numero di versione e descrivono i collegamenti di chi li ha originati. Dopo un guasto gli estremi incrementano la versione. Per semplicità, qui Dijkstra parte quando la diffusione è terminata; nella realtà un router può ricalcolare anche prima.';
 $('reset').addEventListener('click', reset);
 $('cut').addEventListener('click', cut);
-$('step').addEventListener('click', () => { if (!state.stable) { mode === 'distance' ? dvStep() : lsStep(); render(); } });
+$('step').addEventListener('click', startRound);
 $('observer').addEventListener('change', () => { if (mode === 'link' && state.stable) resetDijkstra(); render(); });
 $('dijkstra-step').addEventListener('click', dijkstraStep);
 $('dijkstra-reset').addEventListener('click', () => { if (state.stable) { resetDijkstra(); render(); } });
