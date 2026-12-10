@@ -12,6 +12,8 @@ Dispense di informatica prodotte durante il mio periodo di insegnamento al Caram
 Ogni indice raccoglie le dispense e gli esercizi per bimestre.
 Sul [sito delle dispense](https://neeqstock.github.io/dispense-caramuel/) puoi usare anche le interazioni direttamente nelle pagine.
 
+Nelle dispense studenti, il pulsante **🧠 Mappa mentale** apre una mappa interattiva dei titoli: seleziona un titolo per leggere la sezione, anche quando contiene sottosezioni. Puoi usare l'elenco dei titoli per navigare con la tastiera e tornare alla lettura normale in qualsiasi momento. La mappa carica la libreria open source [Markmap](https://markmap.js.org/) da jsDelivr e richiede JavaScript e una connessione; se non è disponibile, la dispensa resta leggibile. Questa funzione è disponibile sul sito GitHub Pages, non nella visualizzazione dei file su GitHub o in Obsidian.
+
 ## Come usare questo repository
 
 1. Cerca la tua classe.
