@@ -13,11 +13,22 @@
 }
 
 .mindmap-view {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: auto;
+  overscroll-behavior: contain;
   padding: 1rem;
-  border: 2px solid #9faab2;
-  border-radius: 18px;
   background: #fffdf6;
   color: #24292f;
+}
+
+.mindmap-stage {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 2rem);
+  height: calc(100dvh - 2rem);
+  min-height: 400px;
 }
 
 .mindmap-switch button,
@@ -47,9 +58,9 @@
 
 .mindmap-canvas {
   display: block;
+  flex: 1 0 280px;
   width: 100%;
-  height: min(65vh, 650px);
-  min-height: 320px;
+  min-height: 280px;
   border: 1px solid #c5d0cf;
   border-radius: 12px;
   background: #fff;
@@ -58,6 +69,7 @@
 
 .mindmap-help {
   font-size: .95em;
+  margin: 0 0 .75rem;
 }
 
 .mindmap-outline,
@@ -92,4 +104,8 @@
 .mindmap-content img,
 .mindmap-content iframe {
   max-width: 100%;
+}
+
+.mindmap-original {
+  margin-top: 1rem;
 }

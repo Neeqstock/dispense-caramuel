@@ -101,14 +101,16 @@
     view.className = 'mindmap-view';
     view.hidden = true;
     view.innerHTML = `
-      <p class="mindmap-help">Sposta la mappa trascinandola, usa i pulsanti per lo zoom e il pallino per aprire i rami. Seleziona un titolo per leggere la sezione.</p>
-      <div class="mindmap-toolbar" aria-label="Controlli della mappa"></div>
-      <svg class="mindmap-canvas" role="img" aria-label="Mappa mentale della dispensa"></svg>
+      <div class="mindmap-stage">
+        <p class="mindmap-help">Sposta la mappa trascinandola, usa i pulsanti per lo zoom e il pallino per aprire i rami. Seleziona un titolo per leggere la sezione.</p>
+        <div class="mindmap-toolbar" aria-label="Controlli della mappa"></div>
+        <svg class="mindmap-canvas" role="img" aria-label="Mappa mentale della dispensa"></svg>
+      </div>
       <details class="mindmap-outline"><summary>📋 Naviga i titoli con la tastiera</summary><div></div></details>
       <section class="mindmap-reader" hidden aria-labelledby="mindmap-reader-title">
         <h2 id="mindmap-reader-title"></h2>
-        <button type="button" class="mindmap-original">Vai a questa sezione nella dispensa</button>
         <div class="mindmap-content"></div>
+        <button type="button" class="mindmap-original">Vai a questa sezione nella dispensa</button>
       </section>`;
     control.after(view);
 
@@ -126,6 +128,7 @@
     function showText(heading) {
       source.forEach(element => element.classList.remove('mindmap-source-hidden'));
       view.hidden = true;
+      control.prepend(switchButton);
       switchButton.textContent = '🧠 Mappa mentale';
       switchButton.setAttribute('aria-expanded', 'false');
       if (heading) {
@@ -267,10 +270,16 @@
       }
       source.forEach(element => element.classList.add('mindmap-source-hidden'));
       view.hidden = false;
+      toolbar.prepend(switchButton);
       switchButton.textContent = '📖 Torna alla dispensa';
       switchButton.setAttribute('aria-expanded', 'true');
       status.textContent = '';
+      view.scrollTop = 0;
       map.fit();
+    });
+
+    window.addEventListener('resize', () => {
+      if (map && !view.hidden) map.fit();
     });
   }
 
