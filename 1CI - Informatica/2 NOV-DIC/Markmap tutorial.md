@@ -1,5 +1,11 @@
 # Markmap: tutorial
 
+## Che cos'è Markdown e dove lo troviamo
+
+**Markdown** è un modo semplice di formattare un testo usando pochi simboli: per esempio `# Titolo` crea un titolo e `**importante**` scrive **importante** in grassetto. Il testo resta leggibile anche senza un programma speciale e si può salvare in un file `.md`.
+
+Lo troviamo, per esempio, nei file README dei progetti su **GitHub** e negli appunti di **Obsidian**. Per provarlo senza creare una mappa, apri [StackEdit](https://stackedit.io/): scrivi in Markdown e osserva l'anteprima del testo formattato.
+
 Con Markmap scrivi un elenco di testo e ottieni una mappa mentale. Non devi installare niente né registrarti.
 
 Sul sito, sotto gli esempi completi, trovi anche le mappe interattive: puoi spostarle, ingrandirle e aprire i rami. Il testo resta copiabile anche se le mappe non si caricano.
@@ -9,8 +15,6 @@ Sul sito, sotto gli esempi completi, trovi anche le mappe interattive: puoi spos
 1. Apri il browser e vai su [markmap.js.org/editor](https://markmap.js.org/editor).
 2. Scrivi (o incolla) il testo nell'area di scrittura.
 3. Guarda la mappa: si aggiorna mentre scrivi.
-
-Il linguaggio che userai si chiama **Markdown**: è testo normale con qualche simbolo per indicare titoli, elenchi e grassetto.
 
 ## La prima mappa
 
