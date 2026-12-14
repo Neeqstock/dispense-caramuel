@@ -1,0 +1,18 @@
+.markmap-tutorial-example {
+  margin: 1rem 0 2rem;
+}
+
+.markmap-tutorial-example markmap-view {
+  display: block;
+  width: 100%;
+  height: 420px;
+  border: 1px solid #bdc9c7;
+  border-radius: 12px;
+  --mm-bg: #fffdf6;
+}
+
+@media (max-width: 600px) {
+  .markmap-tutorial-example markmap-view {
+    height: 340px;
+  }
+}

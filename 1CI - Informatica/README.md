@@ -48,6 +48,10 @@ Seguiamo il **kernel** mentre gestisce CPU, RAM, periferiche (tramite i driver) 
 
 - [Eserciziario](2%20NOV-DIC/%28STU%29%201CI%20nov-dic%20-%20Eserciziario.md) — Cinque parti, ognuna con un caso reale: esercizi svolti passo per passo e esercizi da provare, con la soluzione nelle flashcard.
 
+### 🧭 Educazione civica
+
+- [Tutorial Markmap e Markdown](2%20NOV-DIC/Markmap%20tutorial.md) — Per il lavoro di educazione civica: impara a scrivere in Markdown e a creare mappe mentali con Markmap, con esempi da copiare e mappe interattive.
+
 ## Integrazioni e curiosità
 
 - [Terminologia base dell'informatica](Integrazioni%20e%20Curiosit%C3%A0/Approfondimenti%20didattici/Terminologia%20base%20dell%27informatica.md)
