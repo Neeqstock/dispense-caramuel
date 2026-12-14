@@ -4,7 +4,11 @@
 
 **Markdown** è un modo semplice di formattare un testo usando pochi simboli: per esempio `# Titolo` crea un titolo e `**importante**` scrive **importante** in grassetto. Il testo resta leggibile anche senza un programma speciale e si può salvare in un file `.md`.
 
-Lo troviamo, per esempio, nei file README dei progetti su **GitHub** e negli appunti di **Obsidian**. Per provarlo senza creare una mappa, apri [StackEdit](https://stackedit.io/): scrivi in Markdown e osserva l'anteprima del testo formattato.
+Lo troviamo, per esempio, nei file README dei progetti su **GitHub** e negli appunti di **Obsidian**. Anche chat come **WhatsApp** e **Telegram** usano alcune convenzioni simili a Markdown per formattare i messaggi, ma ne supportano solo una parte e con regole che possono essere diverse.
+
+Molti assistenti basati sull'**intelligenza artificiale** usano Markdown nelle risposte: l'interfaccia lo trasforma in titoli, elenchi, grassetto e blocchi di codice.
+
+Per provarlo senza creare una mappa, apri [StackEdit](https://stackedit.io/): scrivi in Markdown e osserva l'anteprima del testo formattato.
 
 Con Markmap scrivi un elenco di testo e ottieni una mappa mentale. Non devi installare niente né registrarti.
 
