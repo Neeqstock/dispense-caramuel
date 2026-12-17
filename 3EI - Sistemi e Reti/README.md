@@ -68,7 +68,7 @@ Con **host, guest e hypervisor** vediamo come una macchina virtuale condivide CP
 - [ ] [S2 - Dall'accensione al sistema operativo](2%20NOV-DIC/%28STU%29%203EI%20nov-dic%20S2%20-%20Dall%27accensione%20al%20sistema%20operativo.md) — Sequenza di boot, BIOS/UEFI, MBR e GPT, partizione EFI, ordine di avvio, live USB e dual boot con Linux.
 - [ ] [S3 - Virtualizzazione](2%20NOV-DIC/%28STU%29%203EI%20nov-dic%20S3%20-%20Virtualizzazione.md) — Host, guest, hypervisor, condivisione e isolamento delle risorse, confronto con il dual boot.
 - [ ] [S4 - Pipelining, parallelismo e set di istruzioni](2%20NOV-DIC/%28STU%29%203EI%20nov-dic%20S4%20-%20Pipelining%2C%20parallelismo%20e%20set%20di%20istruzioni.md) — CISC/RISC e legame col parallelismo, pipeline a cinque stadi e hazard, basi di parallelismo, GIL e `concurrent.futures` in Python.
-- [ ] [S5 - Ripasso e collegamenti](2%20NOV-DIC/%28STU%29%203EI%20nov-dic%20S5%20-%20Ripasso%20e%20collegamenti.md) — Riepilogo del bimestre, tre strade per Linux a confronto, esercizi graduati e mazzo misto di flashcard.
+- [ ] [S5 - Ripasso e collegamenti](2%20NOV-DIC/%28STU%29%203EI%20nov-dic%20S5%20-%20Ripasso%20e%20collegamenti.md) — Riepilogo del bimestre, tre strade per Linux a confronto, esercizi graduati e quattro mazzi di flashcard separati per dispensa (S1–S4).
 - **S6 - Verifica** — Verifica di teoria e recupero.
 
 ### ✏️ Esercizi e simulazioni

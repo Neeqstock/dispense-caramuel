@@ -140,12 +140,14 @@ Conviene parallelizzare con <code>ThreadPoolExecutor</code> lo <b>scaricamento d
 </details>
 
 <a id="mazzo-misto-finale"></a>
-## Mazzo misto finale per ripassare tutto il bimestre
+<a id="flashcard-per-dispensa"></a>
+## Flashcard divise per dispensa
 
-*Le domande qui sotto mescolano apposta S1, S2, S3 e S4: rispondi a voce prima di aprire.*
+Le 40 carte sono raccolte in quattro mazzi separati. Apri il gruppo della dispensa che stai ripassando; ogni risposta resta nascosta finché non apri la carta.
 
-<a id="giro-veloce-basi"></a>
-### ✅ Giro veloce sulle basi delle quattro unità
+### 💾 S1 · Memorie di massa
+
+Dispensa: [S1 - Memorie di massa](./%28STU%29%203EI%20nov-dic%20S1%20-%20Memorie%20di%20massa.md)
 
 <details>
 <summary>🃏 <b>1. Che differenza c'è fra memoria volatile e memoria persistente?</b></summary>
@@ -153,201 +155,210 @@ La volatile (es. RAM) si svuota quando manca la corrente; la persistente (SSD, H
 </details>
 
 <details>
-<summary>🃏 <b>2. Che cos'è il firmware e dove risiede?</b></summary>
-Il primo programma che parte all'accensione, salvato in una memoria non volatile sulla scheda madre.
-</details>
-
-<details>
-<summary>🃏 <b>3. Chi è l'hypervisor?</b></summary>
-Il software che crea le macchine virtuali e distribuisce loro CPU, RAM e disco dell'host.
-</details>
-
-<details>
-<summary>🃏 <b>4. Che cos'è la latenza in una pipeline?</b></summary>
-Il tempo che passa dall'inizio alla fine di una singola istruzione; la pipeline non la riduce.
-</details>
-
-<details>
-<summary>🃏 <b>5. Perché su un SSD non si fa la deframmentazione?</b></summary>
+<summary>🃏 <b>2. Perché su un SSD non si fa la deframmentazione?</b></summary>
 Perché non ha testine mobili (nessun guadagno di tempo) e le scritture inutili consumano le celle flash.
 </details>
 
 <details>
-<summary>🃏 <b>6. Qual è il limite massimo di capacità di uno schema MBR?</b></summary>
-Circa 2 TB (e al massimo 4 partizioni primarie).
-</details>
-
-<details>
-<summary>🃏 <b>7. Che differenza c'è fra concorrenza e parallelismo?</b></summary>
-La concorrenza alterna più lavori su una risorsa; il parallelismo li esegue nello stesso istante su più unità di calcolo.
-</details>
-
-<details>
-<summary>🃏 <b>8. Che cosa fa il comando TRIM?</b></summary>
+<summary>🃏 <b>3. Che cosa fa il comando TRIM?</b></summary>
 Avvisa il controllore dell'SSD quali blocchi sono stati cancellati dal sistema operativo, così può prepararli per future scritture.
 </details>
 
 <details>
-<summary>🃏 <b>9. Che cos'è una live USB?</b></summary>
-Una chiavetta avviabile che esegue Linux in RAM senza modificare il disco interno del PC.
-</details>
-
-<details>
-<summary>🃏 <b>10. Che cos'è un guest?</b></summary>
-La macchina virtuale con dentro il proprio sistema operativo, ospitata da un host.
-</details>
-
-<details>
-<summary>🃏 <b>11. Quali sono i cinque stadi della pipeline classica?</b></summary>
-IF (prelievo), ID (decodifica), EX (esecuzione), MEM (accesso memoria), WB (scrittura risultato).
-</details>
-
-<details>
-<summary>🃏 <b>12. Che cos'è il GIL in Python?</b></summary>
-Il lucchetto globale che in CPython permette a un solo thread alla volta di eseguire codice Python nello stesso processo.
-</details>
-
-<details>
-<summary>🃏 <b>13. A che cosa serve la partizione EFI (ESP)?</b></summary>
-Contiene i bootloader dei sistemi operativi installati in modalità UEFI.
-</details>
-
-<details>
-<summary>🃏 <b>14. Che cosa controlla il POST all'accensione?</b></summary>
-Verifica che i componenti essenziali (CPU, RAM, periferiche di base) rispondano correttamente prima di caricare il bootloader.
-</details>
-
-<details>
-<summary>🃏 <b>15. Che differenza c'è fra formato e interfaccia di un disco?</b></summary>
+<summary>🃏 <b>4. Che differenza c'è fra formato e interfaccia di un disco?</b></summary>
 Il formato è la forma fisica (es. M.2, 2,5"), l'interfaccia è il collegamento e protocollo di comunicazione (es. SATA, PCIe/NVMe).
 </details>
 
 <details>
-<summary>🃏 <b>16. Perché una macchina virtuale non può essere più veloce del PC host?</b></summary>
-Perché usa una fetta delle risorse fisiche dell'host e passa attraverso l'hypervisor.
-</details>
-
-<details>
-<summary>🃏 <b>17. Che cos'è GRUB?</b></summary>
-Il bootloader usato da molte distribuzioni Linux che permette di scegliere quale sistema avviare in dual boot.
-</details>
-
-<details>
-<summary>🃏 <b>18. Che cos'è un core fisico rispetto a un thread?</b></summary>
-Il core è l'unità di calcolo hardware nella CPU; il thread è un flusso di esecuzione software dentro un programma.
-</details>
-
-<a id="giro-misto-tutto-il-bimestre"></a>
-### 🔍 Giro misto su dettagli, casi pratici e collegamenti
-
-<details>
-<summary>🃏 <b>19. Perché un SSD da 512 GB viene mostrato come circa 477 GB dal sistema operativo?</b></summary>
+<summary>🃏 <b>5. Perché un SSD da 512 GB viene mostrato come circa 477 GB dal sistema operativo?</b></summary>
 Perché i produttori usano multipli di 1000 (GB) e il sistema operativo conta spesso in multipli di 1024 (GiB).
 </details>
 
 <details>
-<summary>🃏 <b>20. Che differenza c'è fra un settore danneggiato fisico e uno logico?</b></summary>
+<summary>🃏 <b>6. Che differenza c'è fra un settore danneggiato fisico e uno logico?</b></summary>
 Quello fisico è un danno permanente del supporto (spesso sostituito con un settore riallocato); quello logico è una corruzione dei dati recuperabile riscrivendo il settore.
 </details>
 
 <details>
-<summary>🃏 <b>21. Perché SMART non sostituisce il backup?</b></summary>
+<summary>🃏 <b>7. Perché SMART non sostituisce il backup?</b></summary>
 Perché molti dischi si guastano all'improvviso senza che i contatori SMART abbiano segnalato errori in anticipo.
 </details>
 
 <details>
-<summary>🃏 <b>22. Perché la lunghezza fissa delle istruzioni RISC aiuta la pipeline?</b></summary>
-Perché la CPU sa subito dove inizia l'istruzione successiva prima ancora di finire la decodifica della prima.
+<summary>🃏 <b>8. Perché cancellare un file non lo fa sparire subito dal disco?</b></summary>
+Perché il file system toglie la voce dal catalogo, ma i dati possono restare finché non vengono sovrascritti. Su SSD, TRIM segnala i blocchi non più usati: il controllore può recuperarli in seguito, quindi il recupero dei dati diventa meno affidabile.
 </details>
 
 <details>
-<summary>🃏 <b>23. Quanti cicli servono a 5 istruzioni su 5 stadi nel modello ideale?</b></summary>
-9 cicli: 5 + (5 - 1) = 9 (contro 25 senza pipeline).
+<summary>🃏 <b>9. Richiamo da ottobre: perché un programma su disco viene copiato in RAM prima di partire?</b></summary>
+Perché la CPU preleva le istruzioni dalla RAM, che è ordini di grandezza più veloce della memoria di massa.
+</details>
+
+### 🚀 S2 · Dall'accensione al sistema operativo
+
+Dispensa: [S2 - Dall'accensione al sistema operativo](./%28STU%29%203EI%20nov-dic%20S2%20-%20Dall%27accensione%20al%20sistema%20operativo.md)
+
+<details>
+<summary>🃏 <b>1. Che cos'è il firmware e dove risiede?</b></summary>
+Il primo programma che parte all'accensione, salvato in una memoria non volatile sulla scheda madre.
 </details>
 
 <details>
-<summary>🃏 <b>24. Che differenza c'è fra hazard di dati e hazard di controllo?</b></summary>
-Quello di dati nasce quando un'istruzione aspetta un risultato non ancora pronto; quello di controllo nasce da un salto che rende incerta l'istruzione successiva.
+<summary>🃏 <b>2. Qual è il limite massimo di capacità di uno schema MBR?</b></summary>
+Circa 2 TB (e al massimo 4 partizioni primarie).
 </details>
 
 <details>
-<summary>🃏 <b>25. Che cos'è il forwarding nella pipeline?</b></summary>
-Il passaggio diretto di un risultato appena calcolato allo stadio che lo aspetta, senza attendere la scrittura nel registro.
+<summary>🃏 <b>3. Che cos'è una live USB?</b></summary>
+Una chiavetta avviabile che permette di provare Linux senza installarlo. Il sistema può lavorare in RAM, ma il disco interno resta accessibile e può essere modificato se si sceglie di farlo.
 </details>
 
 <details>
-<summary>🃏 <b>26. Quando usi ThreadPoolExecutor e quando ProcessPoolExecutor in Python?</b></summary>
-ThreadPoolExecutor per attese di rete o disco (I/O-bound); ProcessPoolExecutor per calcoli pesanti su più core (CPU-bound, aggira il GIL).
+<summary>🃏 <b>4. A che cosa serve la partizione EFI (ESP)?</b></summary>
+Contiene i bootloader dei sistemi operativi installati in modalità UEFI.
 </details>
 
 <details>
-<summary>🃏 <b>27. Che cosa dice in parole semplici la legge di Amdahl?</b></summary>
-Che la parte sequenziale di un programma limita il guadagno massimo ottenibile aggiungendo altri core.
+<summary>🃏 <b>5. Che cosa controlla il POST all'accensione?</b></summary>
+Verifica che i componenti essenziali (CPU, RAM, periferiche di base) rispondano correttamente prima di caricare il bootloader.
 </details>
 
 <details>
-<summary>🃏 <b>28. Che cos'è una race condition?</b></summary>
-Un errore che nasce quando due thread leggono e modificano lo stesso dato condiviso nello stesso momento senza un lock.
+<summary>🃏 <b>6. Che cos'è GRUB?</b></summary>
+Il bootloader usato da molte distribuzioni Linux che permette di scegliere quale sistema avviare in dual boot.
 </details>
 
 <details>
-<summary>🃏 <b>29. Come entra il dual boot nella partizione EFI?</b></summary>
+<summary>🃏 <b>7. Come entra il dual boot nella partizione EFI?</b></summary>
 Linux non crea una seconda partizione EFI: aggiunge il file di GRUB dentro la stessa partizione EFI già usata da Windows.
 </details>
 
 <details>
-<summary>🃏 <b>30. Che differenza c'è fra hypervisor di tipo 1 e di tipo 2?</b></summary>
-Il tipo 1 gira direttamente sull'hardware (data center); il tipo 2 è un programma sopra il sistema operativo dell'host (PC di casa).
-</details>
-
-<details>
-<summary>🃏 <b>31. Come è rappresentato il disco di una VM sull'host?</b></summary>
-È un normale file (es. `.vdi`) salvato dentro una cartella del disco dell'host.
-</details>
-
-<details>
-<summary>🃏 <b>32. Che cosa succede se tutte le VM accese chiedono più RAM di quella fisica dell'host?</b></summary>
-L'hypervisor rifiuta l'avvio della nuova VM oppure usa il disco come riserva e tutto rallenta drasticamente.
-</details>
-
-<details>
-<summary>🃏 <b>33. Perché cancellare un file non lo fa sparire subito dal disco?</b></summary>
-Perché il file system toglie solo la voce dal catalogo; i byte restano finché non vengono sovrascritti (o azzerati da TRIM su SSD).
-</details>
-
-<details>
-<summary>🃏 <b>34. Perché il tempo di CPU per un programma RISC può essere ottimo anche se usa più istruzioni di un CISC?</b></summary>
-Perché istruzioni più semplici permettono pipeline più scorrevoli, decodificatori meno complessi e meno stalli.
-</details>
-
-<details>
-<summary>🃏 <b>35. Che differenza c'è fra partizione e file system?</b></summary>
+<summary>🃏 <b>8. Che differenza c'è fra partizione e file system?</b></summary>
 La partizione è una divisione logica del disco; il file system è l'organizzazione di file e cartelle dentro quella partizione.
 </details>
 
 <details>
-<summary>🃏 <b>36. Perché «Arresta il sistema» con Avvio rapido su Windows può dare fastidio in dual boot?</b></summary>
+<summary>🃏 <b>9. Perché «Arresta il sistema» con Avvio rapido su Windows può dare fastidio in dual boot?</b></summary>
 Perché Windows non chiude del tutto il file system ma salva lo stato del kernel su disco, lasciando la partizione bloccata per Linux.
 </details>
 
 <details>
-<summary>🃏 <b>37. Qual è il rischio principale del dual boot rispetto a una macchina virtuale?</b></summary>
+<summary>🃏 <b>10. Qual è il rischio principale del dual boot rispetto a una macchina virtuale?</b></summary>
 Un errore nel ridimensionare o scegliere le partizioni può cancellare Windows e i dati; nella VM il disco è solo un file isolato.
 </details>
 
 <details>
-<summary>🃏 <b>38. Che cos'è il parallelismo sui dati rispetto al parallelismo sui compiti?</b></summary>
-Sui dati: stessa operazione applicata a dati diversi su più core; sui compiti: operazioni diverse eseguite in contemporanea su più core.
-</details>
-
-<details>
-<summary>🃏 <b>39. Richiamo da ottobre: perché un programma su disco viene copiato in RAM prima di partire?</b></summary>
-Perché la CPU preleva le istruzioni dalla RAM, che è ordini di grandezza più veloce della memoria di massa.
-</details>
-
-<details>
-<summary>🃏 <b>40. Che cosa significano le sigle CSM e Secure Boot nel setup UEFI?</b></summary>
+<summary>🃏 <b>11. Che cosa significano le sigle CSM e Secure Boot nel setup UEFI?</b></summary>
 Secure Boot controlla la firma digitale del bootloader all'avvio; CSM attiva la modalità di compatibilità per vecchi sistemi BIOS/MBR.
+</details>
+
+### 🖥️ S3 · Virtualizzazione
+
+Dispensa: [S3 - Virtualizzazione](./%28STU%29%203EI%20nov-dic%20S3%20-%20Virtualizzazione.md)
+
+<details>
+<summary>🃏 <b>1. Chi è l'hypervisor?</b></summary>
+Il software che crea le macchine virtuali e distribuisce loro CPU, RAM e disco dell'host.
+</details>
+
+<details>
+<summary>🃏 <b>2. Che cos'è un guest?</b></summary>
+La macchina virtuale con dentro il proprio sistema operativo, ospitata da un host.
+</details>
+
+<details>
+<summary>🃏 <b>3. Perché una macchina virtuale non crea risorse fisiche aggiuntive per il PC host?</b></summary>
+Perché usa CPU, RAM e disco già presenti nell'host e li gestisce tramite l'hypervisor. Può risultare rapida in alcuni compiti, ma non aggiunge risorse hardware.
+</details>
+
+<details>
+<summary>🃏 <b>4. Che differenza c'è fra hypervisor di tipo 1 e di tipo 2?</b></summary>
+Il tipo 1 gira direttamente sull'hardware (data center); il tipo 2 è un programma sopra il sistema operativo dell'host (PC di casa).
+</details>
+
+<details>
+<summary>🃏 <b>5. Come è rappresentato il disco di una VM sull'host?</b></summary>
+È un normale file (es. `.vdi`) salvato dentro una cartella del disco dell'host.
+</details>
+
+<details>
+<summary>🃏 <b>6. Che cosa succede se tutte le VM accese chiedono più RAM di quella fisica dell'host?</b></summary>
+L'hypervisor rifiuta l'avvio della nuova VM oppure usa il disco come riserva e tutto rallenta drasticamente.
+</details>
+
+### 🏭 S4 · Pipelining, parallelismo e set di istruzioni
+
+Dispensa: [S4 - Pipelining, parallelismo e set di istruzioni](./%28STU%29%203EI%20nov-dic%20S4%20-%20Pipelining%2C%20parallelismo%20e%20set%20di%20istruzioni.md)
+
+<details>
+<summary>🃏 <b>1. Che cos'è la latenza in una pipeline?</b></summary>
+Il tempo che passa dall'inizio alla fine di una singola istruzione; la pipeline non la riduce.
+</details>
+
+<details>
+<summary>🃏 <b>2. Che differenza c'è fra concorrenza e parallelismo?</b></summary>
+La concorrenza alterna più lavori su una risorsa; il parallelismo li esegue nello stesso istante su più unità di calcolo.
+</details>
+
+<details>
+<summary>🃏 <b>3. Quali sono i cinque stadi della pipeline classica?</b></summary>
+IF (prelievo), ID (decodifica), EX (esecuzione), MEM (accesso memoria), WB (scrittura risultato).
+</details>
+
+<details>
+<summary>🃏 <b>4. Che cos'è il GIL in Python?</b></summary>
+Nelle build standard di CPython con GIL attivo, è il lucchetto globale che permette a un solo thread alla volta di eseguire codice Python nello stesso processo.
+</details>
+
+<details>
+<summary>🃏 <b>5. Che cos'è un core fisico rispetto a un thread?</b></summary>
+Il core è l'unità di calcolo hardware nella CPU; il thread è un flusso di esecuzione software dentro un programma.
+</details>
+
+<details>
+<summary>🃏 <b>6. Perché la lunghezza fissa delle istruzioni RISC aiuta la pipeline?</b></summary>
+Perché la CPU sa subito dove inizia l'istruzione successiva prima ancora di finire la decodifica della prima.
+</details>
+
+<details>
+<summary>🃏 <b>7. Quanti cicli servono a 5 istruzioni su 5 stadi nel modello ideale?</b></summary>
+9 cicli: 5 + (5 - 1) = 9 (contro 25 senza pipeline).
+</details>
+
+<details>
+<summary>🃏 <b>8. Che differenza c'è fra hazard di dati e hazard di controllo?</b></summary>
+Quello di dati nasce quando un'istruzione aspetta un risultato non ancora pronto; quello di controllo nasce da un salto che rende incerta l'istruzione successiva.
+</details>
+
+<details>
+<summary>🃏 <b>9. Che cos'è il forwarding nella pipeline?</b></summary>
+Il passaggio diretto di un risultato appena calcolato allo stadio che lo aspetta, senza attendere la scrittura nel registro.
+</details>
+
+<details>
+<summary>🃏 <b>10. Quando usi ThreadPoolExecutor e quando ProcessPoolExecutor in Python?</b></summary>
+ThreadPoolExecutor per attese di rete o disco (I/O-bound); ProcessPoolExecutor per calcoli pesanti su più core (CPU-bound, aggira il GIL).
+</details>
+
+<details>
+<summary>🃏 <b>11. Che cosa dice in parole semplici la legge di Amdahl?</b></summary>
+Che la parte sequenziale di un programma limita il guadagno massimo ottenibile aggiungendo altri core.
+</details>
+
+<details>
+<summary>🃏 <b>12. Che cos'è una race condition?</b></summary>
+Un errore che nasce quando due thread leggono e modificano lo stesso dato condiviso nello stesso momento senza un lock.
+</details>
+
+<details>
+<summary>🃏 <b>13. Perché il tempo di CPU per un programma RISC può essere ottimo anche se usa più istruzioni di un CISC?</b></summary>
+Perché istruzioni più semplici permettono pipeline più scorrevoli, decodificatori meno complessi e meno stalli.
+</details>
+
+<details>
+<summary>🃏 <b>14. Che cos'è il parallelismo sui dati rispetto al parallelismo sui compiti?</b></summary>
+Sui dati: stessa operazione applicata a dati diversi su più core; sui compiti: operazioni diverse eseguite in contemporanea su più core.
 </details>
 
 ---

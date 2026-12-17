@@ -16,7 +16,7 @@
 
 ## 🧭 Come usare questo eserciziario
 
-Ogni dossier corrisponde a una settimana di lezione e segue lo stesso ordine: 📜 un caso reale, poi 🟢 almeno un esercizio svolto passo passo, poi 🎯 esercizi da provare da solo. La soluzione di ogni 🎯 è nascosta dentro 🃏: **prova prima su carta o a voce, poi apri per controllare.**
+Ogni dossier corrisponde a una settimana di lezione e segue lo stesso ordine: 📜 un caso reale, poi 🟢 almeno un esercizio svolto passo passo con lo svolgimento nascosto in una tendina, poi 🎯 esercizi da provare da solo. **Prova prima su carta o a voce, poi apri la tendina del 🟢 o la soluzione del 🎯 per controllare.**
 
 | Livello | Che cosa trovi | Tempo stimato |
 |---|---|---|
@@ -28,13 +28,16 @@ Ogni dossier corrisponde a una settimana di lezione e segue lo stesso ordine: �
 
 ## 1 · 💾 Memorie di massa (S1)
 
-📜 **Caso reale.** Dal 2013 l'azienda cloud **Backblaze** pubblica ogni trimestre statistiche pubbliche sullo stato di salute di oltre 280.000 dischi fissi nei suoi data center. I dati mostrano che i contatori **SMART** aiutano a prevedere molti guasti prima che il disco muoia del tutto, ma non tutti: una parte dei dischi si rompe all'improvviso senza nessun preavviso. Per questo i backup restano sempre indispensabili.
+📜 **Caso reale.** L'azienda cloud **Backblaze** pubblica rapporti periodici basati sui dischi usati nei suoi data center. I dati mostrano che i contatori **SMART** possono segnalare alcuni guasti, ma non tutti: un disco può rompersi senza un avviso utile. Per questo i backup restano indispensabili.
 
 ### 1.1 🟢 Svolto · ✅ (📖 + ✏️) — Disco lento e manutenzione sbagliata
 
 **Consegna (scenario inventato).** Marco ha un vecchio portatile con Windows su un **HDD da 1 TB**. Negli ultimi mesi il PC impiega quasi due minuti ad aprire una cartella piena di video e documenti. Un amico gli consiglia: *«Lancia la deframmentazione!»*. Poi Marco compra un **SSD M.2 NVMe da 512 GB** e vuole fare la stessa operazione ogni settimana anche sul nuovo disco.
 1. Perché la deframmentazione aiuta il vecchio HDD?
 2. Perché sarebbe un errore deframmentare il nuovo SSD, e che cosa usa invece il sistema operativo?
+
+<details>
+<summary>🃏 <b>1.1 — Svolgimento</b></summary>
 
 **Svolgimento.**
 1. **Sul vecchio HDD:** salvando e cancellando file nel tempo, i dati si sono spezzati in blocchi sparsi (**frammentazione**). La testina meccanica deve spostarsi in più punti del piatto rotante per leggere un solo file. La **deframmentazione** rimette i pezzi vicini, riducendo gli spostamenti della testina.
@@ -46,17 +49,19 @@ Ogni dossier corrisponde a una settimana di lezione e segue lo stesso ordine: �
 
 > 🧠 <u>Su HDD i pezzi lontani rallentano la testina; su SSD spostare i file non accelera la lettura e consuma le celle.</u>
 
-### 1.2 🎯 Da provare (📖) · ✅ — Volatile, persistente e TRIM
+</details>
+
+### 1.2 🎯 Da provare (📖) · ✅ — Memorie volatili e persistenti
 
 **Consegna.** Rispondi alle due domande brevi.
 1. Classifica ciascun componente come **volatile (V)** o **persistente (P)**: RAM, SSD, cache L1 della CPU, chiavetta USB, HDD.
-2. Perché quando un programma parte viene copiato dal disco alla RAM invece di essere eseguito direttamente dal disco?
+2. Il PC perde corrente mentre stai scrivendo un documento non salvato. Il documento era in RAM o sulla memoria di massa? Che cosa succede alle foto già salvate sul disco?
 
 <details>
 <summary>🃏 <b>1.2 — Soluzione</b></summary>
 
 1. RAM (**V**), SSD (**P**), cache L1 (**V**), chiavetta USB (**P**), HDD (**P**).
-2. Perché la CPU lavora sulla RAM, che ha tempi di accesso ordini di grandezza più rapidi rispetto a qualsiasi memoria di massa.
+2. Il documento non salvato era in RAM e si perde quando manca la corrente; le foto salvate sulla memoria di massa restano.
 
 </details>
 
@@ -64,7 +69,7 @@ Ogni dossier corrisponde a una settimana di lezione e segue lo stesso ordine: �
 
 **Consegna.** Risolvi i due punti su casi inventati.
 1. Un compagno legge sulla scatola di un disco: *«SSD M.2 SATA 256 GB»* e ti dice: *«Siccome è M.2, allora è NVMe!»*. Correggilo distinguendo **formato** e **interfaccia/protocollo**.
-2. Associa ciascun sintomo alla causa più probabile scegliendo tra: *danno logico (soft bad sector)*, *guasto meccanico HDD (click of death)*, *SSD a fine vita*.
+2. Associa ciascun sintomo alla causa più probabile scegliendo tra: *danno logico (soft bad sector)*, *guasto meccanico HDD (click of death)*, *SSD entrato in modalità di sola lettura per un guasto*.
    - (a) L'HDD fa un ticchettio ritmico continuo e il PC non parte.
    - (b) L'SSD lascia ancora aprire e copiare i file, ma rifiuta qualunque salvataggio.
    - (c) Un solo file corrotto dopo uno sbalzo di corrente torna leggibile dopo una riscrittura del settore.
@@ -72,21 +77,21 @@ Ogni dossier corrisponde a una settimana di lezione e segue lo stesso ordine: �
 <details>
 <summary>🃏 <b>1.3 — Soluzione</b></summary>
 
-1. **M.2** indica il **formato fisico** (la schedina rettangolare che si avvita sulla scheda madre), mentre **SATA** indica l'**interfaccia/protocollo** con cui comunica (fino a ~550 MB/s). Esistono M.2 che usano SATA e M.2 che usano PCIe/NVMe: la forma non garantisce il protocollo NVMe.
-2. (a) **Guasto meccanico HDD (click of death)**; (b) **SSD a fine vita** (passa in sola lettura); (c) **Danno logico (soft bad sector)**.
+1. **M.2** indica il **formato fisico**, mentre **SATA** indica l'interfaccia usata dal disco per comunicare. Esistono SSD M.2 SATA e SSD M.2 NVMe: la forma non basta per sapere quale interfaccia usa.
+2. (a) **Guasto meccanico HDD (click of death)**; (b) **possibile guasto dell'SSD o modalità di sola lettura di protezione**; (c) **danno logico (soft bad sector)**.
 
 </details>
 
 ### 1.4 🎯 Da provare (✏️) · 🔍 — GB contro GiB e cancellazione
 
 **Consegna (dati inventati).** Compri un disco esterno da **1 TB** dichiarato sulla confezione ($1\,000\,000\,000\,000$ byte).
-1. Quando lo colleghi a Windows, quanti **GiB** (che Windows chiama spesso "GB") ti aspetti di vedere? ($1\text{ GiB} = 2^{30} = 1\,073\,741\,824\text{ byte}$).
+1. Quando lo colleghi a Windows, quanti **GiB** ti aspetti di vedere? ($1\text{ GiB} = 2^{30} = 1\,073\,741\,824\text{ byte}$).
 2. Dopo averci copiato una cartella di foto, la elimini e svuoti il Cestino. Se il disco è un **HDD**, perché un programma di recupero riesce spesso a ritrovare le foto? E perché su un **SSD con TRIM** è molto più difficile?
 
 <details>
 <summary>🃏 <b>1.4 — Soluzione</b></summary>
 
-1. $1\,000\,000\,000\,000 \div 1\,073\,741\,824 \approx \mathbf{931{,}32\text{ GiB}}$ (circa **931 GiB**). Lo spazio fisico è lo stesso, cambia solo la base di conteggio (1000 contro 1024).
+1. $1\,000\,000\,000\,000 \div 1\,073\,741\,824 \approx \mathbf{931{,}32\text{ GiB}}$ (circa **931 GiB**). Lo spazio fisico è lo stesso, cambia solo la base di conteggio (1000 contro 1024); alcuni sistemi possono mostrare l'unità in modo diverso.
 2. Svuotando il Cestino il file system toglie la voce dal catalogo. Su un HDD i dati possono restare leggibili finché non vengono sovrascritti. Su un SSD con **TRIM**, il sistema segnala al controllore che quei blocchi non contengono più dati utili; la loro cancellazione fisica può avvenire in seguito, durante la gestione interna dell'SSD. Per questo il recupero dopo TRIM è molto meno affidabile, ma non è corretto dire che i blocchi vengano azzerati subito.
 
 </details>
@@ -103,6 +108,9 @@ Ogni dossier corrisponde a una settimana di lezione e segue lo stesso ordine: �
 1. Metti in ordine le sei tappe dall'accensione al sistema operativo: *Bootloader · Kernel e servizi · Accensione · POST · Firmware (UEFI) · Caricamento del SO*. Per il **firmware** e il **kernel**, indica dove risiedono all'inizio e dove lavorano.
 2. Quale tabella delle partizioni devi scegliere sull'SSD da 4 TB tra **MBR** e **GPT**, e perché?
 
+<details>
+<summary>🃏 <b>2.1 — Svolgimento</b></summary>
+
 **Svolgimento.**
 1. Ordine esatto: **1. Accensione → 2. Firmware (UEFI) → 3. POST → 4. Bootloader → 5. Caricamento del SO → 6. Kernel e servizi**.
    - Il **firmware** sta già in una memoria non volatile saldata sulla **scheda madre**.
@@ -114,6 +122,8 @@ Ogni dossier corrisponde a una settimana di lezione e segue lo stesso ordine: �
 ⚠️ **Errore comune:** credere che all'accensione la CPU carichi subito il sistema operativo dall'SSD. A PC appena acceso la RAM è vuota e la CPU non sa leggere né file system né dischi: serve prima il firmware dalla scheda madre.
 
 > 🧠 <u>Il boot è una staffetta: il firmware sulla scheda madre controlla l'hardware (POST) e passa il testimone al bootloader sul disco, che carica il kernel in RAM.</u>
+
+</details>
 
 ### 2.2 🎯 Da provare (📖) · ✅ — Partizioni di avvio e POST
 
@@ -140,7 +150,7 @@ Scrivi in ordine i passi corretti spiegando:
 <details>
 <summary>🃏 <b>2.3 — Soluzione</b></summary>
 
-1. Si prepara una **live USB** con Ubuntu e si entra nel setup **UEFI** (o nel menu di boot con tasti come F2/F12/Canc) per mettere la chiavetta al primo posto nell'**ordine di avvio**: Ubuntu gira in RAM senza scrivere sull'SSD.
+1. Si prepara una **live USB** con Ubuntu e si sceglie la chiavetta dal menu di avvio del PC (oppure si modifica l'ordine di avvio UEFI): Ubuntu parte dalla chiavetta e può essere provato senza installarlo sull'SSD.
 2. Per il dual boot: (a) si riduce la partizione di Windows (`C:`) per creare spazio libero per le partizioni Linux (es. `ext4`); (b) si **condivide la stessa partizione EFI** già presente, aggiungendovi il bootloader di Linux senza crearne una seconda; (c) si installa **GRUB**, che all'accensione mostra il menu per scegliere tra Ubuntu e Windows.
 3. Fare **sempre un backup** dei dati importanti su un disco esterno prima di toccare le partizioni.
 
@@ -150,13 +160,13 @@ Scrivi in ordine i passi corretti spiegando:
 
 **Consegna.** Risolvi i due quesiti.
 1. Nel menu UEFI di un PC trovi attive le voci **Secure Boot** e disattivata la voce **CSM (Legacy)**. Spiega a che cosa serve ciascuna delle due voci e se devi disattivare Secure Boot per installare una distribuzione moderna come Ubuntu.
-2. Perché uno sbalzo di corrente che danneggia i primi byte del disco è quasi sempre fatale su un disco **MBR**, mentre su un disco **GPT** il sistema ha molte più probabilità di recuperare la mappa delle partizioni?
+2. Se uno sbalzo di corrente corrompe la tabella delle partizioni (ma non l'intero disco), in che senso **GPT** può offrire una possibilità di recupero in più rispetto a **MBR**? Perché serve comunque un backup?
 
 <details>
 <summary>🃏 <b>2.4 — Soluzione</b></summary>
 
 1. **Secure Boot** controlla la firma digitale del bootloader per bloccare codice non riconosciuto prima dell'avvio del SO; le distribuzioni diffuse come Ubuntu hanno firma riconosciuta, quindi di norma non serve disattivarlo. **CSM** è la modalità di compatibilità che imita il vecchio BIOS per dischi MBR datati, e sui PC recenti resta disattivata.
-2. Perché **GPT** salva una **copia di sicurezza** della tabella delle partizioni alla fine del disco e usa un controllo di integrità (CRC), mentre MBR ha una sola tabella nei primi 512 byte.
+2. **GPT** conserva una copia della propria tabella e un controllo di integrità (CRC) anche alla fine del disco; **MBR** non ha una copia di riserva standard equivalente. GPT può quindi offrire una possibilità di recupero in più, ma nessuno dei due sostituisce un backup.
 
 </details>
 
@@ -173,16 +183,21 @@ Scrivi in ordine i passi corretti spiegando:
 2. Accendi **due** VM Linux assegnando **5 GB di RAM** a ciascuna. Quanta RAM rimane disponibile per Windows?
 3. Se provi ad accendere una **terza** VM da **4 GB** nello stesso momento, che cosa succede al PC host?
 
+<details>
+<summary>🃏 <b>3.1 — Svolgimento</b></summary>
+
 **Svolgimento.**
 1. **Host:** il tuo PC fisico (16 GB RAM, 4 core, Windows 11). **Hypervisor:** VirtualBox, che è di **Tipo 2 (*hosted*)** perché gira come applicazione sopra il sistema operativo dell'host. **Guest:** ciascuna VM Linux con il proprio sistema operativo.
-2. Le due VM prendono $5 + 5 = 10\text{ GB}$ di RAM. All'host Windows restano $16 - 10 = \mathbf{6\text{ GB}}$ finché entrambe le VM restano accese.
-3. Tre VM occuperebbero $5 + 5 + 4 = 14\text{ GB}$, lasciando solo **2 GB** a tutto Windows 11. O VirtualBox rifiuta di avviare la terza VM, oppure il sistema finisce la RAM libera, usa il disco come appoggio e rallenta tutto in modo evidente.
+2. Le due VM hanno assegnati $5 + 5 = 10\text{ GB}$ di RAM. Restano **al massimo 6 GB** per Windows e l'hypervisor, prima di contare la memoria che serve a loro.
+3. Le tre VM avrebbero assegnati $5 + 5 + 4 = 14\text{ GB}$, lasciando **al massimo 2 GB** a Windows e all'hypervisor. Il PC potrebbe rallentare molto o non riuscire ad avviare una VM: bisogna lasciare memoria sufficiente anche all'host.
 
 📌 **Controllo.** Somma della RAM assegnata alle VM accese + RAM minima per l'host $\le$ RAM fisica totale (16 GB).
 
 ⚠️ **Errore comune:** credere che una VM da 8 GB su un PC da 8 GB vada alla stessa velocità del PC fisico, oppure che più VM «creino» nuova RAM. Ogni risorsa viene tolta all'host.
 
 > 🧠 <u>La RAM è quasi sempre il primo limite della virtualizzazione: ogni VM accesa sottrae una fetta reale di memoria all'host.</u>
+
+</details>
 
 ### 3.2 🎯 Da provare (📖) · ✅ — Isolamento contro limite
 
@@ -193,8 +208,8 @@ Scrivi in ordine i passi corretti spiegando:
 <details>
 <summary>🃏 <b>3.2 — Soluzione</b></summary>
 
-1. Si chiama **isolamento**: ogni guest gira in un ambiente separato e non può toccare la RAM né i file dell'host o delle altre VM (salvo cartelle condivise configurate apposta).
-2. Perché una VM non è un secondo computer fisico: usa solo una fetta delle risorse dell'host (CPU condivisa a turni, meno RAM) e passa attraverso l'hypervisor, quindi non può superare le prestazioni dell'hardware reale.
+1. È l'**isolamento**: normalmente il guest usa risorse separate da quelle del sistema host e delle altre VM, quindi un suo crash non arresta automaticamente gli altri. Cartelle condivise, rete e dispositivi collegati possono però creare collegamenti intenzionali.
+2. Una VM non aggiunge risorse fisiche: usa CPU, RAM e disco dell'host e può avere un costo di virtualizzazione. Un sistema leggero può risultare rapido in certi compiti, ma non è automaticamente più veloce e il risultato dipende dal carico e dalla configurazione.
 
 </details>
 
@@ -209,8 +224,8 @@ Indica la scelta migliore per ciascuno motivando in base a **rischio**, **presta
 <details>
 <summary>🃏 <b>3.3 — Soluzione</b></summary>
 
-- **Caso A (Luca) → Macchina virtuale:** zero rischi per le partizioni di Windows (il disco della VM è un singolo file), si avvia in una finestra e si cancella in un attimo quando non serve più.
-- **Caso B (Sara) → Dual boot:** usa direttamente tutto l'hardware (CPU e RAM piene, senza l'intermediazione dell'hypervisor), anche se richiede più attenzione alle partizioni, backup iniziale e riavvio per cambiare sistema tramite GRUB.
+- **Caso A (Luca) → Macchina virtuale:** riduce il rischio di modificare le partizioni di Windows perché il disco della VM è un file separato; si avvia in una finestra e si rimuove più facilmente del dual boot. Restano possibili modifiche ai file condivisi o al file della VM.
+- **Caso B (Sara) → Dual boot:** Linux usa direttamente l'hardware senza dover riservare una parte di CPU e RAM a un sistema host e a un hypervisor; serve però più attenzione alle partizioni, un backup e un riavvio per cambiare sistema tramite GRUB.
 
 </details>
 
@@ -241,6 +256,9 @@ Indica la scelta migliore per ciascuno motivando in base a **rischio**, **presta
 2. Supponi ora di avere **6 istruzioni** indipendenti su una pipeline ideale a **5 stadi** (`IF, ID, EX, MEM, WB`), dove ogni stadio dura **1 ciclo**. Calcola i cicli totali **con** la pipeline e **senza** pipeline.
 3. Nella tua sequenza RISC del punto 1 (`LOAD R1, [40]` seguita subito da `ADD R1, R1, R2`), quale **hazard** nasce e perché?
 
+<details>
+<summary>🃏 <b>4.1 — Svolgimento</b></summary>
+
 **Svolgimento.**
 1. In stile RISC la memoria si tocca solo con `LOAD` e `STORE`, quindi servono **3 istruzioni**:
    - `LOAD R1, [40]`
@@ -255,6 +273,8 @@ Indica la scelta migliore per ciascuno motivando in base a **rischio**, **presta
 ⚠️ **Errore comune:** scrivere `cicli = stadi × istruzioni` anche con la pipeline, oppure dire che la pipeline dimezza la durata della singola istruzione (la latenza di una singola istruzione resta **5 cicli**; aumenta il **throughput**).
 
 > 🧠 <u>Le istruzioni RISC a lunghezza fissa facilitano la pipeline; la pipeline non accorcia la singola istruzione, ma aumenta il throughput.</u>
+
+</details>
 
 ### 4.2 🎯 Da provare (📖) · ✅ — CISC, RISC e latenza contro throughput
 

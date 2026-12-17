@@ -53,6 +53,12 @@ Fa puntare la freccia <code>x</code> allo stesso oggetto di <code>y</code>. Non 
 
 ### ✅ Input, output e operatori
 
+```python
+nome = "pippo"
+
+print(f"Ciao, {nome}. Puzzi.")
+```
+
 <details>
 <summary>🃏 <b>Che tipo restituisce sempre <code>input()</code>?</b></summary>
 <code>str</code>. Per avere un numero serve convertire, per esempio <code>int(input("..."))</code>.
@@ -129,6 +135,7 @@ Quando ripeti finché vale una condizione, senza sapere in anticipo quante volte
 Con <code>while True:</code> e un <code>break</code> quando si deve uscire.
 </details>
 
+indentazione
 ### ✅ Funzioni e moduli
 
 <details>

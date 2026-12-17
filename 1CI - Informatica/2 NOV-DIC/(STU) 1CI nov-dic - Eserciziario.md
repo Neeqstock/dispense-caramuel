@@ -4,19 +4,20 @@
 
 **1CI · Novembre-Dicembre · Eserciziario di ripasso**
 
-⏱️ **Tempo: ✅ circa 30 minuti · 🔍 circa 30 minuti in più** · nessun compito a casa obbligatorio.
+⏱️ **Tempo: ✅ circa 50 minuti · 🔍 circa 35 minuti in più** · nessun compito a casa obbligatorio.
 
->**Legenda:** 📜 caso reale · 🟢 svolto: guarda come si fa · 🎯 da provare: prova da solo · ✅ base · 🔍 più impegnativo · 📖 teoria · ✏️ pratica scritta · 📌 controllo · ⚠️ errore comune · 🧠 da ricordare · 🃏 soluzione: prova prima, poi apri
+>**Legenda:** 📜 caso reale · 🟢 svolto: prova prima, poi apri la tendina · 🎯 da provare: prova da solo, poi controlla · ✅ base · 🔍 più impegnativo · 📖 teoria · ✏️ pratica scritta · 📌 controllo · ⚠️ errore comune · 🧠 da ricordare · 🃏 soluzione
 
-Ogni parte nasce da un caso: una scena, un problema da risolvere. Prima guarda il 📜, poi il 🟢 svolto, poi prova i 🎯 da solo.
+Ogni parte nasce da un caso: una scena, un problema da risolvere. Prima guarda il 📜, prova a rispondere alla consegna del 🟢, poi apri la tendina e controlla i passaggi. Infine prova i 🎯 da solo.
 
 | Parte | Argomento | Livello | Esercizi |
 |---|---|:-:|---:|
-| 1 | Sistema operativo: processore, memoria, kernel | ✅ 🔍 | 6 |
-| 2 | Boot: dalla staffetta di avvio al loop | ✅ 🔍 | 4 |
+| 1 | Sistema operativo: processore, memoria, kernel | ✅ 🔍 | 8 |
+| 2 | Boot: dalla staffetta di avvio al loop | ✅ 🔍 | 6 |
 | 3 | Relè e porte: NOT, AND, OR | ✅ 🔍 | 6 |
 | 4 | NAND: un mattone per tutto | ✅ 🔍 | 4 |
 | 5 | Somma binaria: XOR, AND e riporto | ✅ 🔍 | 5 |
+| 6 | Progettare circuiti con porte logiche | ✅ 🔍 | 5 |
 
 ---
 
@@ -34,6 +35,9 @@ b) correggere l'ortografia di un documento;
 c) dare a due programmi spazi di memoria separati;
 d) far parlare la tastiera con il programma che scrivi.
 
+<details>
+<summary>🃏 <b>1.1 — Svolgimento</b></summary>
+
 **Passaggi.**
 1. Chiediti: la voce parla di una **risorsa condivisa** (processore, memoria, periferiche) o di un **compito dell'utente**?
 2. Risorsa condivisa → SO. Compito dell'utente → App.
@@ -43,21 +47,14 @@ Risposte: a) SO · b) App · c) SO · d) SO (il driver della tastiera è di base
 📌 **Controllo:** se un programma non può decidere da solo, lo fa il SO.
 ⚠️ **Errore comune:** «Word è il sistema operativo». Word è un'app: usa il SO per usare il processore.
 🧠 <u>Il sistema operativo gestisce le risorse; le app le chiedono a lui.</u>
+</details>
 
 ### 🟢 1.2 · Quattro turni per tre processi 🔍
-#fatto👍 
 
-**Consegna.** Tre processi arrivano tutti a t = 0, nell'ordine A, B, C. Lavoro necessario: **A = 5 ms**, **B = 3 ms**, **C = 2 ms** (dati inventati). Il processore dà a ciascuno un turno di al massimo **2 ms** (quanto), poi passa al successivo in coda. Scrivi i turni e l'istante in cui finisce ognuno.
+**Consegna.** Tre processi arrivano tutti a `t = 0`, nell'ordine A, B, C. Il lavoro necessario è **A = 5 ms**, **B = 3 ms**, **C = 2 ms** (dati inventati). Il processore dà a ciascuno un turno di al massimo **2 ms** (quanto), poi passa al successivo in coda. Scrivi i turni e l'istante in cui finisce ogni processo.
 
-```
-A, B, C
-A deve lavorare per 5ms per essere completato (3ms)
-B 3ms    (1ms)
-C 2ms
-
-|  A  |  B  |
-0ms   2ms  4ms
-```
+<details>
+<summary>🃏 <b>1.2 — Svolgimento</b></summary>
 
 **Passaggi.**
 1. Coda iniziale: A, B, C.
@@ -73,21 +70,20 @@ Turni: A 0–2 · B 2–4 · C 4–6 · A 6–8 · B 8–9 · A 9–10.
 📌 **Controllo:** 5 + 3 + 2 = 10 ms, e l'ultimo istante è 10.
 ⚠️ **Errore comune:** dare per finito un processo solo perché ha avuto un turno. Se gli restano ms, torna in coda.
 🧠 <u>Il round robin non sceglie per importanza: fa il giro.</u> A Hamilton servivano le priorità, come nel 1202.
+</details>
 
-### 🎯 1.3 · Il telefono sovraccarico ✅ ✏️
-#fatto👍 
+### 🎯 1.3 · Il processore è occupato ✅ ✏️
 
-**Consegna.** Il telefono è pieno: navigatore (priorità alta), musica (media), notifiche di un gioco (bassa). La memoria si esaurisce. Quali processi tiene il sistema operativo, e quale scarta per primo? Spiega in una frase perché, come sulla Luna.
+**Consegna (modello semplificato).** Il processore è molto occupato. In questo esempio il navigatore ha priorità alta, la musica media e le notifiche di un gioco bassa. Quale processo dovrebbe ricevere più tempo di processore? Lo scheduler cancella per forza gli altri due? Spiega il ragionamento in due frasi.
 
 <details>
 <summary>🃏 <b>1.3 — Soluzione</b></summary>
 
-Scarta le notifiche del gioco: hanno priorità bassa e non servono a nulla di essenziale. Tiene il navigatore, il compito essenziale, come l'atterraggio nel 1202.
+Il navigatore dovrebbe ricevere più tempo di processore, perché ha priorità alta. Lo scheduler assegna i turni: non cancella per forza musica e notifiche; anche quei processi possono ricevere tempo, secondo le regole del sistema.
 
 </details>
 
 ### 🎯 1.4 · Kernel o sistema operativo? ✅ 📖
-#fatto👍 
 
 **Consegna.** In una frase, spiega la differenza fra **kernel** e **sistema operativo**.
 
@@ -99,7 +95,6 @@ Il kernel è il nucleo che parla direttamente con l'hardware; il sistema operati
 </details>
 
 ### 🎯 1.5 · RAM e disco dopo lo spegnimento ✅ ✏️
-#fatto👍 
 
 **Consegna.** Il PC si spegne all'improvviso. Scrivi che cosa si **perde** e che cosa **resta**: un documento non salvato; una foto salvata sul disco.
 
@@ -122,26 +117,38 @@ Si perde il documento non salvato, che stava nella RAM. Resta la foto, che sta s
 
 </details>
 
+### 🎯 1.7 · Tre app, un solo core ✅ ✏️
+
+**Consegna (scenario inventato).** Un telefono ha un solo core disponibile in questo momento. Stanno funzionando il navigatore, la musica e un'app di messaggi. Sembrano andare avanti insieme. Spiega in due frasi che cosa fa lo **scheduler** e se il core esegue davvero tutti e tre i processi nello stesso istante.
+
+<details>
+<summary>🃏 <b>1.7 — Soluzione</b></summary>
+Lo scheduler assegna al navigatore, alla musica e all'app di messaggi turni brevi sul core. Il core esegue un processo alla volta, ma passa così rapidamente da un processo all'altro che a noi sembra che lavorino insieme.
+</details>
+
+### 🎯 1.8 · Un'app si blocca, il telefono no ✅ ✏️
+
+**Consegna (scenario inventato).** Un gioco smette di rispondere, ma la musica continua e puoi abbassare il volume. Il telefono intero si è fermato? Indica quale componente può continuare a gestire gli altri processi e spiega che cosa suggeriscono questi indizi.
+
+<details>
+<summary>🃏 <b>1.8 — Soluzione</b></summary>
+Probabilmente si è bloccato il processo del gioco, non tutto il telefono. Il sistema operativo e il suo kernel continuano a gestire gli altri processi, come la musica e il controllo del volume; il solo blocco del gioco non dimostra che si sia fermato l'intero computer.
+</details>
+
 ---
 
 ## Parte 2 · La staffetta: il boot ✅ 🔍
 
 ### 📜 Un aggiornamento e un riavvio infinito (2024)
 
-Il 19 luglio 2024 un aggiornamento di un software di sicurezza (CrowdStrike Falcon) ha mandato in errore milioni di computer Windows. Il componente aggiornato girava nel **kernel**, cioè nella parte che parte per prima. Il PC si bloccava **prima** dei servizi e si riavviava di nuovo, in loop. Secondo le stime riportate, circa 8,5 milioni di dispositivi furono colpiti. Lezione del caso: se un passo della staffetta cade, quelli dopo non partono.
+Il 19 luglio 2024 un aggiornamento di un software di sicurezza (CrowdStrike Falcon) ha mandato in errore milioni di computer Windows. Il componente aggiornato lavorava a stretto contatto con il **kernel**, il nucleo del sistema operativo. Molti PC mostravano una schermata di errore prima di arrivare all'accesso. Il caso fa vedere perché un problema in una parte che lavora vicino al kernel può impedire l'avvio normale.
 
 ### 🟢 2.1 · Riordina la staffetta ✅
 
 **Consegna.** Metti in ordine: schermata di accesso · kernel · firmware · bootloader · servizi.
 
-- Firmware (test hardware POST, lancia il BIOS)
-- Bootloader
-- Kernel
-- Servizi
-- Schermata di accesso
-
-
-
+<details>
+<summary>🃏 <b>2.1 — Svolgimento</b></summary>
 
 **Passaggi.**
 1. Chi parte per primo, all'accensione? Un programma fisso nella scheda: il **firmware**.
@@ -155,12 +162,14 @@ Ordine: firmware → bootloader → kernel → servizi → schermata di accesso.
 📌 **Controllo:** il kernel parte prima dei servizi, e lo schermo è l'ultimo gradino.
 ⚠️ **Errore comune:** «il kernel si carica da solo». Lo carica il bootloader.
 🧠 <u>Ogni gradino prepara il successivo.</u>
+</details>
 
 ### 🟢 2.2 · Dove si ferma il PC? 🔍
 
 **Consegna.** Il firmware parte, poi il bootloader parte, ma il kernel non si carica e compare un messaggio di errore. A quale passo ci si è fermati? Perché la schermata di accesso non compare?
 
-
+<details>
+<summary>🃏 <b>2.2 — Svolgimento</b></summary>
 
 **Passaggi.**
 1. Individua l'ultimo passo riuscito: il bootloader.
@@ -172,6 +181,7 @@ Risposta: ci si ferma al caricamento del kernel; la schermata non compare perch�
 📌 **Controllo:** se un passo fallisce, tutti quelli dopo non partono.
 ⚠️ **Errore comune:** «non compare lo schermo, quindi il problema è lo schermo». Lo schermo è l'ultimo gradino, non il primo.
 🧠 <u>Un guasto nel boot si cerca dal passo che manca, non dall'ultimo che si vede.</u>
+</details>
 
 ### 🎯 2.3 · Che cosa fa il firmware? ✅ 📖
 
@@ -186,16 +196,31 @@ Risposta: ci si ferma al caricamento del kernel; la schermata non compare perch�
 
 ### 🎯 2.4 · Il riavvio che non finisce mai 🔍 ✏️
 
-**Consegna.** Un PC mostra un errore, si riavvia, mostra di nuovo lo stesso errore, e così via. Quale tipo di guasto è più probabile: un programma che l'utente apre, o un componente che si carica a ogni avvio? Scrivi la tua risposta e il motivo in due frasi.
-
-- Guasto hardware: firmware blocca tutto e fa bippare il computer (POST)
-- App di avvio  -   Servizio
+**Consegna.** Un PC supera il controllo iniziale e mostra il menu del bootloader. Dopo che scegli un sistema, compare un errore mentre il computer prova a caricare il kernel; il problema si ripete a ogni avvio. Quale passaggio della staffetta è il primo che sospetti? Quali due passaggi sai che sono già riusciti? Spiega il tuo ragionamento in due frasi.
 
 <details>
 <summary>🃏 <b>2.4 — Soluzione</b></summary>
 
-Un componente che si carica a ogni avvio, per esempio un driver nel kernel. Il guasto ritorna ogni volta perché il file viene caricato di nuovo; un programma aperto dall'utente parte solo dopo il sistema, quindi non può bloccarne l'avvio.
+Il primo passaggio sospetto è il caricamento del kernel dal bootloader: potrebbe mancare il file o esserci un problema nel sistema scelto. Il firmware e il bootloader sono già partiti, perché il computer ha completato il controllo iniziale e ha mostrato il menu; non è un'app aperta manualmente dopo l'accesso.
 
+</details>
+
+### 🎯 2.5 · «Nessun dispositivo di avvio» 🔍 ✏️
+
+**Consegna (scenario inventato).** All'accensione compare il messaggio «Nessun dispositivo di avvio». Il PC riesce a mostrare anche le impostazioni UEFI. Quale programma ha sicuramente iniziato a funzionare? Quale passaggio non è riuscito? Che cosa puoi dire sul kernel: è partito oppure no?
+
+<details>
+<summary>🃏 <b>2.5 — Soluzione</b></summary>
+Il firmware UEFI è partito: lo dimostra la schermata delle sue impostazioni. Il firmware non ha trovato o avviato un bootloader valido sul disco. Il kernel non è ancora partito, perché è il bootloader a cercarlo e a caricarlo in RAM.
+</details>
+
+### 🎯 2.6 · Perché il sistema operativo non parte per primo? ✅ 📖
+
+**Consegna.** Un compagno dice: «Quando accendo il PC, la CPU potrebbe partire direttamente dal sistema operativo sul disco». Spiega perché il modello studiato usa prima il **firmware**. Nella risposta usa le parole *RAM* e *memoria non volatile*.
+
+<details>
+<summary>🃏 <b>2.6 — Soluzione</b></summary>
+All'accensione la RAM non contiene ancora il sistema operativo, mentre il firmware è già scritto in una memoria non volatile sulla scheda madre. Il processore può iniziare da quel programma; il firmware avvia il bootloader, che trova il kernel sul disco e lo carica in RAM.
 </details>
 
 ---
@@ -204,7 +229,7 @@ Un componente che si carica a ogni avvio, per esempio un driver nel kernel. Il g
 
 ### 📜 Una falena nel relè (1947)
 
-Il 9 settembre 1947, nel laboratorio di Harvard, il calcolatore Mark II, fatto di relè (interruttori comandati elettricamente), si fermò. La squadra, fra cui Grace Hopper, trovò una **falena** incastrata in un relè. La incollò nel registro con la scritta *«First actual case of bug being found»*. La pagina è conservata allo Smithsonian. Il termine *bug* esisteva già, ma questo è il caso che lo rese famoso. Il relè è il mattone; la porta è la funzione che il mattone realizza.
+Il 9 settembre 1947, nel registro di un calcolatore Mark II di Harvard, fatto di relè (interruttori comandati elettricamente), fu incollata una **falena** trovata dentro un relè, con la nota *«First actual case of bug being found»*. Il termine *bug* esisteva già: questa pagina contribuì a renderlo famoso nel mondo dei computer. Il relè è un componente fisico; la porta logica è la funzione che il circuito realizza.
 
 ### 🟢 3.1 · Serie e parallelo ✅
 
@@ -213,6 +238,9 @@ Il 9 settembre 1947, nel laboratorio di Harvard, il calcolatore Mark II, fatto d
 - Caso 2: interruttori **in parallelo** (uno accanto all'altro). La lampadina è accesa se è chiuso **almeno uno**.
 
 Quale porta realizza ciascun caso? Scrivi la tabella a mano.
+
+<details>
+<summary>🃏 <b>3.1 — Svolgimento</b></summary>
 
 **Passaggi.**
 1. Scrivi le quattro righe in ordine: 00, 01, 10, 11.
@@ -229,12 +257,16 @@ Quale porta realizza ciascun caso? Scrivi la tabella a mano.
 📌 **Controllo:** l'AND ha un solo 1 in uscita; l'OR ne ha tre.
 ⚠️ **Errore comune:** scambiare serie e parallelo.
 🧠 <u>Serie = tutti devono essere chiusi (AND). Parallelo = basta uno (OR).</u>
+</details>
 
 ### 🟢 3.2 · L'allarme di casa 🔍
 
 *Scenario verosimile e inventato.*
 
 **Consegna.** Un allarme suona se **(la porta è aperta o la finestra è aperta) e** l'allarme è armato. Chiamiamo P (porta), F (finestra), R (armato). Scrivi la tabella delle 8 righe e segna quelle in cui l'allarme suona.
+
+<details>
+<summary>🃏 <b>3.2 — Svolgimento</b></summary>
 
 **Passaggi.**
 1. Tre ingressi: P, F, R. Le righe sono 2³ = 8.
@@ -247,6 +279,7 @@ Righe in cui suona: P=0 F=1 R=1; P=1 F=0 R=1; P=1 F=1 R=1. In tutte e tre R = 1:
 📌 **Controllo:** la riga 110 (porta aperta, finestra aperta, allarme spento) deve dare 0.
 ⚠️ **Errore comune:** pensare che con due aperture suoni meno. Con l'OR suona anche se sono aperte entrambe.
 🧠 <u>Prima la parentesi, poi l'AND con il terzo ingresso.</u>
+</details>
 
 ### 🎯 3.3 · Dal simbolo al nome ✅ 📖
 
@@ -329,6 +362,9 @@ Il computer di bordo dell'Apollo, progettato al MIT, fu costruito con chip che r
 
 **Consegna.** Completa la tabella della NAND, poi costruisci un NOT con una sola NAND.
 
+<details>
+<summary>🃏 <b>4.1 — Svolgimento</b></summary>
+
 **Passaggi.**
 1. La NAND è un AND **capovolto**: prima calcola l'AND, poi inverti.
 2. AND: vale 1 solo in 11. Capovolto: vale 0 solo in 11.
@@ -346,10 +382,14 @@ NOT: A = 0 → 1; A = 1 → 0. Ecco il NOT.
 📌 **Controllo:** la NAND vale 0 solo quando tutti e due gli ingressi sono 1.
 ⚠️ **Errore comune:** NAND(0, 1) = 0 perché «c'è uno zero». No: 0 AND 1 = 0, capovolto è 1.
 🧠 <u>Con gli ingressi uniti, la NAND diventa un NOT.</u>
+</details>
 
 ### 🟢 4.2 · AND e OR con sole NAND 🔍
 
 **Consegna.** Disegna un AND usando solo NAND: quante ti servono? Poi un OR: quante ti servono?
+
+<details>
+<summary>🃏 <b>4.2 — Svolgimento</b></summary>
 
 **Passaggi.**
 1. AND = NOT(NAND): la prima NAND calcola NAND(A, B); la seconda, con gli ingressi uniti, la capovolge. **2 NAND.**
@@ -359,6 +399,7 @@ NOT: A = 0 → 1; A = 1 → 0. Ecco il NOT.
 📌 **Controllo:** AND in 2 NAND, OR in 3 NAND.
 ⚠️ **Errore comune:** pensare che OR = NAND(A, B). È l'AND capovolto, non l'OR.
 🧠 <u>Una porta non basta per avere tutte: serve combinarle.</u>
+</details>
 
 ### 🎯 4.3 · Vero o falso: «NAND = NOT A AND NOT B» ✅ 📖
 
@@ -401,6 +442,9 @@ Nel Seicento, intorno al 1642, Blaise Pascal costruì una macchina meccanica che
 
 **Consegna.** Scrivi la somma **S** e il riporto **C** per tutte le coppie: 0+0, 0+1, 1+0, 1+1.
 
+<details>
+<summary>🃏 <b>5.1 — Svolgimento</b></summary>
+
 **Passaggi.**
 1. 0 + 0 = 0: S = 0, C = 0.
 2. 0 + 1 = 1: S = 1, C = 0 (e lo stesso per 1 + 0).
@@ -416,10 +460,14 @@ Nel Seicento, intorno al 1642, Blaise Pascal costruì una macchina meccanica che
 📌 **Controllo:** S è uno XOR di A e B; C è un AND.
 ⚠️ **Errore comune:** scrivere 1 + 1 = 2. In binario 2 non esiste: si scrive 10.
 🧠 <u>In binario 1 + 1 = 10: somma 0, riporto 1.</u>
+</details>
 
 ### 🟢 5.2 · Somma in colonna con i riporti 🔍
 
 **Consegna.** Calcola 0110 + 0011 in colonna, da destra verso sinistra, segnando i riporti. Poi converti il risultato in decimale: che cosa ottieni?
+
+<details>
+<summary>🃏 <b>5.2 — Svolgimento</b></summary>
 
 **Passaggi.**
 1. Colonna più a destra: 0 + 1 = 1, riporto 0.
@@ -432,6 +480,7 @@ Risultato: **1001**. In decimale: 8 + 1 = **9**, cioè 6 + 3.
 📌 **Controllo:** il risultato decimale deve essere 6 + 3 = 9.
 ⚠️ **Errore comune:** dimenticare il riporto nella terza colonna, o scrivere 2 invece di 10.
 🧠 <u>Il riporto entra nella colonna successiva: non si perde.</u>
+</details>
 
 ### 🎯 5.3 · Lo XOR in una frase ✅ 📖
 
@@ -464,6 +513,119 @@ Colonne da destra: 1+0 = 1; 1+1 = 10 → 0, riporto 1; 0+1+1 = 10 → 0, riporto
 
 1001 = 9 · 1010 = A · 1100 1000 = C8 (cioè 200 in decimale).
 
+</details>
+
+---
+
+<a id="progettare-circuiti"></a>
+## Parte 6 · Progettare circuiti con porte logiche ✅ 🔍
+
+Questa parte introduce la **progettazione**: parti da una richiesta, decidi che cosa significano gli ingressi, traduci la richiesta in porte e controlli il risultato con una tabella. Progettiamo circuiti usando porte già conosciute; non costruiamo le porte transistor per transistor.
+
+### 🟢 6.1 · Un armadietto si apre con due chiavi valide ✅
+
+**Caso inventato.** Un armadietto del laboratorio si apre solo quando sono validi sia il codice sia il badge.
+
+<details>
+<summary>🃏 <b>6.1 — Progetto svolto</b></summary>
+
+**Progetto svolto.**
+1. Definisco gli ingressi: `C = 1` se il codice è valido; `B = 1` se il badge è valido.
+2. Definisco l'uscita: `A = 1` se l'armadietto si apre.
+3. La frase dice «codice valido **e** badge valido». Scelgo quindi una porta AND.
+4. Disegno il circuito e controllo tutte le combinazioni:
+
+```text
+C (codice valido) ──┐
+                    ├─[ AND ]── A (armadietto aperto)
+B (badge valido) ───┘
+```
+
+| C | B | A |
+|:-:|:-:|:-:|
+| 0 | 0 | 0 |
+| 0 | 1 | 0 |
+| 1 | 0 | 0 |
+| 1 | 1 | 1 |
+
+📌 **Controllo.** L'uscita vale 1 soltanto quando entrambi gli ingressi valgono 1, proprio come chiede la consegna.  
+⚠️ **Errore comune.** Scegliere OR: con OR l'armadietto si aprirebbe anche con una sola chiave valida.
+</details>
+
+### 🎯 6.2 · Due interruttori accendono la stessa lampada ✅ ✏️
+
+**Consegna (scenario inventato).** Una lampada si accende se l'interruttore vicino alla porta **oppure** quello vicino al letto è acceso. Chiama gli ingressi `P` e `L`, e l'uscita `S`. Disegna un circuito con la porta giusta e completa la tabella di verità.
+
+| P | L | S |
+|:-:|:-:|:-:|
+| 0 | 0 | `___` |
+| 0 | 1 | `___` |
+| 1 | 0 | `___` |
+| 1 | 1 | `___` |
+
+<details>
+<summary>🃏 <b>6.2 — Soluzione</b></summary>
+La frase dice «oppure», quindi uso OR. La lampada è spenta solo quando entrambi gli interruttori sono spenti.
+<pre><code>P (porta) ──┐
+            ├─[ OR ]── S (lampada accesa)
+L (letto) ──┘</code></pre>
+Tabella: 00 → 0; 01 → 1; 10 → 1; 11 → 1.
+</details>
+
+### 🎯 6.3 · Un sensore accende l'allarme ✅ ✏️
+
+**Consegna (scenario inventato).** Un sensore dà `C = 1` quando una finestra è chiusa e `C = 0` quando è aperta. L'allarme `A` deve valere 1 quando la finestra è aperta. Disegna il circuito più semplice e completa la tabella.
+
+| C | A |
+|:-:|:-:|
+| 0 | `___` |
+| 1 | `___` |
+
+<details>
+<summary>🃏 <b>6.3 — Soluzione</b></summary>
+Serve NOT, perché l'allarme deve avere il valore opposto al segnale del sensore.
+<pre><code>C (finestra chiusa) ──[ NOT ]── A (allarme)</code></pre>
+Tabella: se C = 0, A = 1; se C = 1, A = 0.
+</details>
+
+### 🎯 6.4 · Una spia segnala due sensori diversi ✅ ✏️
+
+**Consegna (scenario inventato).** Due sensori producono i segnali `X` e `Y`. La spia `D` deve accendersi solo quando i sensori hanno valori diversi. Quale porta scegli? Disegnala e completa la tabella.
+
+| X | Y | D |
+|:-:|:-:|:-:|
+| 0 | 0 | `___` |
+| 0 | 1 | `___` |
+| 1 | 0 | `___` |
+| 1 | 1 | `___` |
+
+<details>
+<summary>🃏 <b>6.4 — Soluzione</b></summary>
+Scelgo XOR: la sua uscita vale 1 quando i due ingressi sono diversi.
+<pre><code>X ──┐
+    ├─[ XOR ]── D (sensori diversi)
+Y ──┘</code></pre>
+Tabella: 00 → 0; 01 → 1; 10 → 1; 11 → 0.
+</details>
+
+### 🎯 6.5 · Progetta una regola con due porte 🔍 ✏️
+
+**Consegna (scenario inventato).** Una spia si accende se il **sensore di presenza è attivo** e, inoltre, è attivo **o il sensore di buio o il comando manuale**. Chiama gli ingressi `P` (presenza), `B` (buio), `M` (comando manuale) e l'uscita `S`. Scrivi la regola usando AND e OR, disegna il circuito e calcola l'uscita in questi casi:
+
+| P | B | M | S |
+|:-:|:-:|:-:|:-:|
+| 1 | 1 | 0 | `___` |
+| 1 | 0 | 1 | `___` |
+| 0 | 1 | 1 | `___` |
+
+<details>
+<summary>🃏 <b>6.5 — Soluzione</b></summary>
+La regola è `P AND (B OR M)`: prima OR raccoglie buio e comando manuale, poi AND richiede anche la presenza.
+<pre><code>B ──┐
+    ├─[ OR ]──┐
+M ──┘         ├─[ AND ]── S
+P ────────────┘</code></pre>
+Le uscite sono: 1) 1; 2) 1; 3) 0. Nel terzo caso, anche se B OR M vale 1, P vale 0 e l'AND finale spegne la spia.
 </details>
 
 ---

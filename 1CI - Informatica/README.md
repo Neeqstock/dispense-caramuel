@@ -46,7 +46,7 @@ Seguiamo il **kernel** mentre gestisce CPU, RAM, periferiche (tramite i driver) 
 
 ### ✏️ Esercizi
 
-- [Eserciziario](2%20NOV-DIC/%28STU%29%201CI%20nov-dic%20-%20Eserciziario.md) — Cinque parti, ognuna con un caso reale: esercizi svolti passo per passo e esercizi da provare, con la soluzione nelle flashcard.
+- [Eserciziario](2%20NOV-DIC/%28STU%29%201CI%20nov-dic%20-%20Eserciziario.md) — Sei parti: casi reali, esempi svolti con lo svolgimento nascosto in una tendina, esercizi da provare e un percorso base di progettazione dei circuiti ([vai alla Parte 6](2%20NOV-DIC/%28STU%29%201CI%20nov-dic%20-%20Eserciziario.md#progettare-circuiti)).
 
 ### 🧭 Educazione civica
 
