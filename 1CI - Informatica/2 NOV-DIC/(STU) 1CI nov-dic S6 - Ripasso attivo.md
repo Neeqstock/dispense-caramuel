@@ -173,6 +173,8 @@ L'AND: per arrivare al risultato bisogna rispondere sì a tutti e due.
 
 **Solo la tabella di destra.** Leggi prima l'infinito, cerca di ricordare da solo *past simple* e *past participle*, poi apri la tendina.
 
+**Anki:** [scarica il mazzo dei 96 verbi irregolari](Allegati/1CI-verbi-irregolari-destra.apkg). In alternativa, puoi usare anche il [file CSV](Allegati/1CI-verbi-irregolari-destra.csv).
+
 <details>
 <summary>🃏 <b>Quali sono il past simple e il past participle di <b>be</b> — essere?</b></summary>
 was/were · been
