@@ -169,6 +169,395 @@ Una decisione, con due uscite: vero e falso.
 L'AND: per arrivare al risultato bisogna rispondere sì a tutti e due.
 </details>
 
+## 🃏 Verbi irregolari in inglese
+
+**Solo la tabella di destra.** Leggi prima l'infinito, cerca di ricordare da solo *past simple* e *past participle*, poi apri la tendina.
+
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>be</b> — essere?</b></summary>
+was/were · been
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>become</b> — diventare?</b></summary>
+became · become
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>begin</b> — iniziare?</b></summary>
+began · begun
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>bite</b> — mordere?</b></summary>
+bit · bitten
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>blow</b> — soffiare?</b></summary>
+blew · blown
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>break</b> — rompere?</b></summary>
+broke · broken
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>bring</b> — portare?</b></summary>
+brought · brought
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>build</b> — costruire?</b></summary>
+built · built
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>buy</b> — comprare?</b></summary>
+bought · bought
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>catch</b> — prendere/catturare?</b></summary>
+caught · caught
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>choose</b> — scegliere?</b></summary>
+chose · chosen
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>come</b> — venire?</b></summary>
+came · come
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>cost</b> — costare?</b></summary>
+cost · cost
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>cut</b> — tagliare?</b></summary>
+cut · cut
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>deal</b> — trattare?</b></summary>
+dealt · dealt
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>dig</b> — scavare?</b></summary>
+dug · dug
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>do</b> — fare?</b></summary>
+did · done
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>draw</b> — disegnare?</b></summary>
+drew · drawn
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>drink</b> — bere?</b></summary>
+drank · drunk
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>drive</b> — guidare?</b></summary>
+drove · driven
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>eat</b> — mangiare?</b></summary>
+ate · eaten
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>fall</b> — cadere?</b></summary>
+fell · fallen
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>feel</b> — sentire?</b></summary>
+felt · felt
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>fight</b> — combattere?</b></summary>
+fought · fought
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>find</b> — trovare?</b></summary>
+found · found
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>fly</b> — volare?</b></summary>
+flew · flown
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>forget</b> — dimenticare?</b></summary>
+forgot · forgotten
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>get</b> — ottenere?</b></summary>
+got · got/gotten
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>give</b> — dare?</b></summary>
+gave · given
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>go</b> — andare?</b></summary>
+went · gone
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>grow</b> — crescere?</b></summary>
+grew · grown
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>hang</b> — appendere?</b></summary>
+hung · hung
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>have</b> — avere?</b></summary>
+had · had
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>hear</b> — sentire?</b></summary>
+heard · heard
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>hide</b> — nascondere?</b></summary>
+hid · hidden
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>hit</b> — colpire?</b></summary>
+hit · hit
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>hold</b> — tenere?</b></summary>
+held · held
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>hurt</b> — ferire?</b></summary>
+hurt · hurt
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>keep</b> — mantenere?</b></summary>
+kept · kept
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>know</b> — sapere/conoscere?</b></summary>
+knew · known
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>lead</b> — guidare?</b></summary>
+led · led
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>learn</b> — imparare?</b></summary>
+learnt/learned · learnt/learned
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>leave</b> — lasciare?</b></summary>
+left · left
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>lend</b> — prestare?</b></summary>
+lent · lent
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>let</b> — lasciare/permettere?</b></summary>
+let · let
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>lose</b> — perdere?</b></summary>
+lost · lost
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>make</b> — fare?</b></summary>
+made · made
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>mean</b> — significare?</b></summary>
+meant · meant
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>meet</b> — incontrare?</b></summary>
+met · met
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>pay</b> — pagare?</b></summary>
+paid · paid
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>put</b> — mettere?</b></summary>
+put · put
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>read</b> — leggere?</b></summary>
+read /ri:d/ · read /red/
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>ride</b> — cavalcare?</b></summary>
+rode · ridden
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>ring</b> — suonare/squillare?</b></summary>
+rang · rung
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>rise</b> — alzarsi?</b></summary>
+rose · risen
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>run</b> — correre?</b></summary>
+ran · run
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>say</b> — dire?</b></summary>
+said · said
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>see</b> — vedere?</b></summary>
+saw · seen
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>sell</b> — vendere?</b></summary>
+sold · sold
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>send</b> — mandare?</b></summary>
+sent · sent
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>set</b> — mettere/regolare?</b></summary>
+set · set
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>shake</b> — scuotere?</b></summary>
+shook · shaken
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>shine</b> — brillare?</b></summary>
+shone · shone
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>shoot</b> — sparare?</b></summary>
+shot · shot
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>show</b> — mostrare?</b></summary>
+showed · shown
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>sing</b> — cantare?</b></summary>
+sang · sung
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>sit</b> — sedersi?</b></summary>
+sat · sat
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>sleep</b> — dormire?</b></summary>
+slept · slept
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>smell</b> — odorare/profumare?</b></summary>
+smelt/smelled · smelt/smelled
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>speak</b> — parlare?</b></summary>
+spoke · spoken
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>spell</b> — scrivere con le lettere giuste?</b></summary>
+spelt/spelled · spelt/spelled
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>spend</b> — spendere/passare tempo?</b></summary>
+spent · spent
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>spit</b> — sputare?</b></summary>
+spat · spat
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>split</b> — dividere?</b></summary>
+split · split
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>spread</b> — diffondere/spalmare?</b></summary>
+spread · spread
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>stand</b> — stare in piedi?</b></summary>
+stood · stood
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>steal</b> — rubare?</b></summary>
+stole · stolen
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>stick</b> — attaccare/incollare?</b></summary>
+stuck · stuck
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>sting</b> — pungere?</b></summary>
+stung · stung
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>stink</b> — puzzare?</b></summary>
+stank · stunk
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>strike</b> — colpire?</b></summary>
+struck · struck
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>swear</b> — giurare/imprecare?</b></summary>
+swore · sworn
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>sweep</b> — spazzare?</b></summary>
+swept · swept
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>swim</b> — nuotare?</b></summary>
+swam · swum
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>swing</b> — oscillare/dondolare?</b></summary>
+swung · swung
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>take</b> — prendere?</b></summary>
+took · taken
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>teach</b> — insegnare?</b></summary>
+taught · taught
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>tear</b> — strappare?</b></summary>
+tore · torn
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>tell</b> — dire/raccontare?</b></summary>
+told · told
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>think</b> — pensare?</b></summary>
+thought · thought
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>throw</b> — lanciare?</b></summary>
+threw · thrown
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>understand</b> — capire?</b></summary>
+understood · understood
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>wake</b> — svegliarsi?</b></summary>
+woke · woken
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>wear</b> — indossare?</b></summary>
+wore · worn
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>win</b> — vincere?</b></summary>
+won · won
+</details>
+<details>
+<summary>🃏 <b>Quali sono il past simple e il past participle di <b>write</b> — scrivere?</b></summary>
+wrote · written
+</details>
+
 ## ✏️ Metti alla prova
 
 1. **Dal tuo telefono (✅, 3 min).** Elenca i quattro lavori del sistema operativo e per ciascuno fai un esempio dal tuo telefono.
